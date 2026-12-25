@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru" data-koren="../../../" data-strana="izdanja/22-metabolizam/index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Размер тела и метаболизм: потребление растет медленнее массы · Rast</title>
+<link rel="stylesheet" href="../../../zajednicko/stil.css">
+<link rel="alternate" hreflang="sr-Latn" href="../../../izdanja/22-metabolizam/index.html">
+<link rel="alternate" hreflang="en" href="../../../en/izdanja/22-metabolizam/index.html">
+<link rel="alternate" hreflang="de" href="../../../de/izdanja/22-metabolizam/index.html">
+<link rel="alternate" hreflang="fr" href="../../../fr/izdanja/22-metabolizam/index.html">
+<link rel="alternate" hreflang="es" href="../../../es/izdanja/22-metabolizam/index.html">
+<link rel="alternate" hreflang="ru" href="../../../ru/izdanja/22-metabolizam/index.html">
+<link rel="stylesheet" href="../../../sajt/sajt.css">
+</head>
+<body>
+<header class="glava"><a href="../../index.html">Rast · атлас живых форм</a><span>Издание 22 · Рост и популяции</span></header>
+<main class="izdanje">
+<h1>Размер тела и метаболизм: потребление растет медленнее массы</h1>
+<p class="uvod">Два логарифмических диаграмма показывают потребление по массе и удельное потребление по массе. Подвиньте ползунок, количество точек, рассеяние и семя, и смотрите, как оценочное направление отклоняется от заданного.</p>
+<div class="radni">
+<div class="pano">
+<section id="prikaz" aria-label="Отображение модели"></section>
+<section id="kontrole" aria-label="Параметры модели"></section>
+</div>
+<div class="tekst">
+<section id="objasnjenje">
+<h2>Как работает модель</h2>
+<p>Модель принимает, что потребление энергии телом массы <i>M</i> равно <i>B</i> = <i>B</i><sub>0</sub>·<i>M</i><sup>b</sup>. В логарифмических координатах это прямая: ln <i>B</i> = ln <i>B</i><sub>0</sub> + <i>b</i>·ln <i>M</i>, поэтому наклон прямой — это показатель <i>b</i>. Показатель 1 означает потребление, пропорциональное массе, показатель 2/3 — пропорциональное площади тела (маса в степени 2/3), а показатель около 3/4 — тот, который является предметом этой страницы. <a data-vidi="kleiber1932" href="#izvori">Клейбер (1932)</a> измерениями показал, что потребление энергии растет с массой тела как степень с показателем около 3/4.</p>
+<p>Удельное потребление — это <i>B</i>/<i>M</i> = <i>B</i><sub>0</sub>·<i>M</i><sup>b−1</sup>. Поэтому при <i>b</i> &lt; 1 оно убывает с массой, при <i>b</i> = 1 постоянно, а при <i>b</i> &gt; 1 растет. На нижнем диаграмме это прямая наклона <i>b</i> − 1.</p>
+<p>Показатель оценивается обычной линейной регрессией ln <i>B</i> на ln <i>M</i> по точкам из генератора. Стандартная ошибка <code>se</code> говорит, насколько наклон неточен, а <i>R</i>² — насколько точки лежат у прямой. Параметр <code>sum</code> добавляет рассеяние вокруг закона, <code>n</code> меняет количество точек, а <code>seme</code> — другую последовательность случайных чисел. Больше рассеяния и меньше точек дают менее точную оценку, а не другой закон: заданный закон остается верным, а оценочная прямая редка.</p>
+<p class="formula"><i>B</i> = <i>B</i><sub>0</sub>·<i>M</i><sup>b</sup>, а <i>B</i>/<i>M</i> = <i>B</i><sub>0</sub>·<i>M</i><sup>b−1</sup>.</p>
+</section>
+<section id="provera">
+<h2>Что проверено</h2>
+<p>Эти утверждения компьютер проверяет на ядре модели при каждом изменении атласа:</p>
+<ul>
+<li><code>potrosnja(16, 2, 3/4)</code> дает 16, а <code>faktor(2, 3/4)</code> дает 1,6818.</li>
+<li>Регрессия на ln <i>M</i> = 0, 1, 2 и ln <i>B</i> = 1, 3, 2 дает <i>b</i> = 0,5, <i>R</i>² = 0,25 и <code>se</code> = 0,8660.</li>
+<li>На 4000 точках оценка <i>b</i> = 0,75 ± 0,01, <i>B</i><sub>0</sub> = 3 ± 5 %, а <i>R</i>² &gt; 0,98.</li>
+<li><code>pravac</code> с <i>m</i> = 8 дает 9 точек на законе, а регрессия по ним возвращает <i>b</i> и <i>R</i>² = 1.</li>
+</ul>
+</section>
+<section id="granice">
+<h2>Границы модели</h2>
+<p class="oznaka">Модель, а не организм.</p>
+<p>Все точки синтетические: они возникают из закона с заданным показателем и случайным рассеянием, а не из измерений животных. Оценка показателя из них показывает только, как работает регрессия и насколько рассеяние затуманивает наклон. Модель не утверждает, какой показатель верен для реальных видов, и почему он такой, а масса и потребление выражены в относительных единицах. Объяснение через разветвленную сеть, которая снабжает тело, здесь не вычисляется.</p>
+</section>
+<section id="izvori">
+<h2>Источники</h2>
+<ol>
+<li data-izvor="kleiber1932">Kleiber, M. (1932). Body size and metabolism. <i>Hilgardia 6(11): 315–353</i>. <a href="https://doi.org/10.3733/hilg.v06n11p315">doi:10.3733/hilg.v06n11p315</a></li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<footer class="podnozje"><span>Rast · атлас живых форм</span><span>Симуляция — гипотеза, а не организм.</span></footer>
+<script src="../../t.js"></script>
+<script src="prevod.js"></script>
+<script src="../../../izdanja/22-metabolizam/model.js"></script>
+<script src="../../../zajednicko/okvir.js"></script>
+<script>RastOkvir.pokreni(RastModel);</script>
+<script src="../spisak.js"></script>
+<script src="../../../jezici.js"></script>
+<script src="../../../sajt/sajt.js"></script>
+</body>
+</html>

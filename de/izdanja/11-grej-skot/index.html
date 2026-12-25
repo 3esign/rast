@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="de" data-koren="../../../" data-strana="izdanja/11-grej-skot/index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gray–Scott-Modell: Flecken, die sich teilen · Rast</title>
+<link rel="stylesheet" href="../../../zajednicko/stil.css">
+<link rel="alternate" hreflang="sr-Latn" href="../../../izdanja/11-grej-skot/index.html">
+<link rel="alternate" hreflang="en" href="../../../en/izdanja/11-grej-skot/index.html">
+<link rel="alternate" hreflang="de" href="../../../de/izdanja/11-grej-skot/index.html">
+<link rel="alternate" hreflang="fr" href="../../../fr/izdanja/11-grej-skot/index.html">
+<link rel="alternate" hreflang="es" href="../../../es/izdanja/11-grej-skot/index.html">
+<link rel="alternate" hreflang="ru" href="../../../ru/izdanja/11-grej-skot/index.html">
+<link rel="stylesheet" href="../../../sajt/sajt.css">
+</head>
+<body>
+<header class="glava"><a href="../../index.html">Rast · atlas lebendiger Formen</a><span>Ausgabe 11 · Muster</span></header>
+<main class="izdanje">
+<h1>Gray–Scott-Modell: Flecken, die sich teilen</h1>
+<p class="uvod">Du siehst ein Feldnetz, in dem sich fünf Samenquadrate in Flecken teilen. Bewege den Zufluss F, den Abfluss k, die Netzgröße und die Schrittzahl, oder schalte die Ansicht auf die F–k-Karte um.</p>
+<div class="radni">
+<div class="pano">
+<section id="prikaz" aria-label="Modellanzeige"></section>
+<section id="kontrole" aria-label="Modellparameter"></section>
+</div>
+<div class="tekst">
+<section id="objasnjenje">
+<h2>Wie das Modell funktioniert</h2>
+<p>Auf dem Bild sind zwei Stoffe: <i>u</i> ist Nahrung und <i>v</i> ein Autokatalysator. Die Reaktion <i>uv</i>² verbraucht Nahrung und erzeugt Autokatalysator, sodass jedes Feld mit genug <i>v</i> sich selbst verstärkt. Der Zufluss <i>F</i> bringt die Nahrung zurück auf 1, und der Abfluss <i>k</i> entfernt den Autokatalysator. Die Nahrung verbreitet sich doppelt so schnell wie der Autokatalysator (<i>D<sub>u</sub></i> = 0,16, <i>D<sub>v</sub></i> = 0,08), daher verbreiten sich beide Felder nicht gleich.</p>
+<p><a data-vidi="gray1983" href="#izvori">Gray und Scott (1983)</a> führten die autokatalytische Reaktion in einem Durchflussreaktor ein, mit Zufluss und Abfluss; das ist die kinetische Grundlage des Gray–Scott-Systems. Ein Feld ohne Autokatalysator, (1, 0), ruht immer. Darin sind die Ableitungen der Reaktion nach <i>u</i> und nach <i>v</i> diagonal, daher hat jede Wellenzahl <i>q</i> die Wachstumsrate max(−<i>F</i> − <i>D<sub>u</sub>q</i>², −(<i>F</i> + <i>k</i>) − <i>D<sub>v</sub>q</i>²), und das ist für jedes <i>q</i> kleiner als null. Deshalb wachsen Flecken aus Samen, nicht aus Rauschen: ohne Samen bleibt das Feld leer.</p>
+<p>Die Kurve <i>k</i> = √<i>F</i>/2 − <i>F</i> teilt die Ebene <i>F</i>–<i>k</i>. Darunter gibt es bei (1, 0) noch zwei weitere Zustände mit <i>uv</i> = <i>F</i> + <i>k</i>; der obere nach <i>u</i> ist ein Sattel, der untere hat eine positive Determinante. Über der Kurve bleibt nur (1, 0). Der Standardpunkt liegt über der Kurve: der gleichmäßige Zustand ist dort nur (1, 0), und die Flecken halten sich dennoch als begrenzte Muster. Ein größeres <i>k</i> entfernt den Autokatalysator schneller: bei <i>k</i> = 0,060 entstehen Streifen, beim Standardwert <i>k</i> = 0,065 Flecken, die sich teilen. Wenn du <i>F</i> oder <i>k</i> verschiebst, ändert sich das Muster; mehr Schritte bedeuten längere Dauer, und ein größeres Netz bedeutet größere Fläche: die Flecken bleiben gleich groß, und es gibt mehr von ihnen.</p>
+<p class="formula">∂<i>u</i>/∂<i>t</i> = <i>D<sub>u</sub></i>∇²<i>u</i> − <i>uv</i>² + <i>F</i>(1 − <i>u</i>), &nbsp; ∂<i>v</i>/∂<i>t</i> = <i>D<sub>v</sub></i>∇²<i>v</i> + <i>uv</i>² − (<i>F</i> + <i>k</i>)<i>v</i></p>
+</section>
+<section id="provera">
+<h2>Was geprüft wurde</h2>
+<p>Diese Behauptungen prüft der Computer am Modellkern bei jeder Änderung des Atlas:</p>
+<ul>
+<li>Im Zustand (1, 0) ist <i>rast</i>(<i>q</i>) = max(−<i>F</i> − <i>D<sub>u</sub>q</i>², −(<i>F</i> + <i>k</i>) − <i>D<sub>v</sub>q</i>²) &lt; 0 für jedes <i>q</i>: der triviale Zustand ist immer stabil.</li>
+<li>Für <i>F</i> = <i>k</i> = 1/16 sind beide nicht-triviellen Zustände (0,5; 0,25).</li>
+<li>Impuls <i>v</i> = 1 im Feld 0 (<i>n</i> = 6, <i>h</i> = 2, <i>dt</i> = 0,5, <i>F</i> = 0,04, <i>k</i> = 0,06, <i>u</i> ≡ 1): im Feld 0 ist <i>u</i> = 0,5, <i>v</i> = 1,41; <i>v</i> = 0,01 in vier benachbarte Felder (und über den Rand), sonst 0.</li>
+<li>Für <i>F</i> = <i>k</i> = 0 ist die Summe aller <i>u</i> + <i>v</i> erhalten (10⁻¹¹).</li>
+</ul>
+</section>
+<section id="granice">
+<h2>Grenzen des Modells</h2>
+<p class="oznaka">Ein Modell, kein Organismus.</p>
+<p>Dies ist ein chemisches Spielzeug, kein Reaktor: die Berechnung beschreibt keinen echten Sud. Das Muster hängt vom Samen und von der Dauer ab, daher müssen dieselben zwei Parameter bei einem anderen Anfang oder nach einer anderen Anzahl von Schritten nicht dasselbe Bild ergeben. Unter der Kurve <i>k</i> = √<i>F</i>/2 − <i>F</i> hängt das Ergebnis vom Anfang ab, denn das Feld kann leer bleiben, obwohl nicht-triviale Zustände existieren. Das Netz ist klein und die Ränder sind periodisch, daher wiederholt sich das Muster ohne Rand. Der Euler-Schritt mit <i>dt</i> = 1 ist grob.</p>
+</section>
+<section id="izvori">
+<h2>Quellen</h2>
+<ol>
+<li data-izvor="gray1983">Gray, P., Scott, S. K. (1983). Autocatalytic reactions in the isothermal, continuous stirred tank reactor. <i>Chemical Engineering Science 38(1): 29–43</i>. <a href="https://doi.org/10.1016/0009-2509(83)80132-8">doi:10.1016/0009-2509(83)80132-8</a></li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<footer class="podnozje"><span>Rast · atlas lebendiger Formen</span><span>Die Simulation ist eine Hypothese, kein Organismus.</span></footer>
+<script src="../../t.js"></script>
+<script src="prevod.js"></script>
+<script src="../../../izdanja/11-grej-skot/model.js"></script>
+<script src="../../../zajednicko/okvir.js"></script>
+<script>RastOkvir.pokreni(RastModel);</script>
+<script src="../spisak.js"></script>
+<script src="../../../jezici.js"></script>
+<script src="../../../sajt/sajt.js"></script>
+</body>
+</html>

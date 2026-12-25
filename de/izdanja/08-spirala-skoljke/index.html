@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="de" data-koren="../../../" data-strana="izdanja/08-spirala-skoljke/index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spirale der Schale: Wachstum ohne Formänderung · Rast</title>
+<link rel="stylesheet" href="../../../zajednicko/stil.css">
+<link rel="alternate" hreflang="sr-Latn" href="../../../izdanja/08-spirala-skoljke/index.html">
+<link rel="alternate" hreflang="en" href="../../../en/izdanja/08-spirala-skoljke/index.html">
+<link rel="alternate" hreflang="de" href="../../../de/izdanja/08-spirala-skoljke/index.html">
+<link rel="alternate" hreflang="fr" href="../../../fr/izdanja/08-spirala-skoljke/index.html">
+<link rel="alternate" hreflang="es" href="../../../es/izdanja/08-spirala-skoljke/index.html">
+<link rel="alternate" hreflang="ru" href="../../../ru/izdanja/08-spirala-skoljke/index.html">
+<link rel="stylesheet" href="../../../sajt/sajt.css">
+</head>
+<body>
+<header class="glava"><a href="../../index.html">Rast · atlas lebendiger Formen</a><span>Ausgabe 08 · Formen</span></header>
+<main class="izdanje">
+<h1>Spirale der Schale: Wachstum ohne Formänderung</h1>
+<p class="uvod">Vor dir liegt die Seitenansicht einer Schnecke mit fünf Windungen: Die Kreisquerschnitte reihen sich von der Spitze bis zur Mündung, und der äußere Umriss umschließt sie. Verschiebe W, D, T und die Anzahl der Windungen, oder wechsle zur Draufsicht entlang der Achse.</p>
+<div class="radni">
+<div class="pano">
+<section id="prikaz" aria-label="Modellanzeige"></section>
+<section id="kontrole" aria-label="Modellparameter"></section>
+</div>
+<div class="tekst">
+<section id="objasnjenje">
+<h2>Wie das Modell funktioniert</h2>
+<p>Die Schnecke des Schneckenhauses wächst, und ihre Form bleibt gleich: Die ausgewachsene Schnecke ist eine vergrößerte Kopie der jungen. <a data-vidi="raup1962" href="#izvori">Raup (1962)</a> zeichnete mit dem Computer die Formen von Schneckenhäusern aus einer kleinen Anzahl geometrischer Parameter.</p>
+<p>Das Modell beginnt mit einem Kreis, der wächst. Der Kreis dreht sich um die Achse und bewegt sich entlang ihr, während sein Radius bei jeder vollen Umdrehung mit W multipliziert wird. Deshalb ist jede Windung W-mal größer als die vorherige, und die vergrößerte Schnecke hat dieselbe Form wie die kleinere. Das ist Selbstähnlichkeit.</p>
+<p>Der Parameter W bestimmt, wie oft die Windung pro Umdrehung wächst. Wenn du ihn erhöhst, breitet sich die Mündung schneller aus, und die Spirale windet sich weniger stark. Der Parameter D ist das Verhältnis des Abstands der inneren und äußeren Kreiskante von der Achse. Wenn du ihn erhöhst, rückt der Kreis im Verhältnis zu seiner Größe von der Achse weg, sodass sich benachbarte Windungen weniger überlappen; wenn D = 0, berührt die innere Kante die Achse. Der Parameter T bestimmt die Verschiebung entlang der Achse. Wenn du ihn erhöhst, wird die Schnecke höher.</p>
+<p>Bei einer flachen Schnecke liegen die Windungen übereinander, wenn W·D kleiner als 1 ist. Dann überlappt die äußere Kante der kleineren Windung die innere Kante der größeren, sodass sich die Kreisquerschnitte überlappen. Wenn W·D größer als 1 ist, bleibt ein Spalt zwischen den Windungen. Dasselbe Modell ergibt eine flache und eine hohe Schnecke: Bei T = 0 bewegt sich der Kreis nicht entlang der Achse und die Schnecke ist flach, bei T größer als Null steigt sie und die Schnecke ist hoch.</p>
+<p class="formula"><i>ρ</i>(<i>θ</i>) = <i>r</i><sub>0</sub>·<i>W</i><sup><i>θ</i>/2π</sup>, &nbsp; <i>R</i>(<i>θ</i>) = <i>ρ</i>(<i>θ</i>)·(1 + <i>D</i>)/(1 − <i>D</i>), &nbsp; <i>y</i> = <i>T</i>·<i>R</i>(<i>θ</i>)</p>
+</section>
+<section id="provera">
+<h2>Was geprüft wurde</h2>
+<p>Diese Behauptungen prüft der Computer gegenüber dem Modellkern bei jeder Änderung des Atlas:</p>
+<ul>
+<li>Der Radius ist <i>r</i><sub>0</sub> im Winkel 0, <i>W</i>·<i>r</i><sub>0</sub> nach einer Windung und <i>W</i><sup>2</sup>·<i>r</i><sub>0</sub> nach zwei.</li>
+<li>Selbstähnlichkeit: Der Punkt nach einer vollen Umdrehung, <i>tacka</i>(<i>θ</i> + 2π, <i>φ</i>), ist genau <i>W</i>-mal <i>tacka</i>(<i>θ</i>, <i>φ</i>).</li>
+<li>Das Zentrum ist im Abstand <i>R</i> von der Achse und in der Höhe <i>T</i>·<i>R</i>, und die Punkte des Kreises sind im Abstand <i>ρ</i> vom Zentrum, in der Ebene, die die Achse enthält; <i>D</i> ist das Verhältnis der inneren und äußeren Kante.</li>
+<li><i>T</i> = 0 ergibt eine flache Schnecke.</li>
+<li>Die Überlappung stimmt mit der Messung der Kanten benachbarter Windungen für ein Raster von Werten von <i>W</i> und <i>D</i> überein.</li>
+<li>Der Spiralewinkel stimmt mit dem numerisch gemessenen Winkel überein, und <i>W</i> = e<sup>2π</sup> ergibt 45°.</li>
+</ul>
+</section>
+<section id="granice">
+<h2>Grenzen des Modells</h2>
+<p class="oznaka">Ein Modell, kein Organismus.</p>
+<p>Der Kreis ist ein vereinfachter Querschnitt, und der tatsächliche Querschnitt der Schnecke hat seine eigene Form. Dieses Modell berechnet ihn nicht. Die Parameter W, D und T sind in diesem Modell während des gesamten Wachstums konstant. Das Modell beschreibt die Geometrie, nicht wie das Tier sein Schneckenhaus wirklich baut. Die genauen Formeln und die Bezeichnungen W, D und T sind eine Wahl dieser Darstellung.</p>
+</section>
+<section id="izvori">
+<h2>Quellen</h2>
+<ol>
+<li data-izvor="raup1962">Raup, D. M. (1962). Computer as Aid in Describing Form in Gastropod Shells. <i>Science 138(3537): 150–152</i>. <a href="https://doi.org/10.1126/science.138.3537.150">doi:10.1126/science.138.3537.150</a></li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<footer class="podnozje"><span>Rast · atlas lebendiger Formen</span><span>Die Simulation ist eine Hypothese, kein Organismus.</span></footer>
+<script src="../../t.js"></script>
+<script src="prevod.js"></script>
+<script src="../../../izdanja/08-spirala-skoljke/model.js"></script>
+<script src="../../../zajednicko/okvir.js"></script>
+<script>RastOkvir.pokreni(RastModel);</script>
+<script src="../spisak.js"></script>
+<script src="../../../jezici.js"></script>
+<script src="../../../sajt/sajt.js"></script>
+</body>
+</html>

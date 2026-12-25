@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru" data-koren="../../../" data-strana="izdanja/08-spirala-skoljke/index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Спираль раковины: рост без изменения формы · Rast</title>
+<link rel="stylesheet" href="../../../zajednicko/stil.css">
+<link rel="alternate" hreflang="sr-Latn" href="../../../izdanja/08-spirala-skoljke/index.html">
+<link rel="alternate" hreflang="en" href="../../../en/izdanja/08-spirala-skoljke/index.html">
+<link rel="alternate" hreflang="de" href="../../../de/izdanja/08-spirala-skoljke/index.html">
+<link rel="alternate" hreflang="fr" href="../../../fr/izdanja/08-spirala-skoljke/index.html">
+<link rel="alternate" hreflang="es" href="../../../es/izdanja/08-spirala-skoljke/index.html">
+<link rel="alternate" hreflang="ru" href="../../../ru/izdanja/08-spirala-skoljke/index.html">
+<link rel="stylesheet" href="../../../sajt/sajt.css">
+</head>
+<body>
+<header class="glava"><a href="../../index.html">Rast · атлас живых форм</a><span>Издание 08 · Формы</span></header>
+<main class="izdanje">
+<h1>Спираль раковины: рост без изменения формы</h1>
+<p class="uvod">Перед тобой боковой вид улитки с пятью витками: окружности сечений выстраиваются от вершины к устью, а внешний контур их окружает. Подвигай W, D, T и число витков, или переключи вид на вид сверху вдоль оси.</p>
+<div class="radni">
+<div class="pano">
+<section id="prikaz" aria-label="Отображение модели"></section>
+<section id="kontrole" aria-label="Параметры модели"></section>
+</div>
+<div class="tekst">
+<section id="objasnjenje">
+<h2>Как работает модель</h2>
+<p>Раковина улитки растёт, а форма остаётся прежней: взрослая раковина — это увеличенная копия молодой. <a data-vidi="raup1962" href="#izvori">Raup (1962)</a> с помощью компьютера рисовал формы раковин улиток из небольшого числа геометрических параметров.</p>
+<p>Модель начинается с окружности, которая растёт. Окружность вращается вокруг оси и перемещается вдоль неё, а радиус умножается на W за каждый полный оборот. Поэтому каждый виток в W раз больше предыдущего, а увеличенная раковина имеет ту же форму, что и меньшая. Это самоподобие.</p>
+<p>Параметр W определяет, во сколько раз виток вырастает за один оборот. Когда ты увеличиваешь его, устье быстрее расширяется, а спираль слабее завинчивается. Параметр D — это отношение расстояния внутреннего и внешнего края окружности от оси. Когда ты увеличиваешь его, окружность удаляется от оси относительно своего размера, поэтому соседние витки меньше перекрываются; когда D = 0, внутренний край касается оси. Параметр T определяет смещение вдоль оси. Когда ты увеличиваешь его, раковина становится выше.</p>
+<p>В плоской раковине витки накладываются друг на друга, когда W·D меньше 1. Тогда внешний край меньшего витка переходит внутренний край большего, и окружности сечений перекрываются. Когда W·D больше 1, между витками остаётся зазор. Одна и та же модель даёт и плоскую, и высокую раковину: при T = 0 окружность не перемещается вдоль оси, и раковина плоская, а при T больше нуля она поднимается, и раковина высокая.</p>
+<p class="formula"><i>ρ</i>(<i>θ</i>) = <i>r</i><sub>0</sub>·<i>W</i><sup><i>θ</i>/2π</sup>, &nbsp; <i>R</i>(<i>θ</i>) = <i>ρ</i>(<i>θ</i>)·(1 + <i>D</i>)/(1 − <i>D</i>), &nbsp; <i>y</i> = <i>T</i>·<i>R</i>(<i>θ</i>)</p>
+</section>
+<section id="provera">
+<h2>Что проверено</h2>
+<p>Эти утверждения компьютер проверяет по ядру модели при каждом изменении атласа:</p>
+<ul>
+<li>Радиус равен <i>r</i><sub>0</sub> в угле 0, <i>W</i>·<i>r</i><sub>0</sub> после одного витка и <i>W</i><sup>2</sup>·<i>r</i><sub>0</sub> после двух.</li>
+<li>Самоподобие: точка после полного оборота, <i>tacka</i>(<i>θ</i> + 2π, <i>φ</i>, точно в <i>W</i> раз больше <i>tacka</i>(<i>θ</i>, <i>φ</i>).</li>
+<li>Центр находится на расстоянии <i>R</i> от оси и на высоте <i>T</i>·<i>R</i>, а точки окружности находятся на расстоянии <i>ρ</i> от центра, в плоскости, содержащей ось; <i>D</i> — это отношение внутреннего и внешнего края.</li>
+<li><i>T</i> = 0 даёт плоскую раковину.</li>
+<li>Перекрытие совпадает с измерением краёв соседних витков для сетки значений <i>W</i> и <i>D</i>.</li>
+<li>Угол спирали совпадает с численно измеренным углом, а <i>W</i> = e<sup>2π</sup> даёт 45°.</li>
+</ul>
+</section>
+<section id="granice">
+<h2>Границы модели</h2>
+<p class="oznaka">Модель, а не организм.</p>
+<p>Окружность — это упрощённое сечение, а настоящее сечение раковины имеет свою форму. Эта модель его не вычисляет. Параметры W, D и T в этой модели постоянны на всём протяжении роста. Модель описывает геометрию, а не то, как животное на самом деле наращивает раковину. Точные формулы и обозначения W, D и T — выбор этого отображения.</p>
+</section>
+<section id="izvori">
+<h2>Источники</h2>
+<ol>
+<li data-izvor="raup1962">Raup, D. M. (1962). Computer as Aid in Describing Form in Gastropod Shells. <i>Science 138(3537): 150–152</i>. <a href="https://doi.org/10.1126/science.138.3537.150">doi:10.1126/science.138.3537.150</a></li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<footer class="podnozje"><span>Rast · атлас живых форм</span><span>Симуляция — гипотеза, а не организм.</span></footer>
+<script src="../../t.js"></script>
+<script src="prevod.js"></script>
+<script src="../../../izdanja/08-spirala-skoljke/model.js"></script>
+<script src="../../../zajednicko/okvir.js"></script>
+<script>RastOkvir.pokreni(RastModel);</script>
+<script src="../spisak.js"></script>
+<script src="../../../jezici.js"></script>
+<script src="../../../sajt/sajt.js"></script>
+</body>
+</html>

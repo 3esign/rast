@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="de" data-koren="../../../" data-strana="izdanja/05-logisticki-rast/index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logistisches Wachstum: eine Population an ihrer Grenze · Rast</title>
+<link rel="stylesheet" href="../../../zajednicko/stil.css">
+<link rel="alternate" hreflang="sr-Latn" href="../../../izdanja/05-logisticki-rast/index.html">
+<link rel="alternate" hreflang="en" href="../../../en/izdanja/05-logisticki-rast/index.html">
+<link rel="alternate" hreflang="de" href="../../../de/izdanja/05-logisticki-rast/index.html">
+<link rel="alternate" hreflang="fr" href="../../../fr/izdanja/05-logisticki-rast/index.html">
+<link rel="alternate" hreflang="es" href="../../../es/izdanja/05-logisticki-rast/index.html">
+<link rel="alternate" hreflang="ru" href="../../../ru/izdanja/05-logisticki-rast/index.html">
+<link rel="stylesheet" href="../../../sajt/sajt.css">
+</head>
+<body>
+<header class="glava"><a href="../../index.html">Rast · atlas lebendiger Formen</a><span>Ausgabe 05 · Wachstum und Populationen</span></header>
+<main class="izdanje">
+<h1>Logistisches Wachstum: eine Population an ihrer Grenze</h1>
+<p class="uvod">Vor dir liegt die logistische Kurve der Populationsgröße über die Zeit: Sie wächst immer langsamer und nähert sich der gestrichenen Grenze der Tragfähigkeit, und der Punkt markiert den Wendepunkt. Verschiebe die Wachstumsrate, die Tragfähigkeit und die Anfangspopulationsgröße, oder schalte die Anzeige auf die Wachstumsgeschwindigkeit gegenüber der Populationsgröße um.</p>
+<div class="radni">
+<div class="pano">
+<section id="prikaz" aria-label="Modellanzeige"></section>
+<section id="kontrole" aria-label="Modellparameter"></section>
+</div>
+<div class="tekst">
+<section id="objasnjenje">
+<h2>Wie das Modell funktioniert</h2>
+<p>Am Anfang ist die Population klein im Vergleich zur Tragfähigkeit der Umgebung, also verlangsamt fast nichts ihr Wachstum und die Kurve sieht exponentiell aus. Wenn die Populationsgröße wächst, wird der Faktor (1 − <i>N</i>/<i>K</i>) immer kleiner und das Wachstum verlangsamt sich. <a data-vidi="verhulst1845" href="#izvori">Verhulst (1845)</a> untersuchte das Bevölkerungswachstum, das sich verlangsamt, wenn es sich einer oberen Grenze nähert, und nannte diese Kurve logistisch. <a data-vidi="pearl1920" href="#izvori">Pearl und Reed (1920)</a> beschrieben mit einer ähnlichen Kurve das Bevölkerungswachstum der Vereinigten Staaten seit 1790. Die Tragfähigkeit <i>K</i> ist die Grenze, der sich die Populationsgröße annähert, und <i>r</i> ist die Wachstumsrate. Wenn die Populationsgröße bei der Hälfte der Tragfähigkeit liegt, beträgt der Faktor (1 − <i>N</i>/<i>K</i>) 1/2, daher ist die Wachstumsgeschwindigkeit <i>r</i>·<i>N</i>·(1 − <i>N</i>/<i>K</i>) am größten; deshalb liegt dort der Wendepunkt der Kurve. Wenn die Population über <i>K</i> beginnt, ist der Faktor (1 − <i>N</i>/<i>K</i>) negativ und die Populationsgröße sinkt, bis sie wieder bei <i>K</i> ist. In der Zeitkurve ist daneben die dünne Kurve des exponentiellen Wachstums <i>N</i><sub>0</sub>·e<sup><i>rt</i></sup> angegeben, die sich von der logistischen unterscheidet, sobald die Populationsgröße signifikant wird.</p>
+<p class="formula">d<i>N</i>/d<i>t</i> = <i>r</i> · <i>N</i> · (1 − <i>N</i>/<i>K</i>)</p>
+</section>
+<section id="provera">
+<h2>Was geprüft wurde</h2>
+<p>Der Computer prüft diese Behauptungen gegenüber dem Modellkern bei jeder Änderung des Atlas:</p>
+<ul>
+<li><code>izvod</code> ist 0 bei 0 und bei <i>K</i>, <i>rK</i>/4 bei <i>K</i>/2 und −2<i>rK</i> bei 2<i>K</i>.</li>
+<li><code>tacno</code> folgt der Formel: bei 0 ergibt es <i>N</i><sub>0</sub>, nach langer Zeit <i>K</i>.</li>
+<li><code>resi</code> stimmt mit einer unabhängigen Runge–Kutta-Berechnung vierter Ordnung auf 10<sup>−9</sup> und mit der exakten Lösung auf 10<sup>−7</sup> überein, und der Fehler fällt mit der vierten Ordnung (Verhältnis bei halbierter Schrittweite zwischen 12 und 20).</li>
+<li>Unter <i>K</i> wächst die Populationsgröße, über <i>K</i> sinkt sie und überschreitet niemals <i>K</i>.</li>
+<li><code>prevoj</code> folgt der Formel, und genau dann ist <code>izvod</code> entlang der Lösung am größten.</li>
+<li>Maße: <i>K</i> und <i>N</i><sub>0</sub> mal <i>c</i> ergeben <i>N</i> mal <i>c</i>; doppeltes <i>r</i> ergibt dasselbe in halb so langer Zeit.</li>
+</ul>
+</section>
+<section id="granice">
+<h2>Grenzen des Modells</h2>
+<p class="oznaka">Ein Modell, kein Organismus.</p>
+<p><i>K</i> und <i>r</i> sind hier konstant, in der Natur ändern sie sich: die Umwelt wird verbraucht und erneuert, und die Wachstumsrate hängt von Nahrung, Krankheit und Zeit ab. Das Modell hat keine Verzögerung in der Reaktion, keine Altersstruktur, keinen Zufall und keine Migration, daher wächst darin jede Population glatt und nach derselben Formel. Deshalb beweist eine angepasste Kurve nicht, dass dies der wachsende Mechanismus ist; sie beschreibt nur, wie sich die Populationsgröße bewegt hat.</p>
+</section>
+<section id="izvori">
+<h2>Quellen</h2>
+<ol>
+<li data-izvor="verhulst1845">Verhulst, P.-F. (1845). Recherches mathématiques sur la loi d’accroissement de la population. <i>Nouveaux mémoires de l’Académie royale des sciences et belles-lettres de Bruxelles 18: 1–40</i>. <a href="https://doi.org/10.3406/marb.1845.3438">doi:10.3406/marb.1845.3438</a></li>
+<li data-izvor="pearl1920">Pearl, R., Reed, L. J. (1920). On the Rate of Growth of the Population of the United States since 1790 and Its Mathematical Representation. <i>Proceedings of the National Academy of Sciences 6(6): 275–288</i>. <a href="https://doi.org/10.1073/pnas.6.6.275">doi:10.1073/pnas.6.6.275</a></li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<footer class="podnozje"><span>Rast · atlas lebendiger Formen</span><span>Die Simulation ist eine Hypothese, kein Organismus.</span></footer>
+<script src="../../t.js"></script>
+<script src="prevod.js"></script>
+<script src="../../../izdanja/05-logisticki-rast/model.js"></script>
+<script src="../../../zajednicko/okvir.js"></script>
+<script>RastOkvir.pokreni(RastModel);</script>
+<script src="../spisak.js"></script>
+<script src="../../../jezici.js"></script>
+<script src="../../../sajt/sajt.js"></script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fr" data-koren="../../../" data-strana="izdanja/08-spirala-skoljke/index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spirale de coquille : croissance sans changement de forme · Rast</title>
+<link rel="stylesheet" href="../../../zajednicko/stil.css">
+<link rel="alternate" hreflang="sr-Latn" href="../../../izdanja/08-spirala-skoljke/index.html">
+<link rel="alternate" hreflang="en" href="../../../en/izdanja/08-spirala-skoljke/index.html">
+<link rel="alternate" hreflang="de" href="../../../de/izdanja/08-spirala-skoljke/index.html">
+<link rel="alternate" hreflang="fr" href="../../../fr/izdanja/08-spirala-skoljke/index.html">
+<link rel="alternate" hreflang="es" href="../../../es/izdanja/08-spirala-skoljke/index.html">
+<link rel="alternate" hreflang="ru" href="../../../ru/izdanja/08-spirala-skoljke/index.html">
+<link rel="stylesheet" href="../../../sajt/sajt.css">
+</head>
+<body>
+<header class="glava"><a href="../../index.html">Rast · atlas des formes vivantes</a><span>Édition 08 · Formes</span></header>
+<main class="izdanje">
+<h1>Spirale de coquille : croissance sans changement de forme</h1>
+<p class="uvod">Devant vous se trouve une vue latérale d'une coquille à cinq tours : les cercles de coupe s'alignent du sommet vers l'embouchure, et le contour extérieur les entoure. Déplacez W, D, T et le nombre de tours, ou passez l'affichage à une vue de dessus le long de l'axe.</p>
+<div class="radni">
+<div class="pano">
+<section id="prikaz" aria-label="Affichage du modèle"></section>
+<section id="kontrole" aria-label="Paramètres du modèle"></section>
+</div>
+<div class="tekst">
+<section id="objasnjenje">
+<h2>Comment fonctionne le modèle</h2>
+<p>La coquille de l'escargot grandit, et sa forme reste la même : une coquille adulte est une copie agrandie de la coquille jeune. <a data-vidi="raup1962" href="#izvori">Raup (1962)</a> a dessiné à l'ordinateur les formes de coquilles d'escargots à partir d'un petit nombre de paramètres géométriques.</p>
+<p>Le modèle part d'un cercle qui croît. Le cercle tourne autour de l'axe et se déplace le long de celui-ci, tandis que son rayon est multiplié par W à chaque tour complet. Ainsi, chaque tour est W fois plus grand que le précédent, et la coquille agrandie a la même forme que la plus petite. C'est l'autosimilarité.</p>
+<p>Le paramètre W détermine combien de fois le tour croît pour un cercle. Quand vous l'augmentez, l'ouverture s'élargit plus vite, et la spirale s'enroule moins serré. Le paramètre D est le rapport de la distance du bord intérieur et du bord extérieur du cercle à l'axe. Quand vous l'augmentez, le cercle s'éloigne de l'axe par rapport à sa taille, donc les tours adjacents se chevauchent moins ; quand D = 0, le bord intérieur touche l'axe. Le paramètre T détermine le déplacement le long de l'axe. Quand vous l'augmentez, la coquille devient plus haute.</p>
+<p>Dans une coquille plane, les tours se chevauchent quand W·D est inférieur à 1. Alors le bord extérieur du tour plus petit dépasse le bord intérieur du tour plus grand, donc les cercles de coupe se chevauchent. Quand W·D est supérieur à 1, un espace reste entre les tours. Le même modèle donne une coquille plate et une coquille haute : pour T = 0, le cercle ne se déplace pas le long de l'axe et la coquille est plate, et pour T supérieur à zéro, elle s'élève et la coquille est haute.</p>
+<p class="formula"><i>ρ</i>(<i>θ</i>) = <i>r</i><sub>0</sub>·<i>W</i><sup><i>θ</i>/2π</sup>, &nbsp; <i>R</i>(<i>θ</i>) = <i>ρ</i>(<i>θ</i>)·(1 + <i>D</i>)/(1 − <i>D</i>), &nbsp; <i>y</i> = <i>T</i>·<i>R</i>(<i>θ</i>)</p>
+</section>
+<section id="provera">
+<h2>Ce qui est vérifié</h2>
+<p>Ces affirmations, l'ordinateur les vérifie sur le cœur du modèle à chaque modification de l'atlas :</p>
+<ul>
+<li>Le rayon est <i>r</i><sub>0</sub> à l'angle 0, <i>W</i>·<i>r</i><sub>0</sub> après un tour et <i>W</i><sup>2</sup>·<i>r</i><sub>0</sub> après deux.</li>
+<li>Autosimilarité : le point après un tour complet, <i>tacka</i>(<i>θ</i> + 2π, <i>φ</i>), est exactement <i>W</i> fois <i>tacka</i>(<i>θ</i>, <i>φ</i>).</li>
+<li>Le centre est à une distance <i>R</i> de l'axe et à une hauteur <i>T</i>·<i>R</i>, et les points du cercle sont à une distance <i>ρ</i> du centre, dans un plan qui contient l'axe ; <i>D</i> est le rapport du bord intérieur et du bord extérieur.</li>
+<li><i>T</i> = 0 donne une coquille plate.</li>
+<li>Le chevauchement correspond à la mesure des bords des tours adjacents pour une grille de valeurs de <i>W</i> et <i>D</i>.</li>
+<li>L'angle de la spirale correspond à l'angle mesuré numériquement, et <i>W</i> = e<sup>2π</sup> donne 45°.</li>
+</ul>
+</section>
+<section id="granice">
+<h2>Limites du modèle</h2>
+<p class="oznaka">Un modèle, pas un organisme.</p>
+<p>Le cercle est une section simplifiée, et la vraie section de la coquille a sa propre forme. Ce modèle ne la calcule pas. Les paramètres W, D et T sont constants dans ce modèle durant toute la croissance. Le modèle décrit la géométrie, et non comment l'animal secrète vraiment sa coquille. Les formules exactes et les notations W, D et T sont un choix de cet affichage.</p>
+</section>
+<section id="izvori">
+<h2>Sources</h2>
+<ol>
+<li data-izvor="raup1962">Raup, D. M. (1962). Computer as Aid in Describing Form in Gastropod Shells. <i>Science 138(3537): 150–152</i>. <a href="https://doi.org/10.1126/science.138.3537.150">doi:10.1126/science.138.3537.150</a></li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<footer class="podnozje"><span>Rast · atlas des formes vivantes</span><span>La simulation est une hypothèse, pas un organisme.</span></footer>
+<script src="../../t.js"></script>
+<script src="prevod.js"></script>
+<script src="../../../izdanja/08-spirala-skoljke/model.js"></script>
+<script src="../../../zajednicko/okvir.js"></script>
+<script>RastOkvir.pokreni(RastModel);</script>
+<script src="../spisak.js"></script>
+<script src="../../../jezici.js"></script>
+<script src="../../../sajt/sajt.js"></script>
+</body>
+</html>

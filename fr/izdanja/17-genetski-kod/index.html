@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="fr" data-koren="../../../" data-strana="izdanja/17-genetski-kod/index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Code génétique : trois lettres pour un acide aminé · Rast</title>
+<link rel="stylesheet" href="../../../zajednicko/stil.css">
+<link rel="alternate" hreflang="sr-Latn" href="../../../izdanja/17-genetski-kod/index.html">
+<link rel="alternate" hreflang="en" href="../../../en/izdanja/17-genetski-kod/index.html">
+<link rel="alternate" hreflang="de" href="../../../de/izdanja/17-genetski-kod/index.html">
+<link rel="alternate" hreflang="fr" href="../../../fr/izdanja/17-genetski-kod/index.html">
+<link rel="alternate" hreflang="es" href="../../../es/izdanja/17-genetski-kod/index.html">
+<link rel="alternate" hreflang="ru" href="../../../ru/izdanja/17-genetski-kod/index.html">
+<link rel="stylesheet" href="../../../sajt/sajt.css">
+</head>
+<body>
+<header class="glava"><a href="../../index.html">Rast · atlas des formes vivantes</a><span>Édition 17 · Code de la vie</span></header>
+<main class="izdanje">
+<h1>Code génétique : trois lettres pour un acide aminé</h1>
+<p class="uvod">Devant vous se trouve la table du code génétique : 16 colonnes et 4 rangées, les cases colorées par groupes d'acides aminés. La ligne sombre suit les codons de la séquence de départ, la ligne rouge les codons de la séquence après modification. Déplacez le lieu de la modification, changez le cadre de lecture ou choisissez une autre modification et observez comment le chemin change.</p>
+<div class="radni">
+<div class="pano">
+<section id="prikaz" aria-label="Affichage du modèle"></section>
+<section id="kontrole" aria-label="Paramètres du modèle"></section>
+</div>
+<div class="tekst">
+<section id="objasnjenje">
+<h2>Comment le modèle fonctionne</h2>
+<p>La séquence d'ARNm est une suite des lettres U, C, A et G. Elle se lit par triplets, sans chevauchement, à partir d'un emplacement donné. Chaque triplet est un codon et porte un acide aminé ou un stop. <a data-vidi="crick1961" href="#izvori">Crick et collaborateurs (1961)</a> ont montré que le code génétique se lit par groupes de trois bases ou un multiple de trois, sans chevauchement, à partir d'un point de départ fixe. <a data-vidi="nirenberg1961" href="#izvori">Nirenberg et Matthaei (1961)</a> ont montré dans un système sans cellule que les polyribonucléotides synthétiques déterminent une séquence d'acides aminés, début du décodage des codons. C'est pourquoi le modèle comporte 64 codons : quatre lettres sur trois emplacements donnent 4 · 4 · 4 = 64. Ils donnent 20 acides aminés et un stop, car plusieurs codons portent le même acide aminé : la leucine, la sérine et l'arginine ont six codons chacune, la méthionine et le tryptophane un chacun, et le stop en a trois.</p>
+<p class="formula">Codon <i>abc</i> = 16·<i>a</i> + 4·<i>b</i> + <i>c</i>, avec U = 0, C = 1, A = 2, G = 3</p>
+<p>Le remplacement d'une base ne change qu'un seul codon, donc au plus un acide aminé. Si le nouveau codon porte un stop, la lecture s'arrête. L'insertion ou la suppression d'une base décale le cadre : tous les codons suivants sont lus dans d'autres triplets. Trois bases insérées consécutivement ajoutent un codon entier, donc le cadre revient à l'état initial après elles. Dans la table, vous voyez cela comme un chemin à travers les cases : la ligne sombre est la séquence de départ, la ligne rouge est la séquence après modification. Quand vous choisissez la lecture, vous voyez la séquence de bases et en dessous des bandes de triplets par acide aminé, d'abord pour la séquence de départ, puis pour la séquence modifiée. Le cadre de lecture décale le début des triplets d'une ou deux bases.</p>
+</section>
+<section id="provera">
+<h2>Ce qui est vérifié</h2>
+<p>Ces affirmations, l'ordinateur les vérifie sur le cœur du modèle à chaque modification de l'atlas :</p>
+<ul>
+<li>La dégénérescence a 21 clés, la somme des codons est 64, Leu, Ser et Arg ont 6 chacun, Met et Trp 1 chacun, Ile 3, et stop 3.</li>
+<li>Somme des remplacements à travers tous les 64 codons : silencieux 138, remplacement 392, absurde 23, perteStop 23.</li>
+<li>Trois insertions d'une base (U avant l'emplacement 6, G avant 12, C avant 18) donnent 13 acides aminés sans stop, les six derniers comme dans la séquence de départ.</li>
+</ul>
+</section>
+<section id="granice">
+<h2>Limites du modèle</h2>
+<p class="oznaka">Un modèle, pas un organisme.</p>
+<p>Le modèle utilise uniquement le code standard et n'affirme pas que tous les organismes le lisent de la même manière. La séquence est unique et fixe, donc chaque modification part de la même séquence de départ. Un nouveau stop interrompt la séquence, et aussi pour trois bases insérées. Le modèle suit seulement la séquence d'acides aminés, pas son effet.</p>
+</section>
+<section id="izvori">
+<h2>Sources</h2>
+<ol>
+<li data-izvor="crick1961">Crick, F. H. C., Barnett, L., Brenner, S., Watts-Tobin, R. J. (1961). General Nature of the Genetic Code for Proteins. <i>Nature 192(4809): 1227–1232</i>. <a href="https://doi.org/10.1038/1921227a0">doi:10.1038/1921227a0</a></li>
+<li data-izvor="nirenberg1961">Nirenberg, M. W., Matthaei, J. H. (1961). The dependence of cell-free protein synthesis in E. coli upon naturally occurring or synthetic polyribonucleotides. <i>Proceedings of the National Academy of Sciences 47(10): 1588–1602</i>. <a href="https://doi.org/10.1073/pnas.47.10.1588">doi:10.1073/pnas.47.10.1588</a></li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<footer class="podnozje"><span>Rast · atlas des formes vivantes</span><span>La simulation est une hypothèse, pas un organisme.</span></footer>
+<script src="../../t.js"></script>
+<script src="prevod.js"></script>
+<script src="../../../izdanja/17-genetski-kod/model.js"></script>
+<script src="../../../zajednicko/okvir.js"></script>
+<script>RastOkvir.pokreni(RastModel);</script>
+<script src="../spisak.js"></script>
+<script src="../../../jezici.js"></script>
+<script src="../../../sajt/sajt.js"></script>
+</body>
+</html>

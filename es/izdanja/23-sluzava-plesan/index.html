@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es" data-koren="../../../" data-strana="izdanja/23-sluzava-plesan/index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Red del moho mucilaginoso: los tubos se engrosan donde fluye más · Rast</title>
+<link rel="stylesheet" href="../../../zajednicko/stil.css">
+<link rel="alternate" hreflang="sr-Latn" href="../../../izdanja/23-sluzava-plesan/index.html">
+<link rel="alternate" hreflang="en" href="../../../en/izdanja/23-sluzava-plesan/index.html">
+<link rel="alternate" hreflang="de" href="../../../de/izdanja/23-sluzava-plesan/index.html">
+<link rel="alternate" hreflang="fr" href="../../../fr/izdanja/23-sluzava-plesan/index.html">
+<link rel="alternate" hreflang="es" href="../../../es/izdanja/23-sluzava-plesan/index.html">
+<link rel="alternate" hreflang="ru" href="../../../ru/izdanja/23-sluzava-plesan/index.html">
+<link rel="stylesheet" href="../../../sajt/sajt.css">
+</head>
+<body>
+<header class="glava"><a href="../../index.html">Rast · atlas de formas vivas</a><span>Edición 23 · Colectivos</span></header>
+<main class="izdanje">
+<h1>Red del moho mucilaginoso: los tubos se engrosan donde fluye más</h1>
+<p class="uvod">Ante usted hay una red de 11 × 11 nodos. Las líneas finas y pálidas son todos los tubos, y el grosor de los tubos en color ocre son aquellos por los que aún fluye suficiente. Los círculos rojizos son las fuentes de alimento. Mueva el tamaño de la red, el número de fuentes de alimento, el número de pasos y el exponente γ, y observe qué tubos quedan.</p>
+<div class="radni">
+<div class="pano">
+<section id="prikaz" aria-label="Vista del modelo"></section>
+<section id="kontrole" aria-label="Parámetros del modelo"></section>
+</div>
+<div class="tekst">
+<section id="objasnjenje">
+<h2>Cómo funciona el modelo</h2>
+<p>La red de moho es un grafo. Los nodos son puntos y las aristas son tubos entre ellos. <a data-vidi="tero2010" href="#izvori">Tero y colaboradores (2010)</a> describieron un modelo en el que los tubos del plasmodio se engrosan donde el flujo es grande y se adelgazan donde es pequeño, por lo que la red conecta las fuentes de alimento.</p>
+<p>Cada tubo tiene una longitud <i>L</i> y una conductividad <i>D</i>. Un tubo grueso tiene mayor conductividad. La presión <i>p</i> en un nodo determina el flujo: a través de un tubo fluye lo que es la conductividad por la diferencia de presiones en sus extremos, dividido por la longitud del tubo. La corriente 1 entra en la fuente y sale del sumidero. En cada nodo, la suma de los flujos a través de sus tubos debe ser cero, excepto en la fuente y el sumidero. Por lo tanto, las presiones son la solución de un sistema lineal: cada ecuación es lineal en las presiones desconocidas, y la presión del sumidero es 0. El modelo lo resuelve mediante eliminación de Gauss.</p>
+<p>Después de cada paso, la conductividad se ajusta. Un tubo por el que fluye mucho se engrosa, y un tubo por el que fluye poco se adelgaza hasta la conductividad mínima. Así, de la red inicial, en la que todos los tubos tienen conductividad 1, quedan los tubos que conectan las fuentes de alimento. La fuente y el sumidero se alternan: en cada paso, la corriente entra en una fuente de alimento y sale de la siguiente en el círculo. Por lo tanto, cada fuente de alimento se encuentra tanto en el papel de fuente como en el papel de sumidero.</p>
+<p>Mueva los parámetros y observe. Un exponente γ menor conserva más tubos, y uno mayor los elimina; por encima de aproximadamente 1,3, el número de tubos vivos ya no disminuye de manera regular. Con más pasos, la red se adelgaza primero de forma abrupta, y entonces las fuentes de alimento pueden permanecer temporalmente desconectadas, y luego se recupera parcialmente y se estabiliza. Con más fuentes de alimento, generalmente quedan más tubos, pero no siempre: con un γ mayor, cinco fuentes pueden dejar menos tubos que cuatro. Cuando reduce la red, las mismas reglas funcionan con un menor número de nodos.</p>
+<p class="formula"><i>Q</i> = <i>D</i> · (<i>p</i><sub>a</sub> − <i>p</i><sub>b</sub>) / <i>L</i>, y luego <i>D</i>′ = max(1e-6, <i>D</i> + <i>dt</i> · (|<i>Q</i>|<sup>γ</sup> − <i>D</i>))</p>
+</section>
+<section id="provera">
+<h2>Lo que se ha verificado</h2>
+<p>Estas afirmaciones las verifica la computadora sobre el núcleo del modelo en cada cambio del atlas:</p>
+<ul>
+<li>Un tubo de longitud 2 y conductividad 3 da presiones (2/3, 0) y flujo 1, y al revés, un tubo con flujo asignado −1 (dentro de 1e-12).</li>
+<li>Dos tubos paralelos de longitud 1 y 2, ambos con conductividad 1, dan una presión de fuente de 2/3 y flujos 2/3 y 1/3 (dentro de 1e-12).</li>
+<li>Un puente de Wheatstone equilibrado con todas las conductividades 1 da presiones (1; 0,5; 0,5; 0) y flujo 0 a través del puente (dentro de 1e-12).</li>
+<li>En una red 5 × 5 sin pasos hay 72 aristas con conductividad 1, y la comida es [5, 9].</li>
+<li>Para k = 7, m = 3, γ = 1,5 y 200 pasos: los tubos vivos (umbral 0,05) son al menos 2 y menos de una quinta parte, y conectan toda la comida.</li>
+</ul>
+</section>
+<section id="granice">
+<h2>Límites del modelo</h2>
+<p class="oznaka">Modelo, no organismo.</p>
+<p>La red es pequeña y regular: una rejilla con diagonales, no una red real de plasmodio. Las fuentes de alimento están en lugares dados. El par fuente-sumidero se alterna por turno, no al azar. La forma de la regla de ajuste (|<i>Q</i>|<sup>γ</sup>, corriente unitaria, paso 0,25 y conductividad mínima 1e-6) es un acuerdo de esta edición y una simplificación, no una ecuación copiada del funcionamiento. El modelo no calcula crecimiento, comida ni tiempo en unidades reales.</p>
+</section>
+<section id="izvori">
+<h2>Fuentes</h2>
+<ol>
+<li data-izvor="tero2010">Tero, A., Takagi, S., Saigusa, T., Ito, K., Bebber, D. P., Fricker, M. D., Yumiki, K., Kobayashi, R., Nakagaki, T. (2010). Rules for Biologically Inspired Adaptive Network Design. <i>Science 327(5964): 439–442</i>. <a href="https://doi.org/10.1126/science.1177894">doi:10.1126/science.1177894</a></li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<footer class="podnozje"><span>Rast · atlas de formas vivas</span><span>La simulación es una hipótesis, no un organismo.</span></footer>
+<script src="../../t.js"></script>
+<script src="prevod.js"></script>
+<script src="../../../izdanja/23-sluzava-plesan/model.js"></script>
+<script src="../../../zajednicko/okvir.js"></script>
+<script>RastOkvir.pokreni(RastModel);</script>
+<script src="../spisak.js"></script>
+<script src="../../../jezici.js"></script>
+<script src="../../../sajt/sajt.js"></script>
+</body>
+</html>

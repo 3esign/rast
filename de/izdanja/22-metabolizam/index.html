@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="de" data-koren="../../../" data-strana="izdanja/22-metabolizam/index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Körpergröße und Stoffwechsel: Verbrauch wächst langsamer als die Masse · Rast</title>
+<link rel="stylesheet" href="../../../zajednicko/stil.css">
+<link rel="alternate" hreflang="sr-Latn" href="../../../izdanja/22-metabolizam/index.html">
+<link rel="alternate" hreflang="en" href="../../../en/izdanja/22-metabolizam/index.html">
+<link rel="alternate" hreflang="de" href="../../../de/izdanja/22-metabolizam/index.html">
+<link rel="alternate" hreflang="fr" href="../../../fr/izdanja/22-metabolizam/index.html">
+<link rel="alternate" hreflang="es" href="../../../es/izdanja/22-metabolizam/index.html">
+<link rel="alternate" hreflang="ru" href="../../../ru/izdanja/22-metabolizam/index.html">
+<link rel="stylesheet" href="../../../sajt/sajt.css">
+</head>
+<body>
+<header class="glava"><a href="../../index.html">Rast · atlas lebendiger Formen</a><span>Ausgabe 22 · Wachstum und Populationen</span></header>
+<main class="izdanje">
+<h1>Körpergröße und Stoffwechsel: Verbrauch wächst langsamer als die Masse</h1>
+<p class="uvod">Zwei doppelt logaritmische Diagramme zeigen den Verbrauch gegenüber der Masse und den spezifischen Verbrauch gegenüber der Masse. Verschieben Sie den Exponenten, die Anzahl der Punkte, die Streuung und den Samen, und beobachten Sie, wie sich die geschätzte Gerade von der vorgegebenen abweicht.</p>
+<div class="radni">
+<div class="pano">
+<section id="prikaz" aria-label="Modellanzeige"></section>
+<section id="kontrole" aria-label="Modellparameter"></section>
+</div>
+<div class="tekst">
+<section id="objasnjenje">
+<h2>Wie das Modell funktioniert</h2>
+<p>Das Modell nimmt an, dass der Energieverbrauch eines Körpers der Masse <i>M</i> gleich ist mit <i>B</i> = <i>B</i><sub>0</sub>·<i>M</i><sup>b</sup>. Im log-log-Verhältnis ist das eine Gerade: ln <i>B</i> = ln <i>B</i><sub>0</sub> + <i>b</i>·ln <i>M</i>, daher ist die Steigung der Gerade genau der Exponent <i>b</i>. Der Exponent 1 bedeutet einen Verbrauch proportional zur Masse, der Exponent 2/3 proportional zur Körperoberfläche (Masse hoch 2/3), und der Exponent von etwa 3/4 ist derjenige, der Gegenstand dieser Seite ist. <a data-vidi="kleiber1932" href="#izvori">Kleiber (1932)</a> hat durch Messungen gezeigt, dass der Energieverbrauch mit der Körpermasse als Potenz mit einem Exponenten von etwa 3/4 wächst.</p>
+<p>Der spezifische Verbrauch ist <i>B</i>/<i>M</i> = <i>B</i><sub>0</sub>·<i>M</i><sup>b−1</sup>. Daher nimmt er für <i>b</i> &lt; 1 mit der Masse ab, für <i>b</i> = 1 ist er konstant, und für <i>b</i> &gt; 1 wächst er. Auf dem unteren Diagramm ist das eine Gerade mit der Steigung <i>b</i> − 1.</p>
+<p>Der Exponent wird durch gewöhnliche lineare Regression von ln <i>B</i> auf ln <i>M</i> über die Punkte des Generators geschätzt. Der Standardfehler <code>se</code> gibt an, wie unsicher die Steigung ist, und <i>R</i>², wie eng die Punkte um die Gerade liegen. Der Parameter <code>sum</code> fügt Streuung um das Gesetz hinzu, <code>n</code> ändert die Anzahl der Punkte, und <code>seme</code> eine andere Folge von Zufallszahlen. Mehr Streuung und weniger Punkte ergeben eine unsicherere Schätzung, nicht ein anderes Gesetz: das vorgegebene Gesetz bleibt gleich, und die geschätzte Gerade ist selten.</p>
+<p class="formula"><i>B</i> = <i>B</i><sub>0</sub>·<i>M</i><sup>b</sup>, und <i>B</i>/<i>M</i> = <i>B</i><sub>0</sub>·<i>M</i><sup>b−1</sup>.</p>
+</section>
+<section id="provera">
+<h2>Was geprüft wurde</h2>
+<p>Diese Behauptungen prüft der Computer anhand des Modellkerns bei jeder Änderung des Atlas:</p>
+<ul>
+<li><code>potrosnja(16, 2, 3/4)</code> ergibt 16, und <code>faktor(2, 3/4)</code> ergibt 1,6818.</li>
+<li>Regression auf ln <i>M</i> = 0, 1, 2 und ln <i>B</i> = 1, 3, 2 ergibt <i>b</i> = 0,5, <i>R</i>² = 0,25 und <code>se</code> = 0,8660.</li>
+<li>Bei 4000 Punkten ist die Schätzung <i>b</i> = 0,75 ± 0,01, <i>B</i><sub>0</sub> = 3 ± 5 %, und <i>R</i>² &gt; 0,98.</li>
+<li><code>pravac</code> mit <i>m</i> = 8 ergibt 9 Punkte auf dem Gesetz, und Regression darauf gibt <i>b</i> und <i>R</i>² = 1 zurück.</li>
+</ul>
+</section>
+<section id="granice">
+<h2>Grenzen des Modells</h2>
+<p class="oznaka">Ein Modell, kein Organismus.</p>
+<p>Alle Punkte sind synthetisch: sie entstehen aus dem Gesetz mit dem vorgegebenen Exponenten und zufälliger Streuung, nicht aus Messungen an Tieren. Die Schätzung des Exponenten aus ihnen zeigt nur, wie die Regression funktioniert und wie sehr die Streuung die Steigung verwischt. Das Modell behauptet nicht, welcher Exponent für reale Arten zutrifft noch warum er so ist, und Masse und Verbrauch sind in relativen Einheiten. Die Erklärung über ein verzweigtes Netzwerk, das den Körper versorgt, wird hier nicht berechnet.</p>
+</section>
+<section id="izvori">
+<h2>Quellen</h2>
+<ol>
+<li data-izvor="kleiber1932">Kleiber, M. (1932). Body size and metabolism. <i>Hilgardia 6(11): 315–353</i>. <a href="https://doi.org/10.3733/hilg.v06n11p315">doi:10.3733/hilg.v06n11p315</a></li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<footer class="podnozje"><span>Rast · atlas lebendiger Formen</span><span>Die Simulation ist eine Hypothese, kein Organismus.</span></footer>
+<script src="../../t.js"></script>
+<script src="prevod.js"></script>
+<script src="../../../izdanja/22-metabolizam/model.js"></script>
+<script src="../../../zajednicko/okvir.js"></script>
+<script>RastOkvir.pokreni(RastModel);</script>
+<script src="../spisak.js"></script>
+<script src="../../../jezici.js"></script>
+<script src="../../../sajt/sajt.js"></script>
+</body>
+</html>

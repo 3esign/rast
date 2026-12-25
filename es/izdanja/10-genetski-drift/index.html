@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es" data-koren="../../../" data-strana="izdanja/10-genetski-drift/index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deriva genética: azar en una población pequeña · Rast</title>
+<link rel="stylesheet" href="../../../zajednicko/stil.css">
+<link rel="alternate" hreflang="sr-Latn" href="../../../izdanja/10-genetski-drift/index.html">
+<link rel="alternate" hreflang="en" href="../../../en/izdanja/10-genetski-drift/index.html">
+<link rel="alternate" hreflang="de" href="../../../de/izdanja/10-genetski-drift/index.html">
+<link rel="alternate" hreflang="fr" href="../../../fr/izdanja/10-genetski-drift/index.html">
+<link rel="alternate" hreflang="es" href="../../../es/izdanja/10-genetski-drift/index.html">
+<link rel="alternate" hreflang="ru" href="../../../ru/izdanja/10-genetski-drift/index.html">
+<link rel="stylesheet" href="../../../sajt/sajt.css">
+</head>
+<body>
+<header class="glava"><a href="../../index.html">Rast · atlas de formas vivas</a><span>Edición 10 · Código de la vida</span></header>
+<main class="izdanje">
+<h1>Deriva genética: azar en una población pequeña</h1>
+<p class="uvod">Ante usted ve ocho trayectorias delgadas de la frecuencia del alelo A a través de 100 generaciones en una población de 20 copias del gen. Cada trayectoria es una serie de extracciones aleatorias: algunas terminan en 0, otras en 1. Detrás de ellas hay una banda p₀ ± σₜ, una línea horizontal discontinua en p₀ y una curva gruesa Hₜ/H₀. Mueva n, p₀, número de generaciones, número de trayectorias y semilla, o cambie la visualización a la distribución a través del tiempo.</p>
+<div class="radni">
+<div class="pano">
+<section id="prikaz" aria-label="Visualización del modelo"></section>
+<section id="kontrole" aria-label="Parámetros del modelo"></section>
+</div>
+<div class="tekst">
+<section id="objasnjenje">
+<h2>Cómo funciona el modelo</h2>
+<p>En el modelo hay en la población <i>n</i> copias del gen. La siguiente generación surge extrayendo <i>n</i> copias con reemplazo de la anterior: si en la anterior había <i>i</i> copias del alelo A, cada extracción da A con probabilidad <i>i</i>/<i>n</i>, por lo que el número <i>j</i> en la siguiente generación tiene una distribución binomial. <a data-vidi="wright1931" href="#izvori">Wright (1931)</a> analizó cómo el muestreo aleatorio de genes en una población pequeña cambia su frecuencia y con el tiempo reduce la diversidad.</p>
+<p>La frecuencia cambia incluso sin selección porque cada generación es una muestra finita: el número extraído de copias casi nunca es exactamente <i>i</i>, sino <i>i</i> más o menos unos pocos. Esas desviaciones no se anulan solas, porque la siguiente generación parte de un nuevo número. Por eso la frecuencia esperada se mantiene en p₀, la deriva no tiene dirección, y una trayectoria individual sin embargo vaga y finalmente llega a 0 o a 1, donde ya no hay extracción que pueda devolverla. Cuando reduce n, las trayectorias llegan más rápido a los bordes, y la banda p₀ ± σₜ se ensancha más rápido.</p>
+<p>La diversidad disminuye porque el vagar aleatorio separa las trayectorias: cuanto más duran, mayor es la probabilidad de que el alelo A se pierda o se fije, y en ambos casos en la población queda solo un alelo. Por eso la heterocigosidad esperada disminuye según la ley Hₜ/H₀ = (1 − 1/n)ᵗ, y el tiempo medio de disminución es ln 2 / −ln(1 − 1/n). En una población más pequeña cada generación es una muestra más pequeña, por lo que la desviación es mayor y la diversidad se pierde más rápido: la curva Hₜ/H₀ en la imagen cae más pronunciada cuando reduce n.</p>
+<p>La probabilidad de fijación del alelo A igual a la frecuencia inicial significa que el azar es justo con el alelo: un alelo que al principio es raro tiene tantas posibilidades de quedar solo al final como su proporción inicial. En la visualización de la distribución ve cómo las barras de probabilidad con el tiempo se agrupan en los bordes, y en el centro quedan cada vez menos.</p>
+<p class="formula"><i>j</i> ~ Bin(<i>n</i>, <i>i</i>/<i>n</i>): &nbsp; P(<i>j</i> | <i>i</i>) = C(<i>n</i>, <i>j</i>) · (<i>i</i>/<i>n</i>)<sup><i>j</i></sup> · (1 − <i>i</i>/<i>n</i>)<sup><i>n</i>−<i>j</i></sup>; &nbsp; H<sub><i>t</i></sub>/H<sub>0</sub> = (1 − 1/<i>n</i>)<sup><i>t</i></sup></p>
+</section>
+<section id="provera">
+<h2>Lo que se ha verificado</h2>
+<p>Estas afirmaciones el ordenador las verifica sobre el núcleo del modelo en cada cambio del atlas:</p>
+<ul>
+<li>Cada fila <code>prelaz(10)</code> es Bin(10, <i>i</i>/10) y suma 1; 0 y <i>n</i> son estados absorbentes.</li>
+<li><code>raspodela</code> coincide con la multiplicación independiente (10⁻¹²).</li>
+<li>La frecuencia esperada no cambia: la deriva no tiene dirección.</li>
+<li>La heterocigosidad esperada disminuye exactamente como H₀·(1 − 1/<i>n</i>)ᵗ.</li>
+<li>Después de suficientes generaciones el alelo se fija con probabilidad igual a la frecuencia inicial; en la generación 0 ambas probabilidades son 0.</li>
+<li><code>putanja</code> coincide exactamente con un cálculo independiente del mismo generador, y después de la pérdida o fijación no hay retorno.</li>
+</ul>
+</section>
+<section id="granice">
+<h2>Límites del modelo</h2>
+<p class="oznaka">Modelo, no organismo.</p>
+<p>La población es de tamaño constante, las generaciones no se solapan, y el modelo no tiene selección, mutación ni migración. <i>n</i> es el número de copias del gen, no el número de individuos. Las trayectorias son una ilustración de un generador de números aleatorios, no una medición. El modelo no afirma nada sobre poblaciones reales, su tamaño, historia ni velocidad de cambios.</p>
+</section>
+<section id="izvori">
+<h2>Fuentes</h2>
+<ol>
+<li data-izvor="wright1931">Wright, S. (1931). Evolution in Mendelian Populations. <i>Genetics 16(2): 97–159</i>. <a href="https://doi.org/10.1093/genetics/16.2.97">doi:10.1093/genetics/16.2.97</a></li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<footer class="podnozje"><span>Rast · atlas de formas vivas</span><span>La simulación es una hipótesis, no un organismo.</span></footer>
+<script src="../../t.js"></script>
+<script src="prevod.js"></script>
+<script src="../../../izdanja/10-genetski-drift/model.js"></script>
+<script src="../../../zajednicko/okvir.js"></script>
+<script>RastOkvir.pokreni(RastModel);</script>
+<script src="../spisak.js"></script>
+<script src="../../../jezici.js"></script>
+<script src="../../../sajt/sajt.js"></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es" data-koren="../../../" data-strana="izdanja/19-nervatura-lista/index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nervadura de la hoja: nervios que buscan la hormona · Rast</title>
+<link rel="stylesheet" href="../../../zajednicko/stil.css">
+<link rel="alternate" hreflang="sr-Latn" href="../../../izdanja/19-nervatura-lista/index.html">
+<link rel="alternate" hreflang="en" href="../../../en/izdanja/19-nervatura-lista/index.html">
+<link rel="alternate" hreflang="de" href="../../../de/izdanja/19-nervatura-lista/index.html">
+<link rel="alternate" hreflang="fr" href="../../../fr/izdanja/19-nervatura-lista/index.html">
+<link rel="alternate" hreflang="es" href="../../../es/izdanja/19-nervatura-lista/index.html">
+<link rel="alternate" hreflang="ru" href="../../../ru/izdanja/19-nervatura-lista/index.html">
+<link rel="stylesheet" href="../../../sajt/sajt.css">
+</head>
+<body>
+<header class="glava"><a href="../../index.html">Rast · atlas de formas vivas</a><span>Edición 19 · Plantas</span></header>
+<main class="izdanje">
+<h1>Nervadura de la hoja: nervios que buscan la hormona</h1>
+<p class="uvod">La hoja es una elipse, y en ella hay fuentes de auxina. Las venas crecen desde la base de la hoja hacia las fuentes, por lo que la red se ramifica, y en la nervadura cerrada se une en bucles. Mueve el número de fuentes, el anillo de desaparición, el máximo de pasos, la semilla y el tipo de nervadura.</p>
+<div class="radni">
+<div class="pano">
+<section id="prikaz" aria-label="Vista del modelo"></section>
+<section id="kontrole" aria-label="Parámetros del modelo"></section>
+</div>
+<div class="tekst">
+<section id="objasnjenje">
+<h2>Cómo funciona el modelo</h2>
+<p>La hoja es una elipse x²/a² + y²/b² ≤ 1, y la raíz de la vena es su base. En la hoja hay puntos dados — fuentes de hormona (auxina). Cada fuente atrae las venas: el nodo que le está más cercano crece hacia ella por un paso D, y la fuente desaparece cuando una vena se acerca a menos de dk. Así las venas buscan la hormona, y la red surge sin un plan predeterminado. <a data-vidi="runions2005" href="#izvori">Runions y colaboradores (2005)</a> introdujeron un algoritmo en el que las fuentes de auxina atraen a las puntas de vena más cercanas, por lo que la red de venas se ramifica y se cierra en bucles mientras la hoja crece.</p>
+<p>En la nervadura abierta, una fuente atrae solo al nodo más cercano, por lo que la red solo se ramifica. En la nervadura cerrada, atrae a varios nodos — estos son los vecinos relativos: un nodo es vecino de una fuente si ningún otro nodo j está al mismo tiempo más cerca de la fuente y más cerca del nodo i. Por eso una fuente puede atraer dos o tres puntas a la vez. Cuando tal fuente desaparece, los nuevos nodos que sus vecinos generaron en ese paso se unen con venas adicionales — estas son las conexiones transversales rojas que cierran los bucles.</p>
+<p>Un nodo no crece en dos casos. Si varias fuentes lo tiran en direcciones diferentes, y las atracciones se anulan (la suma de vectores unitarios tiene una longitud menor que 0,2), el nodo permanece quieto. Si la nueva posición quedara más cerca de D/2 a un nodo antiguo, la posición está ocupada y el nodo no crece. Ambas reglas protegen la red de solapamientos.</p>
+<p>El parámetro dk determina el anillo de desaparición: un dk mayor significa que la fuente desaparece antes, por lo que hay menos nodos y puntas. La longitud total de las venas en promedio disminuye, pero en la nervadura cerrada una red individual puede ser más larga. Más fuentes dan una red más densa. El grosor de la vena sigue el número de nodos que soporta (la raíz soporta todos), y eso es un conteo en el modelo, no una medición del flujo de hormona.</p>
+<p class="formula">Nueva posición: <i>v</i>′ = <i>v</i> + <i>D</i>·<i>z</i>/|<i>z</i>|, donde <i>z</i> = Σ<sub><i>s</i> ∈ <i>A</i>(<i>v</i>)</sub> (<i>s</i> − <i>v</i>)/|<i>s</i> − <i>v</i>|, y el nodo crece solo si |<i>z</i>| ≥ 0,2. Hoja: <i>x</i>²/<i>a</i>² + <i>y</i>²/<i>b</i>² ≤ 1.</p>
+</section>
+<section id="provera">
+<h2>Qué se ha verificado</h2>
+<p>Estas afirmaciones el ordenador las verifica sobre el núcleo del modelo en cada cambio del atlas:</p>
+<ul>
+<li>Una fuente en (0, 5) y un nodo (0, 0) dan en un paso el nodo (0, 1).</li>
+<li>Nodos (0, 0) y (2, 0) con fuente (1; 1,2): nervadura abierta da un nodo nuevo, cerrada dos y un bucle [2, 3].</li>
+<li>Una fuente (0, 5) da una cadena de 6 nodos en 5 pasos, y maxKoraka 3 y 0 detienen el crecimiento.</li>
+<li>Para el ejemplo manual [5, 3, 1, 1, 1] el protocolo concuerda con el cálculo a través de padres, y la longitud es 12 con bucle y 7 sin él.</li>
+<li>Con los valores predeterminados la red tiene 291 nodos, 59 bucles y una longitud de 33,13.</li>
+</ul>
+</section>
+<section id="granice">
+<h2>Límites del modelo</h2>
+<p class="oznaka">Modelo, no organismo.</p>
+<p>La hoja no crece: la elipse es la misma desde el principio y todas las fuentes existen de inmediato, mientras que el algoritmo original añade fuentes en una hoja que crece. Las fuentes son aleatorias de un generador. La regla de los bucles (vecinos relativos y unión de nuevos nodos) está simplificada y no se afirma que sea igual que en el trabajo original. Las condiciones de equilibrio (|z| &lt; 0,2) y de ocupación (D/2) son reglas de este modelo, no del original. No hay flujo de hormona ni proteínas transportadoras, la forma es una elipse plana, y el resultado depende de la semilla.</p>
+</section>
+<section id="izvori">
+<h2>Fuentes</h2>
+<ol>
+<li data-izvor="runions2005">Runions, A., Fuhrer, M., Lane, B., Federl, P., Rolland-Lagan, A.-G., Prusinkiewicz, P. (2005). Modeling and visualization of leaf venation patterns. <i>ACM Transactions on Graphics 24(3): 702–711</i>. <a href="https://doi.org/10.1145/1073204.1073251">doi:10.1145/1073204.1073251</a></li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<footer class="podnozje"><span>Rast · atlas de formas vivas</span><span>La simulación es una hipótesis, no un organismo.</span></footer>
+<script src="../../t.js"></script>
+<script src="prevod.js"></script>
+<script src="../../../izdanja/19-nervatura-lista/model.js"></script>
+<script src="../../../zajednicko/okvir.js"></script>
+<script>RastOkvir.pokreni(RastModel);</script>
+<script src="../spisak.js"></script>
+<script src="../../../jezici.js"></script>
+<script src="../../../sajt/sajt.js"></script>
+</body>
+</html>

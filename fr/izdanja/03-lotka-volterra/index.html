@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fr" data-koren="../../../" data-strana="izdanja/03-lotka-volterra/index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prédateur et proie : les équations de Lotka et Volterra · Rast</title>
+<link rel="stylesheet" href="../../../zajednicko/stil.css">
+<link rel="alternate" hreflang="sr-Latn" href="../../../izdanja/03-lotka-volterra/index.html">
+<link rel="alternate" hreflang="en" href="../../../en/izdanja/03-lotka-volterra/index.html">
+<link rel="alternate" hreflang="de" href="../../../de/izdanja/03-lotka-volterra/index.html">
+<link rel="alternate" hreflang="fr" href="../../../fr/izdanja/03-lotka-volterra/index.html">
+<link rel="alternate" hreflang="es" href="../../../es/izdanja/03-lotka-volterra/index.html">
+<link rel="alternate" hreflang="ru" href="../../../ru/izdanja/03-lotka-volterra/index.html">
+<link rel="stylesheet" href="../../../sajt/sajt.css">
+</head>
+<body>
+<header class="glava"><a href="../../index.html">Rast · atlas des formes vivantes</a><span>Édition 03 · Croissance et populations</span></header>
+<main class="izdanje">
+<h1>Prédateur et proie : les équations de Lotka et Volterra</h1>
+<p class="uvod">Sur l'image, un cercle que proie et prédateur décrivent ensemble : la proie se lit horizontalement, le prédateur verticalement. Déplace les taux de croissance et de rencontre et regarde comment le cercle s'étend ou se rétrécit. L'affichage « Flux dans le temps » montre les mêmes effectifs sous forme de deux courbes.</p>
+<div class="radni">
+<div class="pano">
+<section id="prikaz" aria-label="Affichage du modèle"></section>
+<section id="kontrole" aria-label="Paramètres du modèle"></section>
+</div>
+<div class="tekst">
+<section id="objasnjenje">
+<h2>Comment le modèle fonctionne</h2>
+<p>Lorsqu'une espèce se nourrit d'une autre, l'effectif des deux peut croître et décroître au rythme l'une de l'autre, et le prédateur est en retard sur la proie. <a data-vidi="lotka1920" href="#izvori">Lotka (1920)</a> a analysé ces relations rythmiques et oscillatoires dans un système où une espèce se nourrit d'une autre, et <a data-vidi="volterra1926" href="#izvori">Volterra (1926)</a> a décrit mathématiquement les fluctuations des effectifs d'espèces vivant ensemble. Les équations portent les deux noms.</p>
+<p>Le modèle comporte quatre termes. La proie <i>x</i> sans prédateur croît au taux α. Le terme β·<i>x</i>·<i>y</i> est la perte de proie lors des rencontres : les rencontres sont proportionnelles au nombre de proies et au nombre de prédateurs. Le prédateur <i>y</i> reçoit δ·<i>x</i>·<i>y</i> de ces mêmes rencontres, et sans proie il décroît au taux γ.</p>
+<p>Le prédateur est en retard car il ne croît que lorsque la proie est abondante. Lorsque la proie augmente, le prédateur trouve de la nourriture et se multiplie ; la prédation accrue décime la proie ; le prédateur alors affamé décroît, et la proie repousse. L'équilibre est le point (γ/δ, α/β) où les deux dérivées sont nulles : qui en part, y reste.</p>
+<p>Chaque autre trajectoire est une courbe fermée autour de l'équilibre. La raison est la quantité V = δ·<i>x</i> − γ·ln <i>x</i> + β·<i>y</i> − α·ln <i>y</i>, qui ne change pas le long de la solution : la trajectoire reste sur une « isohipse » de cette quantité et revient au point de départ. C'est pourquoi la taille du cercle dépend pour toujours de l'état initial. Près de l'équilibre, un cycle dure 2π/√(αγ).</p>
+<p>Quand tu modifies les paramètres : une α plus grande élève le nombre d'équilibre de prédateurs α/β, et une δ plus grande abaisse le nombre d'équilibre de proies γ/δ. Un départ proche de l'équilibre donne un petit cercle, dont le rythme est proche de 2π/√(αγ). Un départ éloigné donne un cercle allongé, avec un bond brutal de la proie et une longue chute. Le calcul sur l'image est la classique méthode de Runge–Kutta du quatrième ordre.</p>
+<p class="formula">d<i>x</i>/d<i>t</i> = α<i>x</i> − β<i>x</i><i>y</i> &nbsp;·&nbsp; d<i>y</i>/d<i>t</i> = δ<i>x</i><i>y</i> − γ<i>y</i></p>
+</section>
+<section id="provera">
+<h2>Ce qui a été vérifié</h2>
+<p>Ces affirmations, l'ordinateur les vérifie sur le cœur du modèle à chaque modification de l'atlas (α = 2/3, β = 4/3, γ = δ = 1) :</p>
+<ul>
+<li>L'équilibre est (γ/δ, α/β) = (1 ; 0,5), la dérivée y est nulle, et la solution qui y commence y reste.</li>
+<li>La solution à partir de (1,2 ; 1,1) correspond à un calcul indépendant de Runge–Kutta du quatrième ordre à 10⁻⁹, et l'erreur avec un pas divisé par deux chute de 12 à 20 fois.</li>
+<li>La quantité V le long de cette solution, sur 20 unités de temps, change de moins de 10⁻⁹.</li>
+<li>La période des petites oscillations autour de l'équilibre est 2π/√(αγ), à 0,5 % près.</li>
+<li>Sans rencontre (β = δ = 0), la proie croît comme e^(αt), et le prédateur décroît comme e^(−γt).</li>
+</ul>
+</section>
+<section id="granice">
+<h2>Limites du modèle</h2>
+<p class="oznaka">Un modèle, pas un organisme.</p>
+<p>Le modèle n'affirme pas que l'effectif d'une espèce réelle est déterminé uniquement par les rencontres. Il n'y a ni espace ni âge : tous les individus sont identiques et chacun rencontre chacun de façon égale, donc le taux de rencontre β·x·y n'est que l'hypothèse la plus simple. Il n'y a pas non plus de hasard : les mêmes nombres initiaux donnent toujours la même trajectoire, sans années de chance ni de malchance. Pas de saisons, de maladies, de vieillesse, de migrations, de nourriture limitée pour la proie ni de satiété du prédateur, c'est pourquoi le cercle ne passe jamais à un équilibre stable ni au chaos. Les populations réelles se comportent rarement de façon aussi régulière, et quand elles oscillent, la raison n'est souvent pas seulement la relation prédateur-proie. Le modèle est un exercice de calcul sur le mécanisme de rétroaction, non la description d'un écosystème concret.</p>
+</section>
+<section id="izvori">
+<h2>Sources</h2>
+<ol>
+<li data-izvor="lotka1920">Lotka, A. J. (1920). Analytical Note on Certain Rhythmic Relations in Organic Systems. <i>Proceedings of the National Academy of Sciences 6(7): 410–415</i>. <a href="https://doi.org/10.1073/pnas.6.7.410">doi:10.1073/pnas.6.7.410</a></li>
+<li data-izvor="volterra1926">Volterra, V. (1926). Fluctuations in the Abundance of a Species considered Mathematically. <i>Nature 118(2972): 558–560</i>. <a href="https://doi.org/10.1038/118558a0">doi:10.1038/118558a0</a></li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<footer class="podnozje"><span>Rast · atlas des formes vivantes</span><span>La simulation est une hypothèse, pas un organisme.</span></footer>
+<script src="../../t.js"></script>
+<script src="prevod.js"></script>
+<script src="../../../izdanja/03-lotka-volterra/model.js"></script>
+<script src="../../../zajednicko/okvir.js"></script>
+<script>RastOkvir.pokreni(RastModel);</script>
+<script src="../spisak.js"></script>
+<script src="../../../jezici.js"></script>
+<script src="../../../sajt/sajt.js"></script>
+</body>
+</html>

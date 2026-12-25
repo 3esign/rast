@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="fr" data-koren="../../../" data-strana="izdanja/20-krosnja/index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Couronne par colonisation de l’espace : des branches qui cherchent leur place · Rast</title>
+<link rel="stylesheet" href="../../../zajednicko/stil.css">
+<link rel="alternate" hreflang="sr-Latn" href="../../../izdanja/20-krosnja/index.html">
+<link rel="alternate" hreflang="en" href="../../../en/izdanja/20-krosnja/index.html">
+<link rel="alternate" hreflang="de" href="../../../de/izdanja/20-krosnja/index.html">
+<link rel="alternate" hreflang="fr" href="../../../fr/izdanja/20-krosnja/index.html">
+<link rel="alternate" hreflang="es" href="../../../es/izdanja/20-krosnja/index.html">
+<link rel="alternate" hreflang="ru" href="../../../ru/izdanja/20-krosnja/index.html">
+<link rel="stylesheet" href="../../../sajt/sajt.css">
+</head>
+<body>
+<header class="glava"><a href="../../index.html">Rast · atlas des formes vivantes</a><span>Édition 20 · Plantes</span></header>
+<main class="izdanje">
+<h1>Couronne par colonisation de l’espace : des branches qui cherchent leur place</h1>
+<p class="uvod">Devant vous se dresse un arbre issu d'un tronc vers un nuage de points dans une ellipse : les branches se divisent et cherchent leur place, le tronc reste au sol. Déplacez la portée, la distance d'élimination, le nombre de points ou la graine et regardez comment la cime change.</p>
+<div class="radni">
+<div class="pano">
+<section id="prikaz" aria-label="Affichage du modèle"></section>
+<section id="kontrole" aria-label="Paramètres du modèle"></section>
+</div>
+<div class="tekst">
+<section id="objasnjenje">
+<h2>Comment fonctionne le modèle</h2>
+<p>Le nuage de points en ellipse imagine l'espace libre que la couronne doit occuper. <a data-vidi="runions2007" href="#izvori">Runions, Lane et Prusinkiewicz (2007)</a> ont introduit l'algorithme de colonisation de l'espace : les branches de l'arbre poussent vers le nuage de points d'espace libre, et un point disparaît quand une branche s'en approche.</p>
+<p>Le modèle fonctionne dans un plan. L'arbre est une suite de nœuds, et chaque nouveau nœud mémorise son parent, de sorte que les branches se forment comme des chaînes. À chaque étape, chaque point vivant trouve le nœud le plus proche. Si ce nœud est à une distance inférieure à la portée <i>dr</i>, le point l'attire. Il n'attire qu'un seul nœud, le plus proche, car sinon chaque point dans la portée tirerait la même branche dans toutes les directions. Tous les points qui attirent le même nœud s'ajoutent comme des vecteurs unitaires : la direction de croissance est la moyenne de leurs directions, et un point éloigné ne tire pas plus fort qu'un point proche. Si la somme est courte, inférieure à 0,2, les attractions s'annulent et le nœud ne croît pas. Sinon, le nœud reçoit un enfant à l'étape <i>D</i> dans cette direction, à moins que cela ne le place à moins de <i>D</i>/2 d'un nœud existant.</p>
+<p>Un point disparaît quand un nœud, ancien ou nouveau, s'en approche à une distance inférieure à <i>dk</i>. C'est pourquoi les branches cessent de croître d'elles-mêmes : quand l'espace est rempli, il n'y a plus de points pour les attirer.</p>
+<p>Regarde ce qui apparaît quand tu déplaces les paramètres. Change <i>dr</i> : dans cette plage, la portée modifie peu la couronne, car les points du nuage sont proches des branches. La hauteur et la largeur restent presque identiques, et le nombre de nœuds change de quelques pourcents. Augmente <i>dk</i> : les points disparaissent plus tôt, donc les branches se ramifient moins souvent. Change <i>n</i> : plus de points donne un nuage plus dense et une couronne plus pleine. Change la semence : les mêmes paramètres avec une autre semence donnent une autre disposition des points et un autre arbre. Dans l'affichage des points, on voit aussi les points qui ont disparu.</p>
+<p>L'épaisseur des branches suit la règle du tube : une feuille a un diamètre <i>r</i><sub>0</sub>, et une branche au ramification a un diamètre dont la <i>e</i>-ième puissance est égale à la somme des <i>e</i>-ièmes puissances des diamètres des enfants. Pour <i>e</i> = 2, cela signifie que la somme des surfaces de section des enfants est égale à la section du parent. Changer <i>e</i> ne fait que redistribuer l'épaisseur, il ne change pas la forme.</p>
+<p class="formula"><i>r</i><sup><i>e</i></sup> = Σ <i>r</i><sub><i>i</i></sub><sup><i>e</i></sup> pour les enfants <i>i</i> ; nouveau nœud : <i>v</i> + <i>D</i>·<i>z</i>/|<i>z</i>|</p>
+</section>
+<section id="provera">
+<h2>Ce qui est vérifié</h2>
+<p>Ces affirmations, l'ordinateur les vérifie sur le cœur du modèle à chaque modification de l'atlas :</p>
+<ul>
+<li>Arbre : arbre(3; 0,5) donne (0, 0), (0; 0,5), (0, 1), (0; 1,5) avec les parents −1, 0, 1, 2 ; arbre(0, 1) donne seulement la racine ; arbre(28; 0,05) a 29 nœuds.</li>
+<li>Départ : avec le tronc (0, 0), (0, 1), (0, 2) et dk = 1, les points (0,5; 0) et (0,9; 1) disparaissent, tandis que le point (1, 0) à exactement 1 reste.</li>
+<li>Étape : avec les nœuds (0, 0), (0, 1) et le point (0,1; 1,4), seul le nœud 1 croît, vers le point, pour D = 0,5 ; la portée est stricte : un point à distance 3 n'attire pas pour dr = 2,5 et 3, et attire pour 3,5.</li>
+<li>Étape : deux points à ±10° au-dessus de l'horizontale croissent vers le haut, mais pas sous ±3° (|z| ≈ 0,1) ; un point à 0,4 du nouveau nœud disparaît pour dk = 0,5, reste pour 0,35, et à exactement dk reste.</li>
+<li>Croissance : le point (0, 5) et dr = 6 donnent 6 nœuds en 5 étapes, dr = 2 ne donne pas de croissance, et maxKoraka 3 et 0 interrompent.</li>
+<li>Diamètre : un nœud avec deux feuilles et un nœud avec une feuille sous la racine donnent √3 pour e = 2, 3 pour e = 1 et ∛3 pour e = 3.</li>
+<li>L'étape concorde avec un calcul indépendant étape par étape : 14 étapes, trois semences, jusqu'à 10⁻⁹.</li>
+</ul>
+</section>
+<section id="granice">
+<h2>Limites du modèle</h2>
+<p class="oznaka">Un modèle, pas un organisme.</p>
+<p>Le modèle fonctionne dans un plan, et l'algorithme original est tridimensionnel. Le nuage est une seule ellipse, le tronc est donné, et il n'y a ni lumière, ni ombre, ni compétition des bourgeons ni croissance saisonnière. Les conditions d'équilibre (|z| &lt; 0,2) et d'occupation (D/2) sont des règles de ce modèle pour éviter que les branches ne s'emmêlent, et non de l'œuvre originale. La règle du tube est un ajout de ce modèle et n'est pas attribuée à l'origine. L'épaisseur est un dessin de la règle, pas une mesure. Les points sont aléatoires à partir d'un seul générateur, donc le résultat dépend de la semence. Un modèle, pas un vrai arbre.</p>
+</section>
+<section id="izvori">
+<h2>Sources</h2>
+<ol>
+<li data-izvor="runions2007">Runions, A., Lane, B., Prusinkiewicz, P. (2007). Modeling Trees with a Space Colonization Algorithm. <i>Eurographics Workshop on Natural Phenomena 2007: 63–70</i>. <a href="https://doi.org/10.2312/NPH/NPH07/063-070">doi:10.2312/NPH/NPH07/063-070</a></li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<footer class="podnozje"><span>Rast · atlas des formes vivantes</span><span>La simulation est une hypothèse, pas un organisme.</span></footer>
+<script src="../../t.js"></script>
+<script src="prevod.js"></script>
+<script src="../../../izdanja/20-krosnja/model.js"></script>
+<script src="../../../zajednicko/okvir.js"></script>
+<script>RastOkvir.pokreni(RastModel);</script>
+<script src="../spisak.js"></script>
+<script src="../../../jezici.js"></script>
+<script src="../../../sajt/sajt.js"></script>
+</body>
+</html>

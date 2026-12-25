@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fr" data-koren="../../../" data-strana="izdanja/16-rast-ogranicen-difuzijom/index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Croissance limitée par la diffusion : des branches nées du hasard · Rast</title>
+<link rel="stylesheet" href="../../../zajednicko/stil.css">
+<link rel="alternate" hreflang="sr-Latn" href="../../../izdanja/16-rast-ogranicen-difuzijom/index.html">
+<link rel="alternate" hreflang="en" href="../../../en/izdanja/16-rast-ogranicen-difuzijom/index.html">
+<link rel="alternate" hreflang="de" href="../../../de/izdanja/16-rast-ogranicen-difuzijom/index.html">
+<link rel="alternate" hreflang="fr" href="../../../fr/izdanja/16-rast-ogranicen-difuzijom/index.html">
+<link rel="alternate" hreflang="es" href="../../../es/izdanja/16-rast-ogranicen-difuzijom/index.html">
+<link rel="alternate" hreflang="ru" href="../../../ru/izdanja/16-rast-ogranicen-difuzijom/index.html">
+<link rel="stylesheet" href="../../../sajt/sajt.css">
+</head>
+<body>
+<header class="glava"><a href="../../index.html">Rast · atlas des formes vivantes</a><span>Édition 16 · Collectifs</span></header>
+<main class="izdanje">
+<h1>Croissance limitée par la diffusion : des branches nées du hasard</h1>
+<p class="uvod">Vous voyez un amas de 800 particules : une graine au centre, autour d'elle des branches ramifiées et rares. Modifiez le nombre de particules, la collanteté ou la graine, ou passez l'affichage à la masse en fonction du rayon.</p>
+<div class="radni">
+<div class="pano">
+<section id="prikaz" aria-label="Affichage du modèle"></section>
+<section id="kontrole" aria-label="Paramètres du modèle"></section>
+</div>
+<div class="tekst">
+<section id="objasnjenje">
+<h2>Comment fonctionne le modèle</h2>
+<p>Sur une grille carrée, à (0, 0), se trouve une graine. Une par une, les particules partent d'un cercle autour de l'amas, se déplacent au hasard et se collent dès qu'elles le touchent. Ainsi, des branches naissent du hasard. Ce modèle a été introduit par <a data-vidi="witten1981" href="#izvori">Witten et Sander (1981)</a> : les particules se déplacent au hasard et se collent à l'amas au premier contact, ce qui crée un ramage fractal.</p>
+<p>La règle est courte. Une particule est lâchée sur un cercle dont le rayon est supérieur de 5 au plus grand rayon de l'amas. À chaque étape, elle choisit l'un des quatre champs voisins et s'y déplace si ce champ n'est pas déjà dans l'amas. Si elle touche l'amas, avec une probabilité égale à la collanteté, elle y reste et en fait partie ; sinon, elle continue. Lorsqu'elle s'éloigne à deux fois la distance du cercle de lâcher, elle revient sur le cercle et recommence. Comme la particule se colle dès qu'elle touche l'amas, les pointes extérieures l'atteignent avant les champs intérieurs, donc les branches restent rares.</p>
+<p>L'image montre l'amas : chaque particule est un carré de la grille, la graine est au centre, et la couleur va du mât au centre au roux aux extrémités, selon l'ordre de collage. Par défaut, les branches sont ramifiées et rares.</p>
+<p>Quand vous modifiez le nombre de particules, l'amas croît et les branches s'allongent. Quand vous diminuez la collanteté, une particule qui touche l'amas ne reste pas toujours, mais continue à se déplacer au hasard, donc en moyenne elle pénètre plus profondément et l'amas devient plus compact, avec une portée moindre. Quand vous changez la graine, vous obtenez un autre amas de même taille : la forme dépend de la graine.</p>
+<p>Dans l'affichage de la masse, vous voyez comment la masse à l'intérieur d'un rayon croît avec le rayon. Sur une échelle log-log, c'est presque une ligne droite, et sa pente est la dimension. Une pente de 1 donne une ligne, et une pente de 2 donne un cercle plein. Pour 800 particules et plus, la pente est généralement comprise entre 1,5 et 1,9. La ligne rouge sur l'image a la pente de la dimension calculée, et les fines lignes grises ont une pente de 1 et 2.</p>
+<p class="formula"><i>m</i>(<i>r</i>) ~ <i>r</i><sup><i>D</i></sup>; ln <i>m</i>(<i>r</i>) = <i>D</i> ln <i>r</i> + <i>c</i></p>
+</section>
+<section id="provera">
+<h2>Ce qui est vérifié</h2>
+<p>L'ordinateur vérifie ces affirmations sur le cœur du modèle à chaque modification de l'atlas :</p>
+<ul>
+<li>l'agrégat donne exactement la même séquence qu'un calcul indépendant (même générateur et même ordre de tirage) pour quatre triplets (particules, graine, collanteté) ; la séquence a particules + 1 membres, les membres sont des entiers, les champs sont différents et chaque particule touche une antérieure ; particules = 0 donne seulement la graine.</li>
+<li>la portée pour les points (0, 0), (3, 4) et (−6, 8) donne 10, et pour la seule graine donne 0 ; la masse sur ces mêmes trois points pour r = 5 donne 2, pour r = 4,99 donne 1, pour r = 10 donne 3, et pour r = 0 donne 1.</li>
+<li>la dimension s'accorde avec un calcul indépendant (10<sup>−9</sup>) sur une ligne droite de points (environ 1 ± 0,15), un cercle plein (environ 2 ± 0,05) et l'amas ; pour une portée de 5, elle donne 0.</li>
+</ul>
+</section>
+<section id="granice">
+<h2>Limites du modèle</h2>
+<p class="oznaka">Un modèle, pas un organisme.</p>
+<p>Le résultat dépend de la graine : un autre nombre donne un autre amas. Un amas fini donne seulement une estimation de la dimension, et non une valeur exacte. La grille carrée et le lâcher des particules sur un cercle sont un choix du modèle, et non des propriétés du phénomène. Le modèle n'affirme pas qu'une plante ou un cristal croît exactement de cette façon.</p>
+</section>
+<section id="izvori">
+<h2>Sources</h2>
+<ol>
+<li data-izvor="witten1981">Witten, T. A., Sander, L. M. (1981). Diffusion-Limited Aggregation, a Kinetic Critical Phenomenon. <i>Physical Review Letters 47(19): 1400–1403</i>. <a href="https://doi.org/10.1103/PhysRevLett.47.1400">doi:10.1103/PhysRevLett.47.1400</a></li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<footer class="podnozje"><span>Rast · atlas des formes vivantes</span><span>La simulation est une hypothèse, pas un organisme.</span></footer>
+<script src="../../t.js"></script>
+<script src="prevod.js"></script>
+<script src="../../../izdanja/16-rast-ogranicen-difuzijom/model.js"></script>
+<script src="../../../zajednicko/okvir.js"></script>
+<script>RastOkvir.pokreni(RastModel);</script>
+<script src="../spisak.js"></script>
+<script src="../../../jezici.js"></script>
+<script src="../../../sajt/sajt.js"></script>
+</body>
+</html>

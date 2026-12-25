@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="de" data-koren="../../../" data-strana="izdanja/10-genetski-drift/index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Genetischer Drift: Zufall in einer kleinen Population · Rast</title>
+<link rel="stylesheet" href="../../../zajednicko/stil.css">
+<link rel="alternate" hreflang="sr-Latn" href="../../../izdanja/10-genetski-drift/index.html">
+<link rel="alternate" hreflang="en" href="../../../en/izdanja/10-genetski-drift/index.html">
+<link rel="alternate" hreflang="de" href="../../../de/izdanja/10-genetski-drift/index.html">
+<link rel="alternate" hreflang="fr" href="../../../fr/izdanja/10-genetski-drift/index.html">
+<link rel="alternate" hreflang="es" href="../../../es/izdanja/10-genetski-drift/index.html">
+<link rel="alternate" hreflang="ru" href="../../../ru/izdanja/10-genetski-drift/index.html">
+<link rel="stylesheet" href="../../../sajt/sajt.css">
+</head>
+<body>
+<header class="glava"><a href="../../index.html">Rast · atlas lebendiger Formen</a><span>Ausgabe 10 · Code des Lebens</span></header>
+<main class="izdanje">
+<h1>Genetischer Drift: Zufall in einer kleinen Population</h1>
+<p class="uvod">Vor dir siehst du acht dünne Pfade der Allelfrequenz A über 100 Generationen in einer Population von 20 Genkopien. Jeder Pfad ist eine Folge zufälliger Ziehungen: einige enden bei 0, einige bei 1. Dahinter liegt das Band p₀ ± σₜ, eine gepunktete Horizontale bei p₀ und eine dicke Kurve Hₜ/H₀. Verschiebe n, p₀, die Anzahl der Generationen, die Anzahl der Pfade und den Samen, oder schalte die Darstellung auf die Verteilung über die Zeit um.</p>
+<div class="radni">
+<div class="pano">
+<section id="prikaz" aria-label="Darstellung des Modells"></section>
+<section id="kontrole" aria-label="Modellparameter"></section>
+</div>
+<div class="tekst">
+<section id="objasnjenje">
+<h2>Wie das Modell funktioniert</h2>
+<p>Im Modell hat die Population <i>n</i> Genkopien. Die nächste Generation entsteht durch Ziehen von <i>n</i> Kopien mit Zurücklegen aus der vorherigen: wenn in der vorherigen <i>i</i> Kopien des Allels A vorhanden waren, ergibt jedes Ziehen A mit der Wahrscheinlichkeit <i>i</i>/<i>n</i>, sodass die Anzahl <i>j</i> in der nächsten Generation eine Binomialverteilung hat. <a data-vidi="wright1931" href="#izvori">Wright (1931)</a> hat analysiert, wie die zufällige Probenahme von Genen in einer kleinen Population ihre Frequenz verändert und im Laufe der Zeit die Vielfalt verringert.</p>
+<p>Die Frequenz ändert sich auch ohne Selektion, weil jede Generation eine endliche Stichprobe ist: die gezogene Anzahl Kopien ist fast nie genau <i>i</i>, sondern <i>i</i> plus oder minus ein paar. Diese Abweichungen gleichen sich nicht von selbst aus, weil die nächste Generation von einer neuen Anzahl ausgeht. Deshalb bleibt die erwartete Frequenz p₀, der Drift hat keine Richtung, und dennoch wandert ein einzelner Pfad und erreicht schließlich 0 oder 1, wo es keine Ziehung mehr gibt, die ihn zurückbringen könnte. Wenn du n verringerst, erreichen die Pfade schneller die Ränder, und das Band p₀ ± σₜ breitet sich schneller aus.</p>
+<p>Die Vielfalt nimmt ab, weil das zufällige Wandern die Pfade trennt: je länger sie dauern, desto größer ist die Wahrscheinlichkeit, dass Allel A verloren geht oder fixiert wird, und in beiden Fällen bleibt in der Population nur ein Allel übrig. Deshalb nimmt die erwartete Heterozygotität nach dem Gesetz Hₜ/H₀ = (1 − 1/n)ᵗ ab, und die Halbwertszeit des Abbaus beträgt ln 2 / −ln(1 − 1/n). In einer kleineren Population ist jede Generation eine kleinere Stichprobe, also ist die Abweichung größer und die Vielfalt geht schneller verloren: die Kurve Hₜ/H₀ in der Abbildung fällt steiler, wenn du n verringerst.</p>
+<p>Die Wahrscheinlichkeit der Fixierung des Allels A, gleich der Anfangsfrequenz, bedeutet, dass der Zufall allein gegenüber dem Allel fair ist: ein Allel, der anfangs selten ist, hat genauso viel Chance, am Ende allein zu bleiben, wie sein Anteil am Anfang. In der Darstellungsansicht der Verteilung siehst du, wie sich die Wahrscheinlichkeitsbalken im Laufe der Zeit an den Rändern häufen und in der Mitte immer weniger werden.</p>
+<p class="formula"><i>j</i> ~ Bin(<i>n</i>, <i>i</i>/<i>n</i>): &nbsp; P(<i>j</i> | <i>i</i>) = C(<i>n</i>, <i>j</i>) · (<i>i</i>/<i>n</i>)<sup><i>j</i></sup> · (1 − <i>i</i>/<i>n</i>)<sup><i>n</i>−<i>j</i></sup>; &nbsp; H<sub><i>t</i></sub>/H<sub>0</sub> = (1 − 1/<i>n</i>)<sup><i>t</i></sup></p>
+</section>
+<section id="provera">
+<h2>Was geprüft wurde</h2>
+<p>Diese Behauptungen prüft der Computer gegenüber dem Modellkern bei jeder Änderung des Atlas:</p>
+<ul>
+<li>Jede Zeile <code>prelaz(10)</code> ist Bin(10, <i>i</i>/10) und summiert sich auf 1; 0 und <i>n</i> sind absorbierende Zustände.</li>
+<li><code>raspodela</code> stimmt mit der unabhängigen Multiplikation überein (10⁻¹²).</li>
+<li>Die erwartete Frequenz ändert sich nicht: Drift hat keine Richtung.</li>
+<li>Die erwartete Heterozygotität nimmt genau ab wie H₀·(1 − 1/<i>n</i>)ᵗ.</li>
+<li>Nach ausreichend vielen Generationen ist das Allel mit einer Wahrscheinlichkeit fixiert, die der Anfangsfrequenz entspricht; in der Generation 0 sind beide Wahrscheinlichkeiten 0.</li>
+<li><code>putanja</code> stimmt genau mit einer unabhängigen Berechnung mit demselben Generator überein, und nach Verlust oder Fixierung gibt es keine Rückkehr.</li>
+</ul>
+</section>
+<section id="granice">
+<h2>Grenzen des Modells</h2>
+<p class="oznaka">Ein Modell, kein Organismus.</p>
+<p>Die Population hat eine konstante Größe, die Generationen überlappen sich nicht, und das Modell hat weder Selektion, Mutation noch Migration. <i>n</i> ist die Anzahl der Genkopien, nicht die Anzahl der Individuen. Die Pfade sind eine Illustration eines Zufallszahlengenerators, keine Messung. Das Modell macht keine Behauptungen über reale Populationen, ihre Größe, Geschichte oder Geschwindigkeit der Veränderungen.</p>
+</section>
+<section id="izvori">
+<h2>Quellen</h2>
+<ol>
+<li data-izvor="wright1931">Wright, S. (1931). Evolution in Mendelian Populations. <i>Genetics 16(2): 97–159</i>. <a href="https://doi.org/10.1093/genetics/16.2.97">doi:10.1093/genetics/16.2.97</a></li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<footer class="podnozje"><span>Rast · atlas lebendiger Formen</span><span>Die Simulation ist eine Hypothese, kein Organismus.</span></footer>
+<script src="../../t.js"></script>
+<script src="prevod.js"></script>
+<script src="../../../izdanja/10-genetski-drift/model.js"></script>
+<script src="../../../zajednicko/okvir.js"></script>
+<script>RastOkvir.pokreni(RastModel);</script>
+<script src="../spisak.js"></script>
+<script src="../../../jezici.js"></script>
+<script src="../../../sajt/sajt.js"></script>
+</body>
+</html>

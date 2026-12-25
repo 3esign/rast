@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fr" data-koren="../../../" data-strana="izdanja/18-poravnanje-nizova/index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alignement de séquences : à quel point deux séquences se ressemblent · Rast</title>
+<link rel="stylesheet" href="../../../zajednicko/stil.css">
+<link rel="alternate" hreflang="sr-Latn" href="../../../izdanja/18-poravnanje-nizova/index.html">
+<link rel="alternate" hreflang="en" href="../../../en/izdanja/18-poravnanje-nizova/index.html">
+<link rel="alternate" hreflang="de" href="../../../de/izdanja/18-poravnanje-nizova/index.html">
+<link rel="alternate" hreflang="fr" href="../../../fr/izdanja/18-poravnanje-nizova/index.html">
+<link rel="alternate" hreflang="es" href="../../../es/izdanja/18-poravnanje-nizova/index.html">
+<link rel="alternate" hreflang="ru" href="../../../ru/izdanja/18-poravnanje-nizova/index.html">
+<link rel="stylesheet" href="../../../sajt/sajt.css">
+</head>
+<body>
+<header class="glava"><a href="../../index.html">Rast · atlas des formes vivantes</a><span>Édition 18 · Code de la vie</span></header>
+<main class="izdanje">
+<h1>Alignement de séquences : à quel point deux séquences se ressemblent</h1>
+<p class="uvod">Vous voyez la matrice de scores pour les séquences GCATGCG et GATTACA : les lettres sont sur le bord supérieur et le bord gauche, et le chemin de retour va du champ en bas à droite vers le champ en haut à gauche. Choisissez une paire de séquences, déplacez m, x et g ou passez à l'affichage de l'alignement.</p>
+<div class="radni">
+<div class="pano">
+<section id="prikaz" aria-label="Affichage du modèle"></section>
+<section id="kontrole" aria-label="Paramètres du modèle"></section>
+</div>
+<div class="tekst">
+<section id="objasnjenje">
+<h2>Comment fonctionne le modèle</h2>
+<p>L'alignement écrit deux séquences l'une sous l'autre, en colonnes. Dans chaque colonne se trouve une lettre de la séquence a au-dessus d'une lettre de la séquence b, ou une lettre au-dessus d'un vide. Un vide s'écrit avec un tiret. Deux vides ne sont jamais l'un au-dessus de l'autre. Chaque colonne rapporte des points : correspondance m, désaccord x, colonne avec un vide g. Le score de l'alignement est la somme des points de toutes les colonnes.</p>
+<p>Le score se construit par préfixes. <a data-vidi="needleman1970" href="#izvori">Needleman et Wunsch (1970)</a> ont introduit l'alignement de deux séquences par programmation dynamique avec une récompense pour la correspondance et une pénalité pour le vide. Le champ F[i][j] conserve le meilleur score des premières i lettres de la séquence a et des premières j lettres de la séquence b. Chaque alignement de ces préfixes se termine par l'une des trois dernières colonnes : une lettre au-dessus d'une lettre, une lettre de la séquence a au-dessus d'un vide ou un vide au-dessus d'une lettre de la séquence b. Il suffit donc de connaître les meilleurs scores des trois préfixes plus petits et de prendre la plus grande des trois sommes. La première ligne et la première colonne n'ont que des vides, donc F[i][0] = i·g, et F[0][j] = j·g.</p>
+<p>Un chemin à travers la matrice est un alignement. Le retour commence au champ (|a|, |b|) et revient jusqu'à (0, 0). Un pas diagonal relie la lettre a<sub>i</sub> à la lettre b<sub>j</sub>. Un pas vers le haut place a<sub>i</sub> au-dessus d'un vide. Un pas vers la gauche place un vide au-dessus de b<sub>j</sub>. Chaque pas est une colonne, donc une suite de pas est l'écriture complète de l'alignement. La somme des points de ces colonnes est égale à la valeur dans le dernier champ.</p>
+<p>Les paramètres m, x et g changent la forme du meilleur alignement. Un m plus grand récompense davantage chaque correspondance. x pénalise le désaccord, et g chaque colonne avec un vide. Un seul désaccord peut toujours être remplacé par deux colonnes avec un vide. Donc quand <i>x</i> est inférieur à 2·<i>g</i>, le meilleur alignement n'a aucun désaccord, et quand <i>x</i> est supérieur à 2·<i>g</i>, le désaccord est moins cher qu'un tel remplacement. Dans l'affichage de la matrice, vous le voyez comme un changement de nuance des champs et un autre chemin.</p>
+<p>Plusieurs alignements peuvent donner le même meilleur score. La règle de retour en choisit donc un : dans le champ (i, j) elle vérifie d'abord la diagonale, puis la lettre a<sub>i</sub> au-dessus d'un vide, puis le vide au-dessus de b<sub>j</sub>. Le nombre d'alignements également bons est écrit sous l'image. Si m = 0, x = −1 et g = −1, le score est la valeur négative de la distance de Levenshtein.</p>
+<p class="formula"><i>F</i><sub><i>i</i>,<i>j</i></sub> = le plus grand de <i>F</i><sub><i>i</i>−1,<i>j</i>−1</sub> + <i>s</i>, <i>F</i><sub><i>i</i>−1,<i>j</i></sub> + <i>g</i>, <i>F</i><sub><i>i</i>,<i>j</i>−1</sub> + <i>g</i>, où <i>s</i> = <i>m</i> pour les mêmes lettres, sinon <i>x</i>.</p>
+</section>
+<section id="provera">
+<h2>Ce qui a été vérifié</h2>
+<p>L'ordinateur vérifie ces affirmations sur le cœur du modèle à chaque modification de l'atlas :</p>
+<ul>
+<li>Les séquences GCATGCG et GATTACA avec m = 1, x = −1, g = −1 donnent un score de 0.</li>
+<li>La même séquence de 4 lettres avec m = 2 donne un score de 8, et avec une séquence vide le score est |séquence|·g.</li>
+<li>Pour les séquences AC et AGC avec m = 1, x = −1, g = −1 l'alignement est A-C au-dessus de AGC, et AAA et AA donnent AAA au-dessus de -AA.</li>
+<li>Pour (m, x, g) = (0, 0, 0) le nombre d'alignements optimaux est 25 pour les longueurs 3 et 2, et 13 pour les longueurs 2 et 2.</li>
+<li>Pour m = 0, x = −1, g = −1 le score négatif est la distance de Levenshtein.</li>
+<li>L'identité de l'alignement AC-T au-dessus de ACGT est 0,75, et AC au-dessus de AG est 0,5.</li>
+</ul>
+</section>
+<section id="granice">
+<h2>Limites du modèle</h2>
+<p class="oznaka">Le modèle, pas un organisme.</p>
+<p>On aligne les séquences entières, de la première à la dernière lettre, et non leurs parties. La pénalité pour un vide est la même dans chaque colonne, donc une longue suite de vides n'est pas plus coûteuse qu'une courte. Les points m, x et g sont le choix de celui qui calcule, et non une mesure de similarité des molécules. L'identité dépend de l'alignement que la règle de retour a choisi : un autre également bon peut avoir une proportion de correspondance différente.</p>
+</section>
+<section id="izvori">
+<h2>Sources</h2>
+<ol>
+<li data-izvor="needleman1970">Needleman, S. B., Wunsch, C. D. (1970). A general method applicable to the search for similarities in the amino acid sequence of two proteins. <i>Journal of Molecular Biology 48(3): 443–453</i>. <a href="https://doi.org/10.1016/0022-2836(70)90057-4">doi:10.1016/0022-2836(70)90057-4</a></li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<footer class="podnozje"><span>Rast · atlas des formes vivantes</span><span>La simulation est une hypothèse, pas un organisme.</span></footer>
+<script src="../../t.js"></script>
+<script src="prevod.js"></script>
+<script src="../../../izdanja/18-poravnanje-nizova/model.js"></script>
+<script src="../../../zajednicko/okvir.js"></script>
+<script>RastOkvir.pokreni(RastModel);</script>
+<script src="../spisak.js"></script>
+<script src="../../../jezici.js"></script>
+<script src="../../../sajt/sajt.js"></script>
+</body>
+</html>

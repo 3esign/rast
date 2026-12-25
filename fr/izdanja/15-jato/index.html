@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fr" data-koren="../../../" data-strana="izdanja/15-jato/index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nuée : un ordre sans chef · Rast</title>
+<link rel="stylesheet" href="../../../zajednicko/stil.css">
+<link rel="alternate" hreflang="sr-Latn" href="../../../izdanja/15-jato/index.html">
+<link rel="alternate" hreflang="en" href="../../../en/izdanja/15-jato/index.html">
+<link rel="alternate" hreflang="de" href="../../../de/izdanja/15-jato/index.html">
+<link rel="alternate" hreflang="fr" href="../../../fr/izdanja/15-jato/index.html">
+<link rel="alternate" hreflang="es" href="../../../es/izdanja/15-jato/index.html">
+<link rel="alternate" hreflang="ru" href="../../../ru/izdanja/15-jato/index.html">
+<link rel="stylesheet" href="../../../sajt/sajt.css">
+</head>
+<body>
+<header class="glava"><a href="../../index.html">Rast · atlas des formes vivantes</a><span>Édition 15 · Collectifs</span></header>
+<main class="izdanje">
+<h1>Nuée : un ordre sans chef</h1>
+<p class="uvod">Tu vois un banc de 60 individus après 400 étapes : triangles verts orientés vers la vitesse, traces grises des 25 derniers états et point rouge du centre de masse. Déplace le rayon de vision ou le poids des règles et regarde comment l'ordre se construit sans chef.</p>
+<div class="radni">
+<div class="pano">
+<section id="prikaz" aria-label="Affichage du modèle"></section>
+<section id="kontrole" aria-label="Paramètres du modèle"></section>
+</div>
+<div class="tekst">
+<section id="objasnjenje">
+<h2>Comment fonctionne le modèle</h2>
+<p>Un banc semble dirigé, mais dans le modèle il n'y a pas de chef. Chaque individu a une position et une vitesse dans le plan et ne voit que ses voisins à une distance inférieure à r. <a data-vidi="reynolds1987" href="#izvori">Reynolds (1987)</a> a introduit un modèle de banc avec trois règles locales par individu : séparation, alignement et cohésion. La séparation repousse l'individu des voisins plus proches que rs. L'alignement attire sa vitesse vers la vitesse moyenne des voisins. La cohésion attire sa position vers la position moyenne des voisins. Quand un individu n'a pas de voisins, l'alignement et la cohésion donnent (0, 0).</p>
+<p>Tous les corps se déplacent simultanément, à partir de l'ancien état, donc l'ordre des individus ne change pas le résultat. La nouvelle vitesse est l'ancienne plus dt fois la somme des trois règles avec leurs poids. Si la nouvelle vitesse est supérieure à vmax, elle est ramenée à vmax. La nouvelle position est l'ancienne plus dt fois la nouvelle vitesse. L'ordre se mesure comme |Σv| divisé par Σ|v| : 1 quand tous les individus vont dans la même direction, 0 quand les directions s'annulent.</p>
+<p>Avec les valeurs par défaut, l'ordre passe d'environ 0,1 à environ 0,8. Quand tu baisses wa à 0, l'ordre ne monte pas : les individus se séparent et se rassemblent toujours, mais ne s'alignent pas. Un r plus grand donne à chaque individu plus de voisins, donc l'ordre croît plus vite au début, et avec un petit r les individus se voient à peine. L'ordre final ne croît pas toujours avec r : pour r = 6 il est plus petit après 400 étapes que pour r = 4. Quand tu désactives la cohésion (wc = 0), le banc se disperse et l'ordre final reste nettement plus petit. La graine et le nombre d'étapes changent le résultat, donc tu vois à chaque fois un autre flux, et l'ordre final n'est pas le même. Dans l'affichage « Ordre dans le temps », la même simulation est tracée comme une ligne : l'ordre après chaque étape.</p>
+<p class="formula"><i>v</i>′ = <i>v</i> + <i>dt</i>·(<i>w</i><sub>s</sub>·séparation + <i>w</i><sub>a</sub>·alignement + <i>w</i><sub>c</sub>·cohésion), &nbsp; |<i>v</i>′| ≤ <i>v</i><sub>max</sub>, &nbsp; <i>p</i>′ = <i>p</i> + <i>dt</i>·<i>v</i>′</p>
+</section>
+<section id="provera">
+<h2>Ce qui est vérifié</h2>
+<p>Ces affirmations l'ordinateur les vérifie sur le cœur du modèle à chaque modification de l'atlas :</p>
+<ul>
+<li>Disposition manuelle de sept corps (r = 2,5 ; rs = 2) : séparation donne (−2, −1), alignement (1,6 ; 2,4), cohésion (−0,1 ; −0,3), et sans voisins (0, 0).</li>
+<li>Le début s'accorde avec un calcul indépendant (10⁻¹²) : les positions sont dans [0, L)², et les vitesses ont l'intensité v0.</li>
+<li>L'étape s'accorde avec un calcul indépendant (10⁻¹²), ne modifie pas l'entrée et limite la vitesse à vmax.</li>
+<li>Ordre : même direction donne 1, opposée 0, angle droit √2/2, et (1,0), (0,2), (−1,0) donne 0,5.</li>
+<li>La simulation est étape par étape (10⁻⁹).</li>
+</ul>
+</section>
+<section id="granice">
+<h2>Limites du modèle</h2>
+<p class="oznaka">Un modèle, pas un organisme.</p>
+<p>Le résultat dépend de la graine et de la durée de la simulation, donc l'ordre n'est pas garanti. Quand wa = 0, l'ordre ne monte pas. Dans le modèle il n'y a pas de bruit, donc on ne voit pas de transition de phase. Le plan est sans murs, donc le banc se répand librement. Le modèle ne décrit pas de vrais oiseaux : il ne mesure ni leur vitesse, ni leur champ de vision, ni leur fatigue.</p>
+</section>
+<section id="izvori">
+<h2>Sources</h2>
+<ol>
+<li data-izvor="reynolds1987">Reynolds, C. W. (1987). Flocks, herds and schools: A distributed behavioral model. <i>SIGGRAPH '87, Computer Graphics 21(4): 25–34</i>. <a href="https://doi.org/10.1145/37401.37406">doi:10.1145/37401.37406</a></li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<footer class="podnozje"><span>Rast · atlas des formes vivantes</span><span>La simulation est une hypothèse, pas un organisme.</span></footer>
+<script src="../../t.js"></script>
+<script src="prevod.js"></script>
+<script src="../../../izdanja/15-jato/model.js"></script>
+<script src="../../../zajednicko/okvir.js"></script>
+<script>RastOkvir.pokreni(RastModel);</script>
+<script src="../spisak.js"></script>
+<script src="../../../jezici.js"></script>
+<script src="../../../sajt/sajt.js"></script>
+</body>
+</html>

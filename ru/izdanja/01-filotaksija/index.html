@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ru" data-koren="../../../" data-strana="izdanja/01-filotaksija/index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Филлотаксия: корзинка подсолнуха · Rast</title>
+<link rel="stylesheet" href="../../../zajednicko/stil.css">
+<link rel="alternate" hreflang="sr-Latn" href="../../../izdanja/01-filotaksija/index.html">
+<link rel="alternate" hreflang="en" href="../../../en/izdanja/01-filotaksija/index.html">
+<link rel="alternate" hreflang="de" href="../../../de/izdanja/01-filotaksija/index.html">
+<link rel="alternate" hreflang="fr" href="../../../fr/izdanja/01-filotaksija/index.html">
+<link rel="alternate" hreflang="es" href="../../../es/izdanja/01-filotaksija/index.html">
+<link rel="alternate" hreflang="ru" href="../../../ru/izdanja/01-filotaksija/index.html">
+<link rel="stylesheet" href="../../../sajt/sajt.css">
+</head>
+<body>
+<header class="glava"><a href="../../index.html">Rast · атлас живых форм</a><span>Издание 01 · Растения</span></header>
+<main class="izdanje">
+<h1>Филлотаксия: корзинка подсолнуха</h1>
+<p class="uvod">Одно правило об угле и одно о расстоянии достаточно, чтобы из точек образовалась корзинка подсолнуха. Сдвинь угол на пятую долю градуса — и спирали распадаются.</p>
+<div class="radni">
+<div class="pano">
+<section id="prikaz" aria-label="Отображение модели"></section>
+<section id="kontrole" aria-label="Параметры модели"></section>
+</div>
+<div class="tekst">
+<section id="objasnjenje">
+<h2>Как работает модель</h2>
+<p>Филлотаксия — это расположение листьев, цветков или семян около оси роста. В корзинке подсолнуха сотни мелких цветков, из которых образуются семена, стоят так, что каждый повернут относительно предыдущего на примерно один и тот же угол.</p>
+<p><a data-vidi="vogel1979" href="#izvori">Вогель (1979)</a> показал, что такую корзинку можно нарисовать по всего двум правилам. Если семена нумеровать от центра, <i>k</i>-е семя стоит под углом <i>k</i>·α, на расстоянии <i>c</i>·√<i>k</i> от центра:</p>
+<p class="formula">θ<sub><i>k</i></sub> = <i>k</i> · α &nbsp;&nbsp;&nbsp; <i>r</i><sub><i>k</i></sub> = <i>c</i> · √<i>k</i></p>
+<p>Корень — не украшение. Благодаря ему в круг радиуса <i>R</i> помещается число семян, пропорциональное <i>R</i>², поэтому каждое семя получает равную площадь, будь то близко к центру или на краю.</p>
+<p>Всё остальное определяет угол α. Когда α — золотой угол, 360°·(1 − 1/φ) ≈ 137,508°, где φ = (1 + √5)/2 — золотое сечение, семена распределены равномерно, а вокруг них объединяются в две семьи спиралей, закручивающихся в противоположных направлениях. Включи отображение «Семена и спирали»: каждое семя соединено с ближайшим соседом, а цвет показывает, на сколько мест отличаются их порядковые номера. На золотом угле эти разности — числа Фибоначчи (… 13, 21, 34, 55 …), и это именно числа спиралей, которые можно насчитать в корзинке.</p>
+<p>Сдвинь угол до 137,3° и между спиралями образуются пустоты. Выбери угол, который является рациональной частью полного круга, например 5/13, и семена выстроятся в 13 прямых лучей с пустыми полями между ними. Золотое сечение — число, которое дробями труднее всего приблизить, поэтому на золотом угле выстраивание в лучи не наступает ни для какого числа семян.</p>
+<p>Почему бы растению угадать именно этот угол? <a data-vidi="douady1992" href="#izvori">Дуади и Куде (1992)</a> получили те же узоры вне растения, в лабораторной чаше и в компьютерной симуляции. Элементы там возникают по одному и взаимно отталкиваются, а какой узор установится, зависит от одного параметра, описывающего ритм появления новых элементов, и от начальных условий. Золотой угол в этой чаше не задаётся; он вытекает из динамики.</p>
+</section>
+<section id="provera">
+<h2>Что проверено</h2>
+<p>Эти утверждения компьютер проверяет над ядром модели при каждом изменении атласа:</p>
+<ul>
+<li>Золотой угол в ядре равен 360°·(1 − 1/φ) с точностью до девяти десятичных знаков.</li>
+<li>Для 600 семян, <i>k</i>-е семя находится на расстоянии <i>c</i>·√<i>k</i> и под углом <i>k</i>·α.</li>
+<li>В круге радиуса <i>R</i> (при <i>c</i> = 1) ровно <i>R</i>² семян, для <i>R</i> = 5, 10 и 20.</li>
+<li>На золотом угле, для каждого семени с 151-го по 450, порядковый номер ближайшего соседа отличается на число Фибоначчи: 178 раз на 34 и 122 раза на 55.</li>
+<li>Угол 90° даёт четыре луча, а угол 360° − α даёт зеркальное изображение.</li>
+<li>Наименьшее расстояние между семенами с 151-го по 600-е больше на золотом угле (1,68 при <i>c</i> = 1), чем на полградуса ниже (1,02) или выше него (1,27).</li>
+</ul>
+</section>
+<section id="granice">
+<h2>Границы модели</h2>
+<p class="oznaka">Модель, а не организм.</p>
+<p>Это геометрическое описание готового расположения, а не объяснение того, как оно возникает. Модель не содержит ткань, гормоны или рост, а угол задаётся извне. Все семена одинаковы и идеально правильно расположены, что в природе не так.</p>
+<p>В гражданском научном эксперименте <a data-vidi="swinton2016" href="#izvori">Свинтона и соавторов (2016)</a> собраны данные о 657 подсолнухах. В наиболее надёжной части этих данных, из 768 чисел спиралей 565 были числами Фибоначчи, а ещё 67 имели родственную фибоначчиеву структуру; остальные — нет. Поэтому модель не утверждает, что каждая корзинка фибоначчиева, ни что растение «вычисляет» золотое сечение.</p>
+</section>
+<section id="izvori">
+<h2>Источники</h2>
+<ol>
+<li data-izvor="vogel1979">Vogel, H. (1979). A better way to construct the sunflower head. <i>Mathematical Biosciences</i> 44(3–4): 179–189. <a href="https://doi.org/10.1016/0025-5564(79)90080-4">doi:10.1016/0025-5564(79)90080-4</a></li>
+<li data-izvor="douady1992">Douady, S., Couder, Y. (1992). Phyllotaxis as a physical self-organized growth process. <i>Physical Review Letters</i> 68(13): 2098–2101. <a href="https://doi.org/10.1103/PhysRevLett.68.2098">doi:10.1103/PhysRevLett.68.2098</a></li>
+<li data-izvor="swinton2016">Swinton, J., Ochu, E. i sar. (2016). Novel Fibonacci and non-Fibonacci structure in the sunflower: results of a citizen science experiment. <i>Royal Society Open Science</i> 3(5): 160091. <a href="https://doi.org/10.1098/rsos.160091">doi:10.1098/rsos.160091</a></li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<footer class="podnozje"><span>Rast · атлас живых форм</span><span>Симуляция — гипотеза, а не организм.</span></footer>
+<script src="../../t.js"></script>
+<script src="prevod.js"></script>
+<script src="../../../izdanja/01-filotaksija/model.js"></script>
+<script src="../../../zajednicko/okvir.js"></script>
+<script>RastOkvir.pokreni(RastModel);</script>
+<script src="../spisak.js"></script>
+<script src="../../../jezici.js"></script>
+<script src="../../../sajt/sajt.js"></script>
+</body>
+</html>

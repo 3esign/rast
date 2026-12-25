@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es" data-koren="../../../" data-strana="izdanja/16-rast-ogranicen-difuzijom/index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crecimiento limitado por difusión: ramas del azar · Rast</title>
+<link rel="stylesheet" href="../../../zajednicko/stil.css">
+<link rel="alternate" hreflang="sr-Latn" href="../../../izdanja/16-rast-ogranicen-difuzijom/index.html">
+<link rel="alternate" hreflang="en" href="../../../en/izdanja/16-rast-ogranicen-difuzijom/index.html">
+<link rel="alternate" hreflang="de" href="../../../de/izdanja/16-rast-ogranicen-difuzijom/index.html">
+<link rel="alternate" hreflang="fr" href="../../../fr/izdanja/16-rast-ogranicen-difuzijom/index.html">
+<link rel="alternate" hreflang="es" href="../../../es/izdanja/16-rast-ogranicen-difuzijom/index.html">
+<link rel="alternate" hreflang="ru" href="../../../ru/izdanja/16-rast-ogranicen-difuzijom/index.html">
+<link rel="stylesheet" href="../../../sajt/sajt.css">
+</head>
+<body>
+<header class="glava"><a href="../../index.html">Rast · atlas de formas vivas</a><span>Edición 16 · Colectivos</span></header>
+<main class="izdanje">
+<h1>Crecimiento limitado por difusión: ramas del azar</h1>
+<p class="uvod">Ves un clúster de 800 partículas: una semilla en el centro, a su alrededor ramas escasas y ramificadas. Cambia el número de partículas, la pegajosidad o la semilla, o cambia la visualización a masa según el radio.</p>
+<div class="radni">
+<div class="pano">
+<section id="prikaz" aria-label="Visualización del modelo"></section>
+<section id="kontrole" aria-label="Parámetros del modelo"></section>
+</div>
+<div class="tekst">
+<section id="objasnjenje">
+<h2>Cómo funciona el modelo</h2>
+<p>En una rejilla cuadrada en (0, 0) hay una semilla. Una a una, las partículas se mueven desde un círculo alrededor del clúster, caminan al azar y se pegan tan pronto como lo tocan. Así, del azar surgen ramas. Este modelo fue introducido por <a data-vidi="witten1981" href="#izvori">Witten y Sander (1981)</a>: las partículas caminan al azar y se pegan al clúster al primer contacto, por lo que surge un ramificado fractal.</p>
+<p>La regla es corta. Una partícula se suelta en un círculo cuyo radio es 5 mayor que el radio máximo del clúster. En cada paso elige uno de los cuatro campos vecinos y se mueve a él si ese campo no está ya en el clúster. Si toca el clúster, con una probabilidad igual a la pegajosidad se queda y se convierte en parte del clúster; de lo contrario, continúa caminando. Cuando se aleja el doble de distancia del círculo de suelta, regresa al círculo y comienza de nuevo. Como la partícula se pega tan pronto como toca el clúster, las puntas exteriores la atrapan antes que los campos internos, por lo que las ramas permanecen escasas.</p>
+<p>La imagen muestra el clúster: cada partícula es un cuadrado de la rejilla, la semilla está en el centro, y el color va del verde en el centro al óxido en los extremos, en el orden de pegado. Por defecto, las ramas son escasas y ramificadas.</p>
+<p>Cuando cambias el número de partículas, el clúster crece y las ramas se alargan. Cuando reduces la pegajosidad, una partícula que toca el clúster no siempre se queda, sino que continúa caminando, por lo que en promedio se adentra más y el clúster se vuelve más compacto, con un alcance menor. Cuando cambias la semilla, obtienes otro clúster del mismo tamaño: la forma depende de la semilla.</p>
+<p>En la visualización de masa ves cómo la masa dentro de un radio crece con el radio. En una escala log-log es casi una línea recta, y su pendiente es la dimensión. Pendiente 1 da una línea, y pendiente 2 da un círculo completo. Para 800 o más partículas, la pendiente suele estar entre 1,5 y 1,9. La línea roja en la imagen tiene la pendiente de la dimensión calculada, y las líneas grises delgadas tienen pendiente 1 y 2.</p>
+<p class="formula"><i>m</i>(<i>r</i>) ~ <i>r</i><sup><i>D</i></sup>; ln <i>m</i>(<i>r</i>) = <i>D</i> ln <i>r</i> + <i>c</i></p>
+</section>
+<section id="provera">
+<h2>Qué se ha verificado</h2>
+<p>Estas afirmaciones las verifica la computadora sobre el núcleo del modelo en cada cambio del atlas:</p>
+<ul>
+<li>el agregado da exactamente la misma secuencia que un cálculo independiente (mismo generador y orden de extracción) para cuatro triples (partículas, semilla, pegajosidad); la secuencia tiene partículas + 1 miembros, los miembros son enteros, los campos son diferentes y cada partícula toca a alguna anterior; partículas = 0 da solo la semilla.</li>
+<li>el alcance para los puntos (0, 0), (3, 4) y (−6, 8) da 10, y para solo la semilla da 0; la masa en los mismos tres puntos para r = 5 da 2, para r = 4,99 da 1, para r = 10 da 3, y para r = 0 da 1.</li>
+<li>la dimensión coincide con un cálculo independiente (10<sup>−9</sup>) en una línea recta de puntos (alrededor de 1 ± 0,15), un círculo completo (alrededor de 2 ± 0,05) y el clúster; para alcance 5 da 0.</li>
+</ul>
+</section>
+<section id="granice">
+<h2>Límites del modelo</h2>
+<p class="oznaka">Modelo, no organismo.</p>
+<p>El resultado depende de la semilla: otro número da otro clúster. Un clúster finito da solo una estimación de la dimensión, no un valor exacto. La rejilla cuadrada y soltar partículas en un círculo son una elección del modelo, no propiedades del fenómeno. El modelo no afirma que ninguna planta o cristal crezca exactamente así.</p>
+</section>
+<section id="izvori">
+<h2>Fuentes</h2>
+<ol>
+<li data-izvor="witten1981">Witten, T. A., Sander, L. M. (1981). Diffusion-Limited Aggregation, a Kinetic Critical Phenomenon. <i>Physical Review Letters 47(19): 1400–1403</i>. <a href="https://doi.org/10.1103/PhysRevLett.47.1400">doi:10.1103/PhysRevLett.47.1400</a></li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<footer class="podnozje"><span>Rast · atlas de formas vivas</span><span>La simulación es una hipótesis, no un organismo.</span></footer>
+<script src="../../t.js"></script>
+<script src="prevod.js"></script>
+<script src="../../../izdanja/16-rast-ogranicen-difuzijom/model.js"></script>
+<script src="../../../zajednicko/okvir.js"></script>
+<script>RastOkvir.pokreni(RastModel);</script>
+<script src="../spisak.js"></script>
+<script src="../../../jezici.js"></script>
+<script src="../../../sajt/sajt.js"></script>
+</body>
+</html>

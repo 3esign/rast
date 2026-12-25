@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fr" data-koren="../../../" data-strana="izdanja/12-sare-na-skoljkama/index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motifs sur les coquilles : un enregistrement de la croissance dans le temps · Rast</title>
+<link rel="stylesheet" href="../../../zajednicko/stil.css">
+<link rel="alternate" hreflang="sr-Latn" href="../../../izdanja/12-sare-na-skoljkama/index.html">
+<link rel="alternate" hreflang="en" href="../../../en/izdanja/12-sare-na-skoljkama/index.html">
+<link rel="alternate" hreflang="de" href="../../../de/izdanja/12-sare-na-skoljkama/index.html">
+<link rel="alternate" hreflang="fr" href="../../../fr/izdanja/12-sare-na-skoljkama/index.html">
+<link rel="alternate" hreflang="es" href="../../../es/izdanja/12-sare-na-skoljkama/index.html">
+<link rel="alternate" hreflang="ru" href="../../../ru/izdanja/12-sare-na-skoljkama/index.html">
+<link rel="stylesheet" href="../../../sajt/sajt.css">
+</head>
+<body>
+<header class="glava"><a href="../../index.html">Rast · atlas des formes vivantes</a><span>Édition 12 · Motifs</span></header>
+<main class="izdanje">
+<h1>Motifs sur les coquilles : un enregistrement de la croissance dans le temps</h1>
+<p class="uvod">Devant toi se trouve un enregistrement de la croissance : chaque ligne est le bord de la coquille à un instant donné, et le temps s'écoule vers le bas. Les rayures verticales sont les stries, les bandes horizontales sont les saisons. Déplace la diffusion de l'inhibiteur, la saison ou la taille de l'anneau et regarde comment l'image change.</p>
+<div class="radni">
+<div class="pano">
+<section id="prikaz" aria-label="Affichage du modèle"></section>
+<section id="kontrole" aria-label="Paramètres du modèle"></section>
+</div>
+<div class="tekst">
+<section id="objasnjenje">
+<h2>Comment fonctionne le modèle</h2>
+<p>La coquille croît en ajoutant du matériau sur son bord. La partie plus ancienne du bord ne change plus, donc la séquence des stries sur la coquille conserve la séquence des événements. <a data-vidi="meinhardt1987" href="#izvori">Meinhardt et Klingler (1987)</a> ont introduit un système activateur–inhibiteur sur le bord croissant de la coquille, dont la trace à travers le temps donne les stries, ainsi que les triangles et les rayures.</p>
+<p>Le modèle ici fonctionne sur un anneau de <i>m</i> cellules. Dans chaque cellule, l'activateur <i>a</i> stimule à la fois lui-même et l'inhibiteur <i>h</i>, et l'inhibiteur le freine. Tous deux se déplacent à travers l'anneau, mais l'inhibiteur se déplace plus vite. Une ligne de l'image est l'état de l'anneau à un instant donné, et l'image entière est un enregistrement : le temps s'écoule vers le bas, donc le haut de l'image est le début, et le bas est le bord plus tardif.</p>
+<p>La diffusion de l'inhibiteur <i>Dh</i> est le paramètre principal. Lorsque <i>Dh</i> est beaucoup plus grande que la diffusion de l'activateur, l'inhibiteur de la cellule qui a poussé rapidement atteint le voisin et l'éteint, donc dans l'anneau restent des rayures verticales. Le seuil est l'endroit où rast(<i>q</i>) passe de zéro : en dessous du seuil, toute perturbation s'éteint et l'enregistrement est uniforme, au-dessus du seuil les rayures apparaissent. Les courtes ondes sont éteintes par la diffusion de l'activateur, et une perturbation uniforme s'éteint d'elle-même, car rast(0) est inférieur à zéro. C'est pourquoi la courbe de croissance a un maximum entre elles, au nombre d'onde <i>q</i>max, et la longueur d'onde 2π/<i>q</i>max est l'espacement entre les rayures. Un <i>Dh</i> plus grand élève ce maximum et le déplace vers un <i>q</i> plus petit, donc les rayures sont plus espacées.</p>
+<p>La saison modifie la dégradation de l'activateur au fil du temps. C'est pourquoi des bandes horizontales apparaissent dans l'enregistrement : dans une partie de la période, l'activateur disparaît plus vite et toute la ligne est plus claire, dans l'autre plus lentement et la ligne est plus foncée. La période détermine l'espacement des bandes.</p>
+<p>Déplace <i>Dh</i> et regarde comment les rayures apparaissent et disparaissent. Active la saison et tu verras les bandes. Augmente la taille de l'anneau et les rayures deviennent plus nombreuses, et avec plus de lignes l'enregistrement devient plus long. Dans l'affichage de la courbe de croissance, tu vois rast(<i>q</i>) pour <i>q</i> de 0 à 3 : la partie au-dessus de zéro est mise en évidence, et le point de croissance maximale est indiqué.</p>
+<p class="formula">∂<i>a</i>/∂<i>t</i> = <i>a</i>²/<i>h</i> − μ<sub>a</sub>·<i>a</i> + σ + <i>D</i><sub>a</sub>∇²<i>a</i> &nbsp;·&nbsp; ∂<i>h</i>/∂<i>t</i> = <i>a</i>² − μ<sub>h</sub>·<i>h</i> + <i>D</i><sub>h</sub>∇²<i>h</i></p>
+</section>
+<section id="provera">
+<h2>Ce qui a été vérifié</h2>
+<p>Ces affirmations, l'ordinateur les vérifie sur le cœur du modèle à chaque modification de l'atlas :</p>
+<ul>
+<li>L'équilibre et le jacobien s'accordent avec la formule à 10⁻¹², et le jacobien et avec la dérivée numérique à 10⁻⁶.</li>
+<li>Pour μa = 0,2, μh = 0,3, σ = 0,01 et Da = 0,1 : Dh = 4 donne rast(0) &lt; 0 et rast(q) &gt; 0 pour un q ≤ 3, et Dh = 0,5 donne rast(q) &lt; 0 pour tout q.</li>
+<li>Perturbation h + 0,4 dans la cellule 0 (m = 7, dx = 2, dt = 0,5, Dh = 3) : les cellules 1 et m − 1 reçoivent h* + 0,15, et les autres, sauf 0, restent à l'équilibre.</li>
+<li>Linérisation : amplitude 10⁻⁷, onde 2 sur l'anneau m = 16, dx = 1, dt = 0,1, Da = 0,1, Dh = 4 ; après 300 étapes, l'étape s'accorde avec la carte linéaire à 10⁻¹⁰.</li>
+<li>L'enregistrement s'accorde avec un calcul indépendant pour la saison 0 et 0,5 : koraka = 23 et svakih = 5 donnent 5 lignes.</li>
+</ul>
+</section>
+<section id="granice">
+<h2>Limites du modèle</h2>
+<p class="oznaka">Un modèle, pas un organisme.</p>
+<p>Le modèle est un anneau unidimensionnel, et non une coquille entière. Il est plus simple que le modèle de la source et n'a pas ses triangles. Pour Dh ≤ 1, la rayure spatiale n'est pas visible : juste au-dessus du seuil, la croissance est très lente, donc la saison ne fait alors que des bandes uniformes. La rayure dépend de la perturbation initiale. La ressemblance avec la coquille ne prouve pas que la coquille croît de cette façon.</p>
+</section>
+<section id="izvori">
+<h2>Sources</h2>
+<ol>
+<li data-izvor="meinhardt1987">Meinhardt, H., Klingler, M. (1987). A model for pattern formation on the shells of molluscs. <i>Journal of Theoretical Biology 126(1): 63–89</i>. <a href="https://doi.org/10.1016/s0022-5193(87)80101-7">doi:10.1016/s0022-5193(87)80101-7</a></li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<footer class="podnozje"><span>Rast · atlas des formes vivantes</span><span>La simulation est une hypothèse, pas un organisme.</span></footer>
+<script src="../../t.js"></script>
+<script src="prevod.js"></script>
+<script src="../../../izdanja/12-sare-na-skoljkama/model.js"></script>
+<script src="../../../zajednicko/okvir.js"></script>
+<script>RastOkvir.pokreni(RastModel);</script>
+<script src="../spisak.js"></script>
+<script src="../../../jezici.js"></script>
+<script src="../../../sajt/sajt.js"></script>
+</body>
+</html>

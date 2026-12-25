@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es" data-koren="../../../" data-strana="izdanja/14-sace/index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panal: la pared más corta para la misma área · Rast</title>
+<link rel="stylesheet" href="../../../zajednicko/stil.css">
+<link rel="alternate" hreflang="sr-Latn" href="../../../izdanja/14-sace/index.html">
+<link rel="alternate" hreflang="en" href="../../../en/izdanja/14-sace/index.html">
+<link rel="alternate" hreflang="de" href="../../../de/izdanja/14-sace/index.html">
+<link rel="alternate" hreflang="fr" href="../../../fr/izdanja/14-sace/index.html">
+<link rel="alternate" hreflang="es" href="../../../es/izdanja/14-sace/index.html">
+<link rel="alternate" hreflang="ru" href="../../../ru/izdanja/14-sace/index.html">
+<link rel="stylesheet" href="../../../sajt/sajt.css">
+</head>
+<body>
+<header class="glava"><a href="../../index.html">Rast · atlas de formas vivas</a><span>Edición 14 · Formas</span></header>
+<main class="izdanje">
+<h1>Panal: la pared más corta para la misma área</h1>
+<p class="uvod">Ves tres redes de células de superficie 1, una junto a otra: triángulos, cuadrados y hexágonos. Mueva k para cambiar el tamaño de la loseta, o elija la vista de una sola célula y su perímetro.</p>
+<div class="radni">
+<div class="pano">
+<section id="prikaz" aria-label="Vista del modelo"></section>
+<section id="kontrole" aria-label="Parámetros del modelo"></section>
+</div>
+<div class="tekst">
+<section id="objasnjenje">
+<h2>Cómo funciona el modelo</h2>
+<p>Todas las células de esta red tienen superficie 1. Un polígono regular de n lados de superficie A tiene un lado s = √(4·A·tg(π/n)/n) y un perímetro n·s = 2·√(A·n·tg(π/n)). A medida que n crece, n·tg(π/n) disminuye hacia π, por lo que el perímetro de una célula de igual superficie disminuye y se mantiene por encima del perímetro del círculo 2·√(π·A). El círculo tiene el perímetro más corto para una superficie dada, pero no llena el plano sin huecos. <a data-vidi="hales2001" href="#izvori">Hales (2001)</a> demostró que la red hexagonal divide el plano en células de igual superficie con el menor perímetro total. En la red, cada pared interior es compartida por dos células vecinas, por lo que a una célula le corresponde la mitad de su perímetro; la pared por unidad de superficie es por tanto perímetro/(2·A) = √(n·tg(π/n)/A). Solo tres redes regulares llenan el plano, porque alrededor de cada vértice debe colocarse un número entero de células, y eso ocurre solo para n = 3, 4 y 6. Para A = 1, la pared por superficie es ≈ 1,8612 para el hexágono, 2 para el cuadrado y ≈ 2,2795 para el triángulo: el hexágono gasta ≈ 0,9306 del muro del cuadrado y √(2/3) ≈ 0,8165 del muro del triángulo. Cuando aumenta k, la loseta tiene más células, y la proporción de paredes de borde que se cuentan en su totalidad disminuye, por lo que el muro total por superficie se acerca al valor límite. En la vista de una sola célula ve un triángulo, un cuadrado, un hexágono y un círculo de superficie 1, y debajo de cada uno su perímetro desarrollado en largo; k no cambia esa vista.</p>
+<p class="formula">s = √(4·<i>A</i>·tg(π/<i>n</i>)/<i>n</i>), y la pared por unidad de superficie = √(<i>n</i>·tg(π/<i>n</i>)/<i>A</i>).</p>
+</section>
+<section id="provera">
+<h2>Lo que se ha verificado</h2>
+<p>El ordenador verifica estas afirmaciones sobre el núcleo del modelo en cada cambio del atlas:</p>
+<ul>
+<li>Para A = 2,5, el perímetro del triángulo es √(12·√3·A), el del cuadrado 4·√A y el del hexágono √(8·√3·A); un cuadrado de superficie 9 tiene lado 3, y un hexágono de superficie 6·√3 tiene lado 2.</li>
+<li>El exceso de perímetro respecto al círculo de igual superficie es ≈ 0,0501 para el hexágono y ≈ 0,1284 para el cuadrado (1e-12).</li>
+<li>La pared por unidad de superficie para A = 1 es 12^(1/4) ≈ 1,8612 para el hexágono, 2 para el cuadrado y ≈ 2,2795 para el triángulo; la relación hexágono/cuadrado es 12^(1/4)/2 ≈ 0,9306.</li>
+<li>Para una loseta k × k, el número de paredes es 3·k² + 2·k para triángulos, 2·k·(k + 1) para cuadrados y 3·k² + 4·k − 1 para hexágonos, y la longitud total es número de paredes · s (1e-9).</li>
+</ul>
+</section>
+<section id="granice">
+<h2>Límites del modelo</h2>
+<p class="oznaka">Modelo, no organismo.</p>
+<p>El teorema de Hales vale para toda partición del plano en células de igual superficie, y este modelo compara solo tres redes regulares: triángulos, cuadrados y hexágonos. El círculo no llena el plano, por lo que su perímetro es solo un límite inferior del perímetro de la célula, no una red. Las paredes de borde de la loseta se cuentan en su totalidad, por lo que la pared por superficie en una loseta pequeña es mayor que el valor límite. El modelo no afirma cómo surgen las células ni por qué la naturaleza las elige.</p>
+</section>
+<section id="izvori">
+<h2>Fuentes</h2>
+<ol>
+<li data-izvor="hales2001">Hales, T. C. (2001). The Honeycomb Conjecture. <i>Discrete & Computational Geometry 25(1): 1–22</i>. <a href="https://doi.org/10.1007/s004540010071">doi:10.1007/s004540010071</a></li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<footer class="podnozje"><span>Rast · atlas de formas vivas</span><span>La simulación es una hipótesis, no un organismo.</span></footer>
+<script src="../../t.js"></script>
+<script src="prevod.js"></script>
+<script src="../../../izdanja/14-sace/model.js"></script>
+<script src="../../../zajednicko/okvir.js"></script>
+<script>RastOkvir.pokreni(RastModel);</script>
+<script src="../spisak.js"></script>
+<script src="../../../jezici.js"></script>
+<script src="../../../sajt/sajt.js"></script>
+</body>
+</html>

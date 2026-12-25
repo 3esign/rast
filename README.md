@@ -2,7 +2,7 @@
 
 Rast je atlas od 23 izdanja. Svako izdanje je jedan matematički model biološkog oblika ili rasta: slika koju pomeraš, objašnjenje odakle model potiče, šta je na njemu provereno i gde mu je granica. Modeli su hipoteze, ne organizmi.
 
-*Rast is an atlas of 23 mathematical models of biological form and growth. Each edition has an image you can move, the sources of the model, the claims a machine check verifies, and the limits of the model. Models are hypotheses, not organisms. Live: <https://3esign.github.io/rast/> (Serbian) and <https://3esign.github.io/rast/en/> (English, machine translation).*
+*Rast is an atlas of 23 mathematical models of biological form and growth. Each edition has an image you can move, the sources of the model, the claims a machine check verifies, and the limits of the model. Models are hypotheses, not organisms. Live: <https://3esign.github.io/rast/> (Serbian); machine translations: [English](https://3esign.github.io/rast/en/), [Deutsch](https://3esign.github.io/rast/de/), [Français](https://3esign.github.io/rast/fr/), [Español](https://3esign.github.io/rast/es/), [Русский](https://3esign.github.io/rast/ru/).*
 
 ## Kako se otvara
 
@@ -84,7 +84,7 @@ Jezgro modela (`model.js`) ne koristi mrežu, sat ni slučajne brojeve: ista vre
 
 ## Jezici
 
-Izvor je srpski. Engleski (`en/`) je mašinski prevod: sloj sajta i naslovi izdanja su pročitani prema izvoru, a tekst strana izdanja nije pregledao čovek, i to piše na svakoj engleskoj strani. Greške u prevodu prijavi kao issue.
+Izvor je srpski. Engleski (`en/`), nemački (`de/`), francuski (`fr/`), španski (`es/`) i ruski (`ru/`) su mašinski prevodi: sloj sajta, naslovi i sažeci izdanja pročitani su prema izvoru, a tekst strana izdanja nije pregledao čovek, i to piše na svakoj strani prevoda. Greške u prevodu prijavi kao issue.
 
 ## Kako je nastalo
 

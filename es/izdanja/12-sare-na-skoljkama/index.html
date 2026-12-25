@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es" data-koren="../../../" data-strana="izdanja/12-sare-na-skoljkama/index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patrones en las conchas: registro del crecimiento en el tiempo · Rast</title>
+<link rel="stylesheet" href="../../../zajednicko/stil.css">
+<link rel="alternate" hreflang="sr-Latn" href="../../../izdanja/12-sare-na-skoljkama/index.html">
+<link rel="alternate" hreflang="en" href="../../../en/izdanja/12-sare-na-skoljkama/index.html">
+<link rel="alternate" hreflang="de" href="../../../de/izdanja/12-sare-na-skoljkama/index.html">
+<link rel="alternate" hreflang="fr" href="../../../fr/izdanja/12-sare-na-skoljkama/index.html">
+<link rel="alternate" hreflang="es" href="../../../es/izdanja/12-sare-na-skoljkama/index.html">
+<link rel="alternate" hreflang="ru" href="../../../ru/izdanja/12-sare-na-skoljkama/index.html">
+<link rel="stylesheet" href="../../../sajt/sajt.css">
+</head>
+<body>
+<header class="glava"><a href="../../index.html">Rast · atlas de formas vivas</a><span>Edición 12 · Patrones</span></header>
+<main class="izdanje">
+<h1>Patrones en las conchas: registro del crecimiento en el tiempo</h1>
+<p class="uvod">Ante ti hay un registro del crecimiento: cada fila es el borde de la concha en un momento, y el tiempo fluye hacia abajo. Las rayas verticales son el patrón, las bandas horizontales son la temporada. Mueve la difusión del inhibidor, la temporada o el tamaño del anillo y observa cómo cambia la imagen.</p>
+<div class="radni">
+<div class="pano">
+<section id="prikaz" aria-label="Visualización del modelo"></section>
+<section id="kontrole" aria-label="Parámetros del modelo"></section>
+</div>
+<div class="tekst">
+<section id="objasnjenje">
+<h2>Cómo funciona el modelo</h2>
+<p>La concha crece añadiendo material en su borde. La parte más antigua del borde ya no cambia, así que la secuencia de los dibujos en la concha conserva la secuencia de eventos. <a data-vidi="meinhardt1987" href="#izvori">Meinhardt y Klingler (1987)</a> introdujeron un sistema activador–inhibidor en el borde creciente de la concha, cuyo rastro a través del tiempo da el patrón, junto con triángulos y rayas.</p>
+<p>El modelo aquí funciona en un anillo de <i>m</i> células. En cada célula, el activador <i>a</i> promueve tanto a sí mismo como al inhibidor <i>h</i>, y el inhibidor lo detiene. Ambos se mueven a través del anillo, pero el inhibidor se mueve más rápido. Una fila de la imagen es el estado del anillo en un momento, y toda la imagen es un registro: el tiempo fluye hacia abajo, así que la parte superior de la imagen es el principio, y el fondo es el borde posterior.</p>
+<p>La difusión del inhibidor <i>Dh</i> es el parámetro principal. Cuando <i>Dh</i> es mucho mayor que la difusión del activador, el inhibidor de una célula que ha crecido rápido llega al vecino y lo apaga, así que en el anillo quedan rayas verticales. El umbral es el lugar donde rast(<i>q</i>) cruza el cero: por debajo del umbral, cada perturbación se apaga y el registro es uniforme, por encima del umbral aparecen las rayas. Las ondas cortas las apaga la difusión del activador, y una perturbación uniforme se apaga sola, porque rast(0) es menor que cero. Por eso la curva de crecimiento tiene un máximo entre ellas, en el número de onda <i>q</i>max, y la longitud de onda 2π/<i>q</i>max es la separación entre rayas. Un <i>Dh</i> mayor eleva ese máximo y lo mueve hacia un <i>q</i> menor, así que las rayas son más espaciadas.</p>
+<p>La temporada cambia la degradación del activador a lo largo del tiempo. Por eso aparecen bandas horizontales en el registro: en una parte del período el activador desaparece más rápido y toda la fila es más clara, en otra más lento y la fila es más oscura. El período determina la separación de las bandas.</p>
+<p>Mueve <i>Dh</i> y observa cómo aparecen y desaparecen las rayas. Activa la temporada y verás las bandas. Aumenta el tamaño del anillo y las rayas se vuelven más numerosas, y con más filas el registro se vuelve más largo. En la visualización de la curva de crecimiento ves rast(<i>q</i>) para <i>q</i> de 0 a 3: la parte por encima de cero está resaltada, y el punto de mayor crecimiento está marcado.</p>
+<p class="formula">∂<i>a</i>/∂<i>t</i> = <i>a</i>²/<i>h</i> − μ<sub>a</sub>·<i>a</i> + σ + <i>D</i><sub>a</sub>∇²<i>a</i> &nbsp;·&nbsp; ∂<i>h</i>/∂<i>t</i> = <i>a</i>² − μ<sub>h</sub>·<i>h</i> + <i>D</i><sub>h</sub>∇²<i>h</i></p>
+</section>
+<section id="provera">
+<h2>Lo que se ha verificado</h2>
+<p>Estas afirmaciones las verifica la computadora sobre el núcleo del modelo en cada cambio del atlas:</p>
+<ul>
+<li>El equilibrio y el jacobiano coinciden con la fórmula en 10⁻¹², y el jacobiano y con la derivada numérica en 10⁻⁶.</li>
+<li>Para μa = 0,2, μh = 0,3, σ = 0,01 y Da = 0,1: Dh = 4 da rast(0) &lt; 0 y rast(q) &gt; 0 para algún q ≤ 3, y Dh = 0,5 da rast(q) &lt; 0 para todo q.</li>
+<li>Perturbación h + 0,4 en la célula 0 (m = 7, dx = 2, dt = 0,5, Dh = 3): las células 1 y m − 1 reciben h* + 0,15, y las demás excepto 0 permanecen en equilibrio.</li>
+<li>Linearización: amplitud 10⁻⁷, onda 2 en un anillo m = 16, dx = 1, dt = 0,1, Da = 0,1, Dh = 4; después de 300 pasos, el paso coincide con el mapa lineal en 10⁻¹⁰.</li>
+<li>El registro coincide con un cálculo independiente para la temporada 0 y 0,5: pasos = 23 y cada = 5 dan 5 filas.</li>
+</ul>
+</section>
+<section id="granice">
+<h2>Límites del modelo</h2>
+<p class="oznaka">Modelo, no organismo.</p>
+<p>El modelo es un anillo unidimensional, no una concha completa. Es más simple que el modelo de la fuente y no tiene sus triángulos. Para Dh ≤ 1 el patrón espacial no se ve: justo por encima del umbral el crecimiento es muy lento, así que la temporada entonces produce solo bandas uniformes. El patrón depende de la perturbación inicial. La semejanza con la concha no demuestra que la concha crezca así.</p>
+</section>
+<section id="izvori">
+<h2>Fuentes</h2>
+<ol>
+<li data-izvor="meinhardt1987">Meinhardt, H., Klingler, M. (1987). A model for pattern formation on the shells of molluscs. <i>Journal of Theoretical Biology 126(1): 63–89</i>. <a href="https://doi.org/10.1016/s0022-5193(87)80101-7">doi:10.1016/s0022-5193(87)80101-7</a></li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<footer class="podnozje"><span>Rast · atlas de formas vivas</span><span>La simulación es una hipótesis, no un organismo.</span></footer>
+<script src="../../t.js"></script>
+<script src="prevod.js"></script>
+<script src="../../../izdanja/12-sare-na-skoljkama/model.js"></script>
+<script src="../../../zajednicko/okvir.js"></script>
+<script>RastOkvir.pokreni(RastModel);</script>
+<script src="../spisak.js"></script>
+<script src="../../../jezici.js"></script>
+<script src="../../../sajt/sajt.js"></script>
+</body>
+</html>

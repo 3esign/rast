@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="de" data-koren="../../../" data-strana="izdanja/20-krosnja/index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baumkrone durch Raumkolonisation: Zweige, die nach Platz suchen · Rast</title>
+<link rel="stylesheet" href="../../../zajednicko/stil.css">
+<link rel="alternate" hreflang="sr-Latn" href="../../../izdanja/20-krosnja/index.html">
+<link rel="alternate" hreflang="en" href="../../../en/izdanja/20-krosnja/index.html">
+<link rel="alternate" hreflang="de" href="../../../de/izdanja/20-krosnja/index.html">
+<link rel="alternate" hreflang="fr" href="../../../fr/izdanja/20-krosnja/index.html">
+<link rel="alternate" hreflang="es" href="../../../es/izdanja/20-krosnja/index.html">
+<link rel="alternate" hreflang="ru" href="../../../ru/izdanja/20-krosnja/index.html">
+<link rel="stylesheet" href="../../../sajt/sajt.css">
+</head>
+<body>
+<header class="glava"><a href="../../index.html">Rast · atlas lebendiger Formen</a><span>Ausgabe 20 · Pflanzen</span></header>
+<main class="izdanje">
+<h1>Baumkrone durch Raumkolonisation: Zweige, die nach Platz suchen</h1>
+<p class="uvod">Vor dir steht ein Baum, der aus dem Stamm zu einer Wolke von Punkten in einer Ellipse gewachsen ist: Äste verzweigen sich und suchen Platz, der Stamm steht am Boden. Verschiebe den Einflussbereich, die Tötungsdistanz, die Anzahl der Punkte oder den Samen und sieh, wie sich die Krone verändert.</p>
+<div class="radni">
+<div class="pano">
+<section id="prikaz" aria-label="Modellanzeige"></section>
+<section id="kontrole" aria-label="Modellparameter"></section>
+</div>
+<div class="tekst">
+<section id="objasnjenje">
+<h2>Wie das Modell funktioniert</h2>
+<p>Die Punktwolke in der Ellipse stellt den freien Raum dar, den die Krone einnehmen soll. <a data-vidi="runions2007" href="#izvori">Runions, Lane und Prusinkiewicz (2007)</a> führten den Algorithmus der Raumkolonisation ein: Die Äste des Baumes wachsen auf die Punktwolke des freien Raums zu, und ein Punkt verschwindet, wenn ein Ast ihm nahekommt.</p>
+<p>Das Modell arbeitet in der Ebene. Der Baum ist eine Kette von Knoten, und jeder neue Knoten merkt sich seinen Elternknoten, sodass Äste als Ketten entstehen. In jedem Schritt findet jeder lebende Punkt den nächsten Knoten. Wenn dieser Knoten näher ist als der Einflussbereich <i>dr</i>, zieht der Punkt ihn an. Er zieht nur einen Knoten an, den nächsten, denn sonst würde jeder Punkt im Einflussbereich denselben Ast in alle Richtungen ziehen. Alle Punkte, die denselben Knoten anziehen, addieren sich als Einheitsvektoren: Die Wachstumsrichtung ist der Durchschnitt ihrer Richtungen, und ein ferner Punkt zieht nicht stärker als ein naher. Ist die Summe kurz, kleiner als 0,2, heben sich die Anziehungen auf und der Knoten wächst nicht. Andernfalls bekommt der Knoten in Schritt <i>D</i> ein Kind in dieser Richtung, es sei denn, dadurch käme er einem bestehenden Knoten näher als <i>D</i>/2.</p>
+<p>Ein Punkt verschwindet, wenn ihm ein Knoten, alt oder neu, auf eine Entfernung von weniger als <i>dk</i> nahekommt. Deshalb hören die Äste von selbst auf zu wachsen: Ist der Raum gefüllt, gibt es keine Punkte mehr, die sie anziehen könnten.</p>
+<p>Beobachte, was zu sehen ist, wenn du die Parameter verschiebst. Ändere <i>dr</i>: In diesem Bereich verändert der Einflussbereich die Krone kaum, denn die Punkte der Wolke liegen nahe den Ästen. Höhe und Breite bleiben fast gleich, und die Anzahl der Knoten ändert sich um wenige Prozent. Erhöhe <i>dk</i>: Die Punkte verschwinden früher, daher verzweigen sich die Äste seltener. Ändere <i>n</i>: Mehr Punkte ergeben eine dichtere Wolke und eine vollere Krone. Ändere den Samen: Dieselbe Parameter mit einem anderen Samen ergeben eine andere Punktverteilung und einen anderen Baum. In der Punktanzeige sind auch die verschwundenen Punkte zu sehen.</p>
+<p>Die Astdicke folgt der Rohrenregel: Ein Blatt hat den Durchmesser <i>r</i><sub>0</sub>, und ein Ast an einer Verzweigung hat einen Durchmesser, dessen <i>e</i>-ter Potenz gleich der Summe der <i>e</i>-ten Potenzen der Durchmesser der Kinder ist. Für <i>e</i> = 2 bedeutet das, dass die Summe der Querschnittsflächen der Kinder dem Querschnitt des Elternteils entspricht. Die Änderung von <i>e</i> verteilt die Dicke nur neu, sie ändert nicht die Form.</p>
+<p class="formula"><i>r</i><sup><i>e</i></sup> = Σ <i>r</i><sub><i>i</i></sub><sup><i>e</i></sup> über die Kinder <i>i</i>; neuer Knoten: <i>v</i> + <i>D</i>·<i>z</i>/|<i>z</i>|</p>
+</section>
+<section id="provera">
+<h2>Was geprüft wurde</h2>
+<p>Diese Behauptungen prüft der Computer bei jeder Änderung des Atlas am Kern des Modells:</p>
+<ul>
+<li>Baum: stablo(3; 0,5) ergibt (0, 0), (0; 0,5), (0, 1), (0; 1,5) mit Eltern −1, 0, 1, 2; stablo(0, 1) ergibt nur die Wurzel; stablo(28; 0,05) hat 29 Knoten.</li>
+<li>Anfang: mit dem Stamm (0, 0), (0, 1), (0, 2) und dk = 1 verschwinden die Punkte (0,5; 0) und (0,9; 1), während der Punkt (1, 0) bei genau 1 verbleibt.</li>
+<li>Schritt: mit den Knoten (0, 0), (0, 1) und dem Punkt (0,1; 1,4) wächst nur Knoten 1, für D = 0,5 zum Punkt hin; der Einflussbereich ist streng: Ein Punkt in Entfernung 3 zieht nicht für dr = 2,5 und 3, zieht aber für 3,5.</li>
+<li>Schritt: zwei Punkte unter ±10° über der Horizontalen wachsen nach oben, unter ±3° (|z| ≈ 0,1) nicht; ein Punkt in 0,4 Entfernung vom neuen Knoten verschwindet für dk = 0,5, bleibt für 0,35, und bei genau dk bleibt er.</li>
+<li>Wachstum: der Punkt (0, 5) und dr = 6 ergeben 6 Knoten in 5 Schritten, dr = 2 ergibt kein Wachstum, und maxKoraka 3 und 0 brechen ab.</li>
+<li>Durchmesser: ein Knoten mit zwei Blättern und ein Knoten mit einem Blatt unter der Wurzel ergeben √3 für e = 2, 3 für e = 1 und ∛3 für e = 3.</li>
+<li>Der Schritt stimmt mit einer unabhängigen schrittweisen Berechnung überein: 14 Schritte, drei Samen, bis 10⁻⁹.</li>
+</ul>
+</section>
+<section id="granice">
+<h2>Grenzen des Modells</h2>
+<p class="oznaka">Ein Modell, kein Organismus.</p>
+<p>Das Modell arbeitet in der Ebene, und der ursprüngliche Algorithmus ist dreidimensional. Die Wolke ist eine einzelne Ellipse, der Stamm ist vorgegeben, und es gibt kein Licht, keinen Schatten, keine Konkurrenz der Knospen und kein saisonales Wachstum. Die Gleichgewichtsbedingungen (|z| &lt; 0,2) und die Belegungsregeln (D/2) sind Regeln dieses Modells, damit sich die Äste nicht verhaken, nicht des ursprünglichen Werks. Die Rohrenregel ist eine Ergänzung dieses Modells und wird nicht dem Ursprung zugeschrieben. Die Dicke ist eine Zeichnung der Regel, keine Messung. Die Punkte sind zufällig aus einem Generator, daher hängt das Ergebnis vom Samen ab. Ein Modell, kein echter Baum.</p>
+</section>
+<section id="izvori">
+<h2>Quellen</h2>
+<ol>
+<li data-izvor="runions2007">Runions, A., Lane, B., Prusinkiewicz, P. (2007). Modeling Trees with a Space Colonization Algorithm. <i>Eurographics Workshop on Natural Phenomena 2007: 63–70</i>. <a href="https://doi.org/10.2312/NPH/NPH07/063-070">doi:10.2312/NPH/NPH07/063-070</a></li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<footer class="podnozje"><span>Rast · atlas lebendiger Formen</span><span>Die Simulation ist eine Hypothese, kein Organismus.</span></footer>
+<script src="../../t.js"></script>
+<script src="prevod.js"></script>
+<script src="../../../izdanja/20-krosnja/model.js"></script>
+<script src="../../../zajednicko/okvir.js"></script>
+<script>RastOkvir.pokreni(RastModel);</script>
+<script src="../spisak.js"></script>
+<script src="../../../jezici.js"></script>
+<script src="../../../sajt/sajt.js"></script>
+</body>
+</html>

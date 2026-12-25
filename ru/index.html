@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ru" data-koren="../" data-strana="index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-t="ulaz.naslov-strane">Rast · атлас живых форм</title>
+<meta name="description" content="Rast — атлас живых форм: 23 математических модели биологического роста, каждая с картинкой, которую можно двигать, и проверенными утверждениями." data-t-content="ulaz.opis">
+<link rel="stylesheet" href="../zajednicko/stil.css">
+<link rel="stylesheet" href="../sajt/sajt.css">
+<link rel="alternate" hreflang="sr-Latn" href="../index.html">
+<link rel="alternate" hreflang="en" href="../en/index.html">
+<link rel="alternate" hreflang="de" href="../de/index.html">
+<link rel="alternate" hreflang="fr" href="../fr/index.html">
+<link rel="alternate" hreflang="es" href="../es/index.html">
+<link rel="alternate" hreflang="ru" href="../ru/index.html">
+</head>
+<body class="ulaz">
+<main>
+<section id="zivi" aria-labelledby="ulaz-naslov">
+<canvas data-scena="ulaz" role="img" aria-label="Живая картинка: корзинка вырастает из одного семени" data-t-aria-label="ulaz.slika"></canvas>
+<div class="zivi-tekst">
+<h1 id="ulaz-naslov" data-t="ulaz.naslov">Rast · атлас живых форм</h1>
+<p class="uvod" data-t="ulaz.recenica">Формы, которые повторяет жизнь, и уравнения за ними. Подвинь картинку: корзинка вырастает из одного семени.</p>
+<p class="zivi-red"><label for="zivi-klizac" data-t="ulaz.klizac">Двигать</label><input id="zivi-klizac" type="range" min="0" max="1" step="0.001" value="0.5"></p>
+<p class="ulaz-veze"><a id="kreni" class="glavno" href="izdanja/01-filotaksija/index.html" data-t="ulaz.kreni">Войти в атлас</a><a id="nastanak" href="nastanak.html" data-t="ulaz.nastanak">Как это возникло</a></p>
+<p class="nosi"><button id="nosi-link" type="button" data-t="ulaz.link">Скопировать ссылку на эту форму</button><a id="nosi-poster" href="#" download="rast-oblik.svg" data-t="ulaz.poster">Сохранить постер</a><span id="nosi-javlja" role="status" aria-live="polite"></span></p>
+<p class="hipoteza" data-t="ulaz.hipoteza">Симуляция — гипотеза, а не организм.</p>
+</div>
+</section>
+<nav id="grane" aria-label="Разделы атласа" data-t-aria-label="grane.aria">
+<a data-grana="biljke" href="#grana-biljke" data-t="grane.biljke">Растения</a>
+<a data-grana="sare" href="#grana-sare" data-t="grane.sare">Узоры</a>
+<a data-grana="oblici" href="#grana-oblici" data-t="grane.oblici">Формы</a>
+<a data-grana="populacije" href="#grana-populacije" data-t="grane.populacije">Рост и популяции</a>
+<a data-grana="kolektivi" href="#grana-kolektivi" data-t="grane.kolektivi">Коллективы</a>
+<a data-grana="kod" href="#grana-kod" data-t="grane.kod">Код жизни</a>
+</nav>
+<section id="grana-biljke" class="soba" aria-labelledby="soba-biljke-naslov">
+<canvas data-scena="biljke" role="img" aria-label="Живая картинка: крона растет к точкам притяжения" data-t-aria-label="soba.biljke.slika"></canvas>
+<div class="soba-tekst">
+<h2 id="soba-biljke-naslov" data-t="soba.biljke.naslov">Растения</h2>
+<p data-t="soba.biljke.recenica">Крона растет к точкам притяжения. Касание добавляет точки, а ветви идут туда.</p>
+</div>
+<div class="kartice" data-kartice></div>
+</section>
+<section id="grana-sare" class="soba" aria-labelledby="soba-sare-naslov">
+<canvas data-scena="sare" role="img" aria-label="Живая картинка: пятна, которые делятся" data-t-aria-label="soba.sare.slika"></canvas>
+<div class="soba-tekst">
+<h2 id="soba-sare-naslov" data-t="soba.sare.naslov">Узоры</h2>
+<p data-t="soba.sare.recenica">Пятна, которые делятся. Палец сеет вещество, из которого появляются новые пятна.</p>
+</div>
+<div class="kartice" data-kartice></div>
+</section>
+<section id="grana-oblici" class="soba" aria-labelledby="soba-oblici-naslov">
+<canvas data-scena="oblici" role="img" aria-label="Живая картинка: клетки складываются в соты" data-t-aria-label="soba.oblici.slika"></canvas>
+<div class="soba-tekst">
+<h2 id="soba-oblici-naslov" data-t="soba.oblici.naslov">Формы</h2>
+<p data-t="soba.oblici.recenica">Клетки складываются в соты. Касание добавляет клетку, а перетаскивание её двигает.</p>
+</div>
+<div class="kartice" data-kartice></div>
+</section>
+<section id="grana-populacije" class="soba" aria-labelledby="soba-populacije-naslov">
+<canvas data-scena="populacije" role="img" aria-label="Живая картинка: популяции кружат вокруг равновесия" data-t-aria-label="soba.populacije.slika"></canvas>
+<div class="soba-tekst">
+<h2 id="soba-populacije-naslov" data-t="soba.populacije.naslov">Рост и популяции</h2>
+<p data-t="soba.populacije.recenica">Популяции кружат вокруг равновесия жертвы и хищника. Касание добавляет новую популяцию.</p>
+</div>
+<div class="kartice" data-kartice></div>
+</section>
+<section id="grana-kolektivi" class="soba" aria-labelledby="soba-kolektivi-naslov">
+<canvas data-scena="kolektivi" role="img" aria-label="Живая картинка: стая" data-t-aria-label="soba.kolektivi.slika"></canvas>
+<div class="soba-tekst">
+<h2 id="soba-kolektivi-naslov" data-t="soba.kolektivi.naslov">Коллективы</h2>
+<p data-t="soba.kolektivi.recenica">Стая. Птицы следуют за пальцем, а при нажатии разлетаются.</p>
+</div>
+<div class="kartice" data-kartice></div>
+</section>
+<section id="grana-kod" class="soba" aria-labelledby="soba-kod-naslov">
+<canvas data-scena="kod" role="img" aria-label="Живая картинка: мРНК транслируется в цепочку аминокислот" data-t-aria-label="soba.kod.slika"></canvas>
+<div class="soba-tekst">
+<h2 id="soba-kod-naslov" data-t="soba.kod.naslov">Код жизни</h2>
+<p data-t="soba.kod.recenica">мРНК транслируется в цепочку аминокислот и время от времени мутирует. Касание меняет один нуклеотид.</p>
+</div>
+<div class="kartice" data-kartice></div>
+</section>
+</main>
+<script src="t.js"></script>
+<script src="../jezici.js"></script>
+<script src="izdanja/spisak.js"></script>
+<script src="../sajt/scene/spisak.js"></script>
+<script src="../sajt/sajt.js"></script>
+</body>
+</html>

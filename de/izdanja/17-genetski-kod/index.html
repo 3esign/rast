@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="de" data-koren="../../../" data-strana="izdanja/17-genetski-kod/index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Genetischer Code: drei Buchstaben für eine Aminosäure · Rast</title>
+<link rel="stylesheet" href="../../../zajednicko/stil.css">
+<link rel="alternate" hreflang="sr-Latn" href="../../../izdanja/17-genetski-kod/index.html">
+<link rel="alternate" hreflang="en" href="../../../en/izdanja/17-genetski-kod/index.html">
+<link rel="alternate" hreflang="de" href="../../../de/izdanja/17-genetski-kod/index.html">
+<link rel="alternate" hreflang="fr" href="../../../fr/izdanja/17-genetski-kod/index.html">
+<link rel="alternate" hreflang="es" href="../../../es/izdanja/17-genetski-kod/index.html">
+<link rel="alternate" hreflang="ru" href="../../../ru/izdanja/17-genetski-kod/index.html">
+<link rel="stylesheet" href="../../../sajt/sajt.css">
+</head>
+<body>
+<header class="glava"><a href="../../index.html">Rast · atlas lebendiger Formen</a><span>Ausgabe 17 · Code des Lebens</span></header>
+<main class="izdanje">
+<h1>Genetischer Code: drei Buchstaben für eine Aminosäure</h1>
+<p class="uvod">Vor dir liegt die Tabelle des genetischen Codes: 16 Spalten und 4 Zeilen, die Felder sind nach Aminosäuregruppen eingefärbt. Die dunkle Linie verfolgt die Codons der Ausgangssequenz, die rote Linie die Codons der Sequenz nach der Veränderung. Verschiebe den Ort der Veränderung, ändere den Leserahmen oder wähle eine andere Veränderung und beobachte, wie sich der Pfad ändert.</p>
+<div class="radni">
+<div class="pano">
+<section id="prikaz" aria-label="Anzeige des Modells"></section>
+<section id="kontrole" aria-label="Modellparameter"></section>
+</div>
+<div class="tekst">
+<section id="objasnjenje">
+<h2>Wie das Modell funktioniert</h2>
+<p>Die mRNA-Sequenz ist eine Folge der Buchstaben U, C, A und G. Sie wird in Dreiergruppen gelesen, ohne Überlappung, ab einer vorgegebenen Stelle. Jede Dreiergruppe ist ein Codon und trägt eine Aminosäure oder einen Stopp. <a data-vidi="crick1961" href="#izvori">Crick und Mitarbeiter (1961)</a> zeigten, dass der genetische Code in Gruppen von drei Basen oder einem Vielfachen von drei gelesen wird, ohne Überlappung, von einem festen Startpunkt aus. <a data-vidi="nirenberg1961" href="#izvori">Nirenberg und Matthaei (1961)</a> zeigten in einem zellfreien System, dass synthetische Polynukleotide eine Aminosäuresequenz bestimmen, den Beginn der Entschlüsselung der Codons. Deshalb gibt es im Modell 64 Codons: vier Buchstaben an drei Stellen ergeben 4 · 4 · 4 = 64. Sie ergeben 20 Aminosäuren und Stopp, weil mehrere Codons dieselbe Aminosäure tragen: Leucin, Serin und Arginin haben je sechs Codone, Methionin und Tryptophan je einen, und Stopp hat drei.</p>
+<p class="formula">Codon <i>abc</i> = 16·<i>a</i> + 4·<i>b</i> + <i>c</i>, mit U = 0, C = 1, A = 2, G = 3</p>
+<p>Der Austausch einer Base verändert nur ein Codon, also höchstens eine Aminosäure. Wenn das neue Codon einen Stopp trägt, wird das Lesen unterbrochen. Einfügen oder Löschen einer Base verschiebt den Rahmen: alle späteren Codons werden in anderen Dreiergruppen gelesen. Drei hintereinander eingefügte Basen fügen ein ganzes Codon hinzu, sodass der Rahmen danach wieder auf den alten zurückkehrt. In der Tabelle siehst du das als Pfad durch die Felder: die dunkle Linie ist die Ausgangssequenz, die rote Linie die Sequenz nach der Veränderung. Wenn du das Lesen auswählst, siehst du die Basefolge und darunter die Dreierstreifen nach Aminosäure, zuerst für die Ausgangs-, dann für die veränderte Sequenz. Der Leserahmen verschiebt den Beginn der Dreiergruppen um ein oder zwei Basen.</p>
+</section>
+<section id="provera">
+<h2>Was geprüft wurde</h2>
+<p>Diese Behauptungen prüft der Computer gegenüber dem Modellkern bei jeder Änderung des Atlas:</p>
+<ul>
+<li>Die Degeneration hat 21 Schlüssel, die Summe der Codons ist 64, Leu, Ser und Arg haben je 6, Met und Trp je 1, Ile 3 und Stopp 3.</li>
+<li>Summe der Austausche über alle 64 Codons: stumm 138, Austausch 392, Unsinn 23, Stoppverlust 23.</li>
+<li>Drei Einfügungen je einer Base (U vor Stelle 6, G vor 12, C vor 18) ergeben 13 Aminosäuren ohne Stopp, die letzten sechs wie in der Ausgangssequenz.</li>
+</ul>
+</section>
+<section id="granice">
+<h2>Grenzen des Modells</h2>
+<p class="oznaka">Modell, kein Organismus.</p>
+<p>Das Modell verwendet nur den Standardcode und behauptet nicht, dass alle Organismen ihn gleich lesen. Die Sequenz ist eine und konstant, daher beginnt jede Änderung von derselben Ausgangssequenz. Ein neuer Stopp unterbricht die Sequenz, auch bei drei eingefügten Basen. Das Modell verfolgt nur die Aminosäuresequenz, nicht ihre Wirkung.</p>
+</section>
+<section id="izvori">
+<h2>Quellen</h2>
+<ol>
+<li data-izvor="crick1961">Crick, F. H. C., Barnett, L., Brenner, S., Watts-Tobin, R. J. (1961). General Nature of the Genetic Code for Proteins. <i>Nature 192(4809): 1227–1232</i>. <a href="https://doi.org/10.1038/1921227a0">doi:10.1038/1921227a0</a></li>
+<li data-izvor="nirenberg1961">Nirenberg, M. W., Matthaei, J. H. (1961). The dependence of cell-free protein synthesis in E. coli upon naturally occurring or synthetic polyribonucleotides. <i>Proceedings of the National Academy of Sciences 47(10): 1588–1602</i>. <a href="https://doi.org/10.1073/pnas.47.10.1588">doi:10.1073/pnas.47.10.1588</a></li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<footer class="podnozje"><span>Rast · atlas lebendiger Formen</span><span>Die Simulation ist eine Hypothese, kein Organismus.</span></footer>
+<script src="../../t.js"></script>
+<script src="prevod.js"></script>
+<script src="../../../izdanja/17-genetski-kod/model.js"></script>
+<script src="../../../zajednicko/okvir.js"></script>
+<script>RastOkvir.pokreni(RastModel);</script>
+<script src="../spisak.js"></script>
+<script src="../../../jezici.js"></script>
+<script src="../../../sajt/sajt.js"></script>
+</body>
+</html>

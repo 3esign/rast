@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru" data-koren="../../../" data-strana="izdanja/17-genetski-kod/index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Генетический код: три буквы на одну аминокислоту · Rast</title>
+<link rel="stylesheet" href="../../../zajednicko/stil.css">
+<link rel="alternate" hreflang="sr-Latn" href="../../../izdanja/17-genetski-kod/index.html">
+<link rel="alternate" hreflang="en" href="../../../en/izdanja/17-genetski-kod/index.html">
+<link rel="alternate" hreflang="de" href="../../../de/izdanja/17-genetski-kod/index.html">
+<link rel="alternate" hreflang="fr" href="../../../fr/izdanja/17-genetski-kod/index.html">
+<link rel="alternate" hreflang="es" href="../../../es/izdanja/17-genetski-kod/index.html">
+<link rel="alternate" hreflang="ru" href="../../../ru/izdanja/17-genetski-kod/index.html">
+<link rel="stylesheet" href="../../../sajt/sajt.css">
+</head>
+<body>
+<header class="glava"><a href="../../index.html">Rast · атлас живых форм</a><span>Издание 17 · Код жизни</span></header>
+<main class="izdanje">
+<h1>Генетический код: три буквы на одну аминокислоту</h1>
+<p class="uvod">Перед тобой таблица генетического кода: 16 столбцов и 4 строки, ячейки окрашены по группам аминокислот. Тёмная линия следует кодонам исходной последовательности, красная линия — кодонам последовательности после изменения. Перемести место изменения, измени рамку считывания или выбери другое изменение и наблюдай, как меняется путь.</p>
+<div class="radni">
+<div class="pano">
+<section id="prikaz" aria-label="Отображение модели"></section>
+<section id="kontrole" aria-label="Параметры модели"></section>
+</div>
+<div class="tekst">
+<section id="objasnjenje">
+<h2>Как работает модель</h2>
+<p>Цепочка мРНК — это цепочка букв U, C, A и G. Она считывается тройками, без перекрытия, с заданного места. Каждая тройка — это кодон, который несет одну аминокислоту или стоп. <a data-vidi="crick1961" href="#izvori">Крикк и соавт. (1961)</a> показали, что генетический код считывается группами по три основания или кратными трем, без перекрытия, от постоянной начальной точки. <a data-vidi="nirenberg1961" href="#izvori">Ниренберг и Маттаеи (1961)</a> в безклеточной системе показали, что синтетические полирибонуклеотиды определяют последовательность аминокислот, начало расшифровки кодонов. Поэтому в модели 64 кодона: четыре буквы на трех местах дают 4 · 4 · 4 = 64. Они дают 20 аминокислот и стоп, потому что больше кодонов несут одну и ту же аминокислоту: лейцин, серин и аргинин имеют по шесть кодонов, метионин и триптофан по одному, а стоп — три.</p>
+<p class="formula">Кодон <i>abc</i> = 16·<i>a</i> + 4·<i>b</i> + <i>c</i>, с U = 0, C = 1, A = 2, G = 3</p>
+<p>Замена одного основания меняет только один кодон, поэтому меняется не более одной аминокислоты. Если новый кодон несет стоп, считывание прерывается. Вставка или удаление одного основания сдвигает рамку: все последующие кодоны считываются другими тройками. Три вставленные подряд основания добавляют целый кодон, поэтому после них рамка возвращается к исходной. В таблице ты видишь это как путь через ячейки: темная линия — исходная последовательность, красная линия — последовательность после изменения. Когда ты выбираешь считывание, ты видишь ряд оснований и под ним полоски троек по аминокислоте, сначала для исходной, затем для измененной последовательности. Рамка считывания сдвигает начало троек на одно или два основания.</p>
+</section>
+<section id="provera">
+<h2>Что проверено</h2>
+<p>Эти утверждения компьютер проверяет по ядру модели при каждом изменении атласа:</p>
+<ul>
+<li>Декомпенсация имеет 21 ключ, сумма кодонов равна 64, Leu, Ser и Arg имеют по 6, Met и Trp по 1, Ile 3, а стоп 3.</li>
+<li>Сумма замен через все 64 кодона: тихая 138, замена 392, бессмысленная 23, потеря стопа 23.</li>
+<li>Три вставки по одному основанию (U перед местом 6, G перед 12, C перед 18) дают 13 аминокислот без стопа, последние шесть как в исходной последовательности.</li>
+</ul>
+</section>
+<section id="granice">
+<h2>Границы модели</h2>
+<p class="oznaka">Модель, а не организм.</p>
+<p>Модель использует только стандартный код и не утверждает, что все организмы считывают его одинаково. Последовательность одна и постоянна, поэтому каждое изменение начинается с той же исходной последовательности. Новый стоп прерывает последовательность, и при трех вставленных основаниях. Модель следует только за последовательностью аминокислот, а не за ее действием.</p>
+</section>
+<section id="izvori">
+<h2>Источники</h2>
+<ol>
+<li data-izvor="crick1961">Crick, F. H. C., Barnett, L., Brenner, S., Watts-Tobin, R. J. (1961). General Nature of the Genetic Code for Proteins. <i>Nature 192(4809): 1227–1232</i>. <a href="https://doi.org/10.1038/1921227a0">doi:10.1038/1921227a0</a></li>
+<li data-izvor="nirenberg1961">Nirenberg, M. W., Matthaei, J. H. (1961). The dependence of cell-free protein synthesis in E. coli upon naturally occurring or synthetic polyribonucleotides. <i>Proceedings of the National Academy of Sciences 47(10): 1588–1602</i>. <a href="https://doi.org/10.1073/pnas.47.10.1588">doi:10.1073/pnas.47.10.1588</a></li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<footer class="podnozje"><span>Rast · атлас живых форм</span><span>Симуляция — гипотеза, а не организм.</span></footer>
+<script src="../../t.js"></script>
+<script src="prevod.js"></script>
+<script src="../../../izdanja/17-genetski-kod/model.js"></script>
+<script src="../../../zajednicko/okvir.js"></script>
+<script>RastOkvir.pokreni(RastModel);</script>
+<script src="../spisak.js"></script>
+<script src="../../../jezici.js"></script>
+<script src="../../../sajt/sajt.js"></script>
+</body>
+</html>

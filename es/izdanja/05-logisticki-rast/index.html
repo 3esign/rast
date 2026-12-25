@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es" data-koren="../../../" data-strana="izdanja/05-logisticki-rast/index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crecimiento logístico: población ante el límite · Rast</title>
+<link rel="stylesheet" href="../../../zajednicko/stil.css">
+<link rel="alternate" hreflang="sr-Latn" href="../../../izdanja/05-logisticki-rast/index.html">
+<link rel="alternate" hreflang="en" href="../../../en/izdanja/05-logisticki-rast/index.html">
+<link rel="alternate" hreflang="de" href="../../../de/izdanja/05-logisticki-rast/index.html">
+<link rel="alternate" hreflang="fr" href="../../../fr/izdanja/05-logisticki-rast/index.html">
+<link rel="alternate" hreflang="es" href="../../../es/izdanja/05-logisticki-rast/index.html">
+<link rel="alternate" hreflang="ru" href="../../../ru/izdanja/05-logisticki-rast/index.html">
+<link rel="stylesheet" href="../../../sajt/sajt.css">
+</head>
+<body>
+<header class="glava"><a href="../../index.html">Rast · atlas de formas vivas</a><span>Edición 05 · Crecimiento y poblaciones</span></header>
+<main class="izdanje">
+<h1>Crecimiento logístico: población ante el límite</h1>
+<p class="uvod">Ante ti tienes la curva logística de abundancia en el tiempo: crece cada vez más lento y se aproxima a la línea discontinua de capacidad de carga, y el punto marca el punto de inflexión. Mueve la tasa de crecimiento, la capacidad de carga y la abundancia inicial, o cambia la visualización a la velocidad de crecimiento según la abundancia.</p>
+<div class="radni">
+<div class="pano">
+<section id="prikaz" aria-label="Visualización del modelo"></section>
+<section id="kontrole" aria-label="Parámetros del modelo"></section>
+</div>
+<div class="tekst">
+<section id="objasnjenje">
+<h2>Cómo funciona el modelo</h2>
+<p>Al principio la población es pequeña en relación con la capacidad de carga del medio, así que casi nada frena su crecimiento y la curva parece exponencial. A medida que la abundancia crece, el término (1 − <i>N</i>/<i>K</i>) se vuelve cada vez más pequeño y el crecimiento se ralentiza. <a data-vidi="verhulst1845" href="#izvori">Verhulst (1845)</a> consideró el crecimiento de una población que se ralentiza al acercarse a un límite superior y llamó a esa curva logística. <a data-vidi="pearl1920" href="#izvori">Pearl y Reed (1920)</a> describieron con una curva similar el crecimiento de la población de los Estados Unidos desde 1790. La capacidad de carga <i>K</i> es el límite al que se aproxima la abundancia, y <i>r</i> es la tasa de crecimiento. Cuando la abundancia está en la mitad de la capacidad de carga, el término (1 − <i>N</i>/<i>K</i>) es 1/2, por lo que la velocidad de crecimiento <i>r</i>·<i>N</i>·(1 − <i>N</i>/<i>K</i>) es máxima; por eso ahí está el punto de inflexión de la curva. Cuando la población empieza por encima de <i>K</i>, el término (1 − <i>N</i>/<i>K</i>) es negativo y la abundancia disminuye hasta volver a <i>K</i>. En la visualización de la curva en el tiempo se incluye también una curva fina de crecimiento exponencial <i>N</i><sub>0</sub>·e<sup><i>rt</i></sup>, que se separa de la logística tan pronto como la abundancia se vuelve notable.</p>
+<p class="formula">d<i>N</i>/d<i>t</i> = <i>r</i> · <i>N</i> · (1 − <i>N</i>/<i>K</i>)</p>
+</section>
+<section id="provera">
+<h2>Lo que se ha verificado</h2>
+<p>Estas afirmaciones las verifica el ordenador sobre el núcleo del modelo en cada cambio del atlas:</p>
+<ul>
+<li><code>izvod</code> es 0 en 0 y en <i>K</i>, <i>rK</i>/4 en <i>K</i>/2, y −2<i>rK</i> en 2<i>K</i>.</li>
+<li><code>tacno</code> sigue la fórmula: en 0 da <i>N</i><sub>0</sub>, y después de mucho tiempo <i>K</i>.</li>
+<li><code>resi</code> se ajusta a un cálculo independiente de Runge–Kutta de cuarto orden en 10<sup>−9</sup> y a la solución exacta en 10<sup>−7</sup>, y el error disminuye en cuarto orden (relación al reducir a la mitad el paso entre 12 y 20).</li>
+<li>Por debajo de <i>K</i> la abundancia crece, por encima de <i>K</i> disminuye y nunca supera <i>K</i>.</li>
+<li><code>prevoj</code> sigue la fórmula, y justo entonces <code>izvod</code> a lo largo de la solución es máximo.</li>
+<li>Dimensiones: <i>K</i> y <i>N</i><sub>0</sub> por <i>c</i> dan <i>N</i> por <i>c</i>; el doble de <i>r</i> da lo mismo en la mitad del tiempo.</li>
+</ul>
+</section>
+<section id="granice">
+<h2>Límites del modelo</h2>
+<p class="oznaka">Modelo, no organismo.</p>
+<p><i>K</i> y <i>r</i> son aquí constantes, pero en la naturaleza cambian: el medio se agota y se renueva, y la tasa de crecimiento depende de la comida, las enfermedades y el tiempo. El modelo no tiene retraso en la respuesta, ni estructura de edades, ni azar ni migración, por lo que en él cada población crece de forma suave y según la misma fórmula. Por eso una curva ajustada no demuestra que este sea el verdadero mecanismo de crecimiento; solo describe cómo se movió la abundancia.</p>
+</section>
+<section id="izvori">
+<h2>Fuentes</h2>
+<ol>
+<li data-izvor="verhulst1845">Verhulst, P.-F. (1845). Recherches mathématiques sur la loi d’accroissement de la population. <i>Nouveaux mémoires de l’Académie royale des sciences et belles-lettres de Bruxelles 18: 1–40</i>. <a href="https://doi.org/10.3406/marb.1845.3438">doi:10.3406/marb.1845.3438</a></li>
+<li data-izvor="pearl1920">Pearl, R., Reed, L. J. (1920). On the Rate of Growth of the Population of the United States since 1790 and Its Mathematical Representation. <i>Proceedings of the National Academy of Sciences 6(6): 275–288</i>. <a href="https://doi.org/10.1073/pnas.6.6.275">doi:10.1073/pnas.6.6.275</a></li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<footer class="podnozje"><span>Rast · atlas de formas vivas</span><span>La simulación es una hipótesis, no un organismo.</span></footer>
+<script src="../../t.js"></script>
+<script src="prevod.js"></script>
+<script src="../../../izdanja/05-logisticki-rast/model.js"></script>
+<script src="../../../zajednicko/okvir.js"></script>
+<script>RastOkvir.pokreni(RastModel);</script>
+<script src="../spisak.js"></script>
+<script src="../../../jezici.js"></script>
+<script src="../../../sajt/sajt.js"></script>
+</body>
+</html>

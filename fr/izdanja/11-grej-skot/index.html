@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr" data-koren="../../../" data-strana="izdanja/11-grej-skot/index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modèle de Gray–Scott : des taches qui se divisent · Rast</title>
+<link rel="stylesheet" href="../../../zajednicko/stil.css">
+<link rel="alternate" hreflang="sr-Latn" href="../../../izdanja/11-grej-skot/index.html">
+<link rel="alternate" hreflang="en" href="../../../en/izdanja/11-grej-skot/index.html">
+<link rel="alternate" hreflang="de" href="../../../de/izdanja/11-grej-skot/index.html">
+<link rel="alternate" hreflang="fr" href="../../../fr/izdanja/11-grej-skot/index.html">
+<link rel="alternate" hreflang="es" href="../../../es/izdanja/11-grej-skot/index.html">
+<link rel="alternate" hreflang="ru" href="../../../ru/izdanja/11-grej-skot/index.html">
+<link rel="stylesheet" href="../../../sajt/sajt.css">
+</head>
+<body>
+<header class="glava"><a href="../../index.html">Rast · atlas des formes vivantes</a><span>Édition 11 · Motifs</span></header>
+<main class="izdanje">
+<h1>Modèle de Gray–Scott : des taches qui se divisent</h1>
+<p class="uvod">Vous voyez une grille de champs où cinq carrés de semence se divisent en taches. Déplacez l'apport F, l'évacuation k, la taille de la grille et le nombre d'étapes, ou basculez l'affichage sur la carte F–k.</p>
+<div class="radni">
+<div class="pano">
+<section id="prikaz" aria-label="Affichage du modèle"></section>
+<section id="kontrole" aria-label="Paramètres du modèle"></section>
+</div>
+<div class="tekst">
+<section id="objasnjenje">
+<h2>Comment fonctionne le modèle</h2>
+<p>Sur l'image se trouvent deux substances : <i>u</i> est la nourriture, et <i>v</i> l'autocatalyseur. La réaction <i>uv</i>² consomme la nourriture et crée l'autocatalyseur, donc chaque champ contenant suffisamment de <i>v</i> s'auto-amplifie. L'apport <i>F</i> ramène la nourriture à 1, et l'évacuation <i>k</i> élimine l'autocatalyseur. La nourriture se diffuse deux fois plus vite que l'autocatalyseur (<i>D<sub>u</sub></i> = 0,16, <i>D<sub>v</sub></i> = 0,08), donc les deux champs ne se diffusent pas de la même manière.</p>
+<p><a data-vidi="gray1983" href="#izvori">Gray et Scott (1983)</a> ont introduit la réaction autocatalytique dans un réacteur à flux, avec apport et évacuation ; c'est la base cinétique du système Gray–Scott. Un champ sans autocatalyseur, (1, 0), est toujours au repos. En lui, les dérivés de réaction par rapport à <i>u</i> et à <i>v</i> sont diagonaux, donc tout nombre d'onde <i>q</i> a un taux de croissance max(−<i>F</i> − <i>D<sub>u</sub>q</i>², −(<i>F</i> + <i>k</i>) − <i>D<sub>v</sub>q</i>²), ce qui est inférieur à zéro pour tout <i>q</i>. C'est pourquoi les taches poussent à partir d'une semence, et non à partir du bruit : sans semence, le champ reste vide.</p>
+<p>La courbe <i>k</i> = √<i>F</i>/2 − <i>F</i> divise le plan <i>F</i>–<i>k</i>. En dessous d'elle, avec (1, 0), il existe deux autres états avec <i>uv</i> = <i>F</i> + <i>k</i> ; le supérieur par rapport à <i>u</i> est une selle, l'inférieur a un déterminant positif. Au-dessus de la courbe, il ne reste que (1, 0). Le point par défaut est au-dessus de la courbe : l'état uniforme n'est là que (1, 0), et les taches se maintiennent néanmoins comme des taches limitées. Un <i>k</i> plus grand évacue l'autocatalyseur plus rapidement : avec <i>k</i> = 0,060 on obtient des bandes, avec le <i>k</i> par défaut = 0,065 des taches qui se divisent. Lorsque vous déplacez <i>F</i> ou <i>k</i>, le motif change ; plus d'étapes signifie une durée plus longue, et une plus grande grille signifie une plus grande surface : les taches restent de la même taille, mais il y en a plus.</p>
+<p class="formula">∂<i>u</i>/∂<i>t</i> = <i>D<sub>u</sub></i>∇²<i>u</i> − <i>uv</i>² + <i>F</i>(1 − <i>u</i>), &nbsp; ∂<i>v</i>/∂<i>t</i> = <i>D<sub>v</sub></i>∇²<i>v</i> + <i>uv</i>² − (<i>F</i> + <i>k</i>)<i>v</i></p>
+</section>
+<section id="provera">
+<h2>Ce qui a été vérifié</h2>
+<p>L'ordinateur vérifie ces affirmations sur le noyau du modèle à chaque modification de l'atlas :</p>
+<ul>
+<li>Dans l'état (1, 0), <i>croissance</i>(<i>q</i>) = max(−<i>F</i> − <i>D<sub>u</sub>q</i>², −(<i>F</i> + <i>k</i>) − <i>D<sub>v</sub>q</i>²) &lt; 0 pour tout <i>q</i> : l'état trivial est toujours stable.</li>
+<li>Pour <i>F</i> = <i>k</i> = 1/16, les deux états non triviaux sont (0,5 ; 0,25).</li>
+<li>Impulsion <i>v</i> = 1 dans le champ 0 (<i>n</i> = 6, <i>h</i> = 2, <i>dt</i> = 0,5, <i>F</i> = 0,04, <i>k</i> = 0,06, <i>u</i> ≡ 1) : dans le champ 0, <i>u</i> = 0,5, <i>v</i> = 1,41 ; <i>v</i> = 0,01 dans quatre champs voisins (et au-delà du bord), ailleurs 0.</li>
+<li>Pour <i>F</i> = <i>k</i> = 0, la somme de tous les <i>u</i> + <i>v</i> est conservée (10⁻¹¹).</li>
+</ul>
+</section>
+<section id="granice">
+<h2>Limites du modèle</h2>
+<p class="oznaka">Modèle, pas organisme.</p>
+<p>Ceci est un jouet chimique, et non un réacteur : le calcul ne décrit aucune vraie cuve. Le motif dépend de la semence et de la durée, donc les mêmes deux paramètres dans un autre début ou après un autre nombre d'étapes ne doivent pas donner la même image. En dessous de la courbe <i>k</i> = √<i>F</i>/2 − <i>F</i>, le résultat dépend du début, car le champ peut rester vide bien que des états non triviaux existent. La grille est petite et les bords sont périodiques, donc le motif se répète sans bord. Le pas d'Euler avec <i>dt</i> = 1 est grossier.</p>
+</section>
+<section id="izvori">
+<h2>Sources</h2>
+<ol>
+<li data-izvor="gray1983">Gray, P., Scott, S. K. (1983). Autocatalytic reactions in the isothermal, continuous stirred tank reactor. <i>Chemical Engineering Science 38(1): 29–43</i>. <a href="https://doi.org/10.1016/0009-2509(83)80132-8">doi:10.1016/0009-2509(83)80132-8</a></li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<footer class="podnozje"><span>Rast · atlas des formes vivantes</span><span>La simulation est une hypothèse, pas un organisme.</span></footer>
+<script src="../../t.js"></script>
+<script src="prevod.js"></script>
+<script src="../../../izdanja/11-grej-skot/model.js"></script>
+<script src="../../../zajednicko/okvir.js"></script>
+<script>RastOkvir.pokreni(RastModel);</script>
+<script src="../spisak.js"></script>
+<script src="../../../jezici.js"></script>
+<script src="../../../sajt/sajt.js"></script>
+</body>
+</html>

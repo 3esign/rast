@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fr" data-koren="../../../" data-strana="izdanja/06-sir/index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Épidémie : le modèle SIR de Kermack et McKendrick · Rast</title>
+<link rel="stylesheet" href="../../../zajednicko/stil.css">
+<link rel="alternate" hreflang="sr-Latn" href="../../../izdanja/06-sir/index.html">
+<link rel="alternate" hreflang="en" href="../../../en/izdanja/06-sir/index.html">
+<link rel="alternate" hreflang="de" href="../../../de/izdanja/06-sir/index.html">
+<link rel="alternate" hreflang="fr" href="../../../fr/izdanja/06-sir/index.html">
+<link rel="alternate" hreflang="es" href="../../../es/izdanja/06-sir/index.html">
+<link rel="alternate" hreflang="ru" href="../../../ru/izdanja/06-sir/index.html">
+<link rel="stylesheet" href="../../../sajt/sajt.css">
+</head>
+<body>
+<header class="glava"><a href="../../index.html">Rast · atlas des formes vivantes</a><span>Édition 06 · Croissance et populations</span></header>
+<main class="izdanje">
+<h1>Épidémie : le modèle SIR de Kermack et McKendrick</h1>
+<p class="uvod">À l'ouverture, tu vois l'évolution de l'épidémie dans le temps : trois courbes — sensibles, infectés et guéris — et une fine ligne horizontale à 1/R<sub>0</sub> sur la courbe des sensibles. Déplace β, γ, la part initiale d'infectés, la part initiale de résistants et l'affichage, puis regarde comment les courbes et la ligne de seuil se déplacent.</p>
+<div class="radni">
+<div class="pano">
+<section id="prikaz" aria-label="Affichage du modèle"></section>
+<section id="kontrole" aria-label="Paramètres du modèle"></section>
+</div>
+<div class="tekst">
+<section id="objasnjenje">
+<h2>Comment fonctionne le modèle</h2>
+<p>β est le taux de transmission : il détermine avec quelle facilité, lors d'une rencontre entre un infecté et un sensible, le pathogène se transmet. γ est le taux de guérison : la part d'infectés qui guérissent par unité de temps et passent dans le groupe des guéris, donc 1/γ est la durée moyenne de la maladie. Les sensibles disparaissent à la vitesse β·<i>s</i>·<i>i</i>, les infectés reçoivent autant, et on leur retire γ·<i>i</i> ; les guéris augmentent exactement du nombre d'infectés qui disparaissent.</p>
+<p>Le nombre d'infectés n'augmente que tant que β·<i>s</i> est supérieur à γ, car alors chaque infecté ajoute plus de nouveaux cas qu'il n'en guérit. Puisque le nombre de reproduction de base R<sub>0</sub> = β/γ, cette condition revient à <i>s</i> supérieur à 1/R<sub>0</sub>. Au début, <i>s</i> = <i>s</i><sub>0</sub>, donc le seuil est R<sub>0</sub>·<i>s</i><sub>0</sub> = 1 : au-dessus, l'épidémie croît, et en dessous, le nombre d'infectés ne fait que diminuer. À mesure que la maladie progresse, le nombre de sensibles diminue, donc β·<i>s</i> descend vers γ.</p>
+<p>Le pic survient exactement quand <i>s</i> tombe à 1/R<sub>0</sub>. Alors β·<i>s</i> = γ, donc d<i>i</i>/d<i>t</i> = 0 et la courbe des infectés cesse de croître : avant ce point, chaque infecté contamine en moyenne plus d'une personne, et après, moins d'une. C'est pourquoi la ligne à 1/R<sub>0</sub> est une ligne horizontale sur la courbe des sensibles : dès que la courbe la croise, les infectés sont au pic.</p>
+<p>L'épidémie s'éteint bien qu'il reste des sensibles parce que les infectés guérissent alors plus vite qu'ils n'en trouvent de nouveaux. Chaque infecté contamine en moyenne moins d'une personne, donc leur nombre diminue, et l'épidémie s'éteint d'elle-même. <a data-vidi="kermack1927" href="#izvori">Kermack et McKendrick (1927)</a> ont établi la théorie mathématique de la propagation d'une infection dans une population fermée et montré qu'une épidémie peut s'arrêter avant que tous les sensibles ne soient infectés.</p>
+<p class="formula">d<i>s</i>/d<i>t</i> = −β·<i>s</i>·<i>i</i>, d<i>i</i>/d<i>t</i> = β·<i>s</i>·<i>i</i> − γ·<i>i</i>, d<i>r</i>/d<i>t</i> = γ·<i>i</i> ; <i>s</i> + <i>i</i> + <i>r</i> = 1, R<sub>0</sub> = β/γ, et <i>s</i><sup>∞</sup> est la part de sensibles à la fin.</p>
+</section>
+<section id="provera">
+<h2>Ce qui est vérifié</h2>
+<p>L'ordinateur vérifie ces affirmations sur le cœur du modèle à chaque modification de l'atlas :</p>
+<ul>
+<li>Le nombre de reproduction de base est 2,5, et la dérivée au point (0,9 ; 0,1) est (−0,045 ; 0,025 ; 0,02).</li>
+<li>La solution correspond à un calcul indépendant de Runge–Kutta du quatrième ordre à 10⁻⁹ ; s + i + r = 1 à 10⁻¹² ; s ne diminue que, r ne croît que.</li>
+<li>La valeur s + i − ln(s)/R₀ ne change pas le long de la solution (10⁻⁸).</li>
+<li>Le pic donné par la formule correspond au maximum de la solution (10⁻⁶).</li>
+<li>La part finale de sensibles résout sa propre équation et correspond à la fin de la longue solution (10⁻⁵) ; pour R₀ = 2, environ 79,7 % de la population est infectée.</li>
+<li>En dessous du seuil (R₀·s₀ &lt; 1), le nombre d'infectés ne fait que diminuer.</li>
+</ul>
+</section>
+<section id="granice">
+<h2>Limites du modèle</h2>
+<p class="oznaka">Un modèle, pas un organisme.</p>
+<p>Dans celui-ci, tout le monde rencontre tout le monde de façon égale, donc personne n'est plus près ni plus loin de l'infection. Il n'y a ni naissance, ni mort, ni perte d'immunité : la population est fermée, et les guéris restent guéris pour toujours. Les nombres sont des parts sans hasard, donc le modèle ne connaît pas l'extinction de l'infection dans un petit groupe, où le hasard décide. Ce n'est pas une prévision d'aucune maladie réelle, mais un calcul de ce qui découle de trois hypothèses simples.</p>
+</section>
+<section id="izvori">
+<h2>Sources</h2>
+<ol>
+<li data-izvor="kermack1927">Kermack, W. O., McKendrick, A. G. (1927). A contribution to the mathematical theory of epidemics. <i>Proceedings of the Royal Society of London. Series A 115(772): 700–721</i>. <a href="https://doi.org/10.1098/rspa.1927.0118">doi:10.1098/rspa.1927.0118</a></li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<footer class="podnozje"><span>Rast · atlas des formes vivantes</span><span>La simulation est une hypothèse, pas un organisme.</span></footer>
+<script src="../../t.js"></script>
+<script src="prevod.js"></script>
+<script src="../../../izdanja/06-sir/model.js"></script>
+<script src="../../../zajednicko/okvir.js"></script>
+<script>RastOkvir.pokreni(RastModel);</script>
+<script src="../spisak.js"></script>
+<script src="../../../jezici.js"></script>
+<script src="../../../sajt/sajt.js"></script>
+</body>
+</html>

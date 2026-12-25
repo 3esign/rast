@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ru" data-koren="../../../" data-strana="izdanja/13-voronoj/index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ячейки Вороного: пространство, разделенное по близости · Rast</title>
+<link rel="stylesheet" href="../../../zajednicko/stil.css">
+<link rel="alternate" hreflang="sr-Latn" href="../../../izdanja/13-voronoj/index.html">
+<link rel="alternate" hreflang="en" href="../../../en/izdanja/13-voronoj/index.html">
+<link rel="alternate" hreflang="de" href="../../../de/izdanja/13-voronoj/index.html">
+<link rel="alternate" hreflang="fr" href="../../../fr/izdanja/13-voronoj/index.html">
+<link rel="alternate" hreflang="es" href="../../../es/izdanja/13-voronoj/index.html">
+<link rel="alternate" hreflang="ru" href="../../../ru/izdanja/13-voronoj/index.html">
+<link rel="stylesheet" href="../../../sajt/sajt.css">
+</head>
+<body>
+<header class="glava"><a href="../../index.html">Rast · атлас живых форм</a><span>Издание 13 · Формы</span></header>
+<main class="izdanje">
+<h1>Ячейки Вороного: пространство, разделенное по близости</h1>
+<p class="uvod">Прямоугольник 16 × 10 разбит на 24 ячейки: каждая точка принадлежит тому месту, которое ей ближе всего, а цвет ячейки отражает число её сторон. Перемещайте места, семя или число шагов Ллойда, или выберите отображение путей.</p>
+<div class="radni">
+<div class="pano">
+<section id="prikaz" aria-label="Отображение модели"></section>
+<section id="kontrole" aria-label="Параметры модели"></section>
+</div>
+<div class="tekst">
+<section id="objasnjenje">
+<h2>Как работает модель</h2>
+<p>Каждое место <i>s</i><sub>i</sub> получает свою ячейку: все точки <i>q</i>, которые ближе к нему, чем к любому другому месту. <a data-vidi="honda1978" href="#izvori">Хонда (1978)</a> двумерные клеточные узоры описал дирихлевыми доменами, то есть делением плоскости по Воронову, и сравнил их с тканью.</p>
+<p>Правило — ближайшая точка. Условие «ближе к месту <i>i</i>, чем к месту <i>j</i>» — полуплоскость, поэтому ячейка — пересечение полуплоскостей и прямоугольника. Зная это, каждая ячейка выпуклая. Ячейки касаются только по краям и не перекрываются, а каждая точка прямоугольника принадлежит ровно одной ячейке, поэтому сумма площадей даёт <i>w</i>·<i>h</i>.</p>
+<p>Шаг Ллойда перемещает каждое место в центр тяжести своей ячейки. Энергия — сумма интегралов квадрата расстояния по ячейкам, а центр тяжести — точка, которая делает этот интеграл на своей ячейке минимальным. Поэтому энергия при шаге не растёт, а ячейки становятся более равномерными. Шаг не обещает шестиугольные ячейки.</p>
+<p>Число мест <i>n</i> меняет плотность ячеек: средняя площадь равна <i>w</i>·<i>h</i>/<i>n</i>. Семя меняет начальное расположение мест. С каждым шагом Ллойда места идут к центрам своих ячеек, энергия падает, а отображение путей показывает, откуда каждое место началось и где остановилось.</p>
+<p class="formula">(<i>s</i><sub>j</sub> − <i>s</i><sub>i</sub>)·<i>q</i> ≤ (|<i>s</i><sub>j</sub>|<sup>2</sup> − |<i>s</i><sub>i</sub>|<sup>2</sup>)/2; &nbsp; <i>E</i> = Σ<sub>i</sub> ∫ |<i>q</i> − <i>s</i><sub>i</sub>|<sup>2</sup> d<i>A</i></p>
+</section>
+<section id="provera">
+<h2>Что проверено</h2>
+<p>Эти утверждения компьютер проверяет над ядром модели при каждом изменении атласа:</p>
+<ul>
+<li>Для <i>w</i> = 16, <i>h</i> = 10 и <i>n</i> = 1, 2, 7, 25, 40 сумма площадей ячеек равна <i>w</i>·<i>h</i> (1e-9); ячейки против часовой стрелки и выпуклые, каждая содержит своё место, вершины находятся в прямоугольнике, и ни одна вершина не ближе чужому месту (1e-9).</li>
+<li>Для <i>n</i> = 1, 2, 9, 18 вершины ячеек совпадают с независимым перечислением пересечения серединных перпендикуляров (1e-6).</li>
+<li>Одно место в центре даёт энергию <i>w</i>·<i>h</i>·(<i>w</i><sup>2</sup> + <i>h</i><sup>2</sup>)/12 = 4746,67, вне центра добавляет <i>w</i>·<i>h</i>·(расстояние до центра)<sup>2</sup>, а места (4, 5) и (12, 5) дают 2186,67 (1e-9).</li>
+<li>За шесть шагов Ллойда энергия не растёт, первый шаг строго уменьшает её, а места остаются в прямоугольнике; места в центрах четырёх равных квадрантов покоятся (1e-9).</li>
+</ul>
+</section>
+<section id="granice">
+<h2>Границы модели</h2>
+<p class="oznaka">Модель, а не организм.</p>
+<p>Места случайны, но только из одного генератора: другого источника случайности нет. Деление по обычному расстоянию в прямоугольнике 16 × 10, поэтому форма рамки влияет на ячейки у краёв. Шаг Ллойда не обещает шестиугольные ячейки: число сторон зависит от расположения мест. Ткань растёт и делится, а эта модель — тихое деление: ячейки не делятся, не растут и не умирают.</p>
+</section>
+<section id="izvori">
+<h2>Источники</h2>
+<ol>
+<li data-izvor="honda1978">Honda, H. (1978). Description of cellular patterns by Dirichlet domains: The two-dimensional case. <i>Journal of Theoretical Biology 72(3): 523–543</i>. <a href="https://doi.org/10.1016/0022-5193(78)90315-6">doi:10.1016/0022-5193(78)90315-6</a></li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<footer class="podnozje"><span>Rast · атлас живых форм</span><span>Симуляция — гипотеза, а не организм.</span></footer>
+<script src="../../t.js"></script>
+<script src="prevod.js"></script>
+<script src="../../../izdanja/13-voronoj/model.js"></script>
+<script src="../../../zajednicko/okvir.js"></script>
+<script>RastOkvir.pokreni(RastModel);</script>
+<script src="../spisak.js"></script>
+<script src="../../../jezici.js"></script>
+<script src="../../../sajt/sajt.js"></script>
+</body>
+</html>

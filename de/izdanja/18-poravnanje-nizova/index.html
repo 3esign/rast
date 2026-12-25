@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="de" data-koren="../../../" data-strana="izdanja/18-poravnanje-nizova/index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sequenzalignment: wie ähnlich zwei Sequenzen sind · Rast</title>
+<link rel="stylesheet" href="../../../zajednicko/stil.css">
+<link rel="alternate" hreflang="sr-Latn" href="../../../izdanja/18-poravnanje-nizova/index.html">
+<link rel="alternate" hreflang="en" href="../../../en/izdanja/18-poravnanje-nizova/index.html">
+<link rel="alternate" hreflang="de" href="../../../de/izdanja/18-poravnanje-nizova/index.html">
+<link rel="alternate" hreflang="fr" href="../../../fr/izdanja/18-poravnanje-nizova/index.html">
+<link rel="alternate" hreflang="es" href="../../../es/izdanja/18-poravnanje-nizova/index.html">
+<link rel="alternate" hreflang="ru" href="../../../ru/izdanja/18-poravnanje-nizova/index.html">
+<link rel="stylesheet" href="../../../sajt/sajt.css">
+</head>
+<body>
+<header class="glava"><a href="../../index.html">Rast · atlas lebendiger Formen</a><span>Ausgabe 18 · Code des Lebens</span></header>
+<main class="izdanje">
+<h1>Sequenzalignment: wie ähnlich zwei Sequenzen sind</h1>
+<p class="uvod">Du siehst die Bewertungsmatrix für die Sequenzen GCATGCG und GATTACA: die Buchstaben liegen am oberen und linken Rand, und der Rückweg führt vom unteren rechten zum oberen linken Feld. Wähle ein Paar von Sequenzen, verschiebe m, x und g oder wechsle zur Porzennationsansicht.</p>
+<div class="radni">
+<div class="pano">
+<section id="prikaz" aria-label="Modellanzeige"></section>
+<section id="kontrole" aria-label="Modellparameter"></section>
+</div>
+<div class="tekst">
+<section id="objasnjenje">
+<h2>Wie das Modell funktioniert</h2>
+<p>Die Porzennation schreibt zwei Sequenzen untereinander, in Spalten. In jeder Spalte steht ein Buchstabe der Sequenz a über einem Buchstaben der Sequenz b, oder ein Buchstabe über einer Lücke. Eine Lücke wird mit einem Strich geschrieben. Zwei Lücken stehen nie eine über der anderen. Jede Spalte bringt Punkte: Übereinstimmung m, Nichtübereinstimmung x, Spalte mit Lücke g. Die Bewertung der Porzennation ist die Summe der Punkte aller Spalten.</p>
+<p>Die Bewertung wird über Präfixe aufgebaut. <a data-vidi="needleman1970" href="#izvori">Needleman und Wunsch (1970)</a> führten die Porzennation zweier Sequenzen mit dynamischer Programmierung ein, mit einer Belohnung für Übereinstimmung und einer Strafe für Lücken. Das Feld F[i][j] speichert die beste Bewertung der ersten i Buchstaben der Sequenz a und der ersten j Buchstaben der Sequenz b. Jede Porzennation dieser Präfixe endet mit einer von drei letzten Spalten: einem Buchstaben über einem Buchstaben, einem Buchstaben der Sequenz a über einer Lücke oder einer Lücke über einem Buchstaben der Sequenz b. Daher genügt es, die besten Bewertungen von drei kleineren Präfixen zu kennen und das Maximum der drei Summen zu nehmen. Die erste Zeile und die erste Spalte enthalten nur Lücken, daher ist F[i][0] = i·g und F[0][j] = j·g.</p>
+<p>Ein Weg durch die Matrix ist eine Porzennation. Der Rückweg startet im Feld (|a|, |b|) und kehrt zu (0, 0) zurück. Ein diagonaler Schritt verbindet den Buchstaben a<sub>i</sub> mit dem Buchstaben b<sub>j</sub>. Ein Schritt nach oben setzt a<sub>i</sub> über eine Lücke. Ein Schritt nach links setzt eine Lücke über b<sub>j</sub>. Jeder Schritt ist eine Spalte, daher ist die Sequenz der Schritte die gesamte Porzennation. Die Summe der Punkte dieser Spalten entspricht dem Wert im letzten Feld.</p>
+<p>Die Parameter m, x und g verändern die Form der besten Porzennation. Ein größeres m belohnt jede Übereinstimmung stärker. x bestraft Nichtübereinstimmung, und g jede Spalte mit einer Lücke. Eine Nichtübereinstimmung kann immer durch zwei Spalten mit Lücken ersetzt werden. Daher hat die beste Porzennation bei <i>x</i> kleiner als 2·<i>g</i> keine einzige Nichtübereinstimmung, und bei <i>x</i> größer als 2·<i>g</i> ist eine Nichtübereinstimmung billiger als ein solcher Ersatz. In der Matrixansicht siehst du das als Änderung der Feldschattierung und einen anderen Weg.</p>
+<p>Dieselbe beste Bewertung kann von mehreren Porzennationen stammen. Die Rückwegregel wählt daher eine aus: im Feld (i, j) wird zuerst die Diagonale geprüft, dann der Buchstabe a<sub>i</sub> über einer Lücke, dann eine Lücke über b<sub>j</sub>. Die Anzahl der gleich guten Porzennationen steht unter dem Bild. Wenn m = 0, x = −1 und g = −1, ist die Bewertung der negative Wert der Levenshtein-Distanz.</p>
+<p class="formula"><i>F</i><sub><i>i</i>,<i>j</i></sub> = das Maximum von <i>F</i><sub><i>i</i>−1,<i>j</i>−1</sub> + <i>s</i>, <i>F</i><sub><i>i</i>−1,<i>j</i></sub> + <i>g</i>, <i>F</i><sub><i>i</i>,<i>j</i>−1</sub> + <i>g</i>, wobei <i>s</i> = <i>m</i> für gleiche Buchstaben ist, andernfalls <i>x</i>.</p>
+</section>
+<section id="provera">
+<h2>Was geprüft wurde</h2>
+<p>Der Computer prüft diese Behauptungen gegenüber dem Modellkern bei jeder Änderung des Atlas:</p>
+<ul>
+<li>Die Sequenzen GCATGCG und GATTACA mit m = 1, x = −1, g = −1 ergeben die Bewertung 0.</li>
+<li>Dieselbe Sequenz von 4 Buchstaben mit m = 2 ergibt die Bewertung 8, und mit einer leeren Sequenz ist die Bewertung |Sequenz|·g.</li>
+<li>Für die Sequenzen AC und AGC mit m = 1, x = −1, g = −1 ist die Porzennation A-C über AGC, und AAA und AA ergeben AAA über -AA.</li>
+<li>Für (m, x, g) = (0, 0, 0) beträgt die Anzahl der optimalen Porzennationen 25 für die Längen 3 und 2, und 13 für die Längen 2 und 2.</li>
+<li>Für m = 0, x = −1, g = −1 ist die negative Bewertung die Levenshtein-Distanz.</li>
+<li>Die Identität der Porzennation AC-T über ACGT beträgt 0,75, und AC über AG beträgt 0,5.</li>
+</ul>
+</section>
+<section id="granice">
+<h2>Grenzen des Modells</h2>
+<p class="oznaka">Das Modell, kein Organismus.</p>
+<p>Es werden ganze Sequenzen porzennatiert, vom ersten bis zum letzten Buchstaben, nicht ihre Teile. Die Strafe für eine Lücke ist in jeder Spalte gleich, daher ist eine lange Lücke nicht teurer als eine kurze. Die Punkte m, x und g sind eine Wahl dessen, der rechnet, und keine Messung der Molekülähnlichkeit. Die Identität hängt von der Porzennation ab, die die Rückwegregel gewählt hat: eine andere gleich gute Porzennation kann einen anderen Anteil an Übereinstimmungen haben.</p>
+</section>
+<section id="izvori">
+<h2>Quellen</h2>
+<ol>
+<li data-izvor="needleman1970">Needleman, S. B., Wunsch, C. D. (1970). A general method applicable to the search for similarities in the amino acid sequence of two proteins. <i>Journal of Molecular Biology 48(3): 443–453</i>. <a href="https://doi.org/10.1016/0022-2836(70)90057-4">doi:10.1016/0022-2836(70)90057-4</a></li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<footer class="podnozje"><span>Rast · atlas lebendiger Formen</span><span>Die Simulation ist eine Hypothese, kein Organismus.</span></footer>
+<script src="../../t.js"></script>
+<script src="prevod.js"></script>
+<script src="../../../izdanja/18-poravnanje-nizova/model.js"></script>
+<script src="../../../zajednicko/okvir.js"></script>
+<script>RastOkvir.pokreni(RastModel);</script>
+<script src="../spisak.js"></script>
+<script src="../../../jezici.js"></script>
+<script src="../../../sajt/sajt.js"></script>
+</body>
+</html>

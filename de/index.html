@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="de" data-koren="../" data-strana="index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-t="ulaz.naslov-strane">Rast · atlas lebendiger Formen</title>
+<meta name="description" content="Rast ist ein Atlas lebendiger Formen: 23 mathematische Modelle des biologischen Wachstums, jedes mit einem Bild, das du bewegen kannst, und geprüften Aussagen." data-t-content="ulaz.opis">
+<link rel="stylesheet" href="../zajednicko/stil.css">
+<link rel="stylesheet" href="../sajt/sajt.css">
+<link rel="alternate" hreflang="sr-Latn" href="../index.html">
+<link rel="alternate" hreflang="en" href="../en/index.html">
+<link rel="alternate" hreflang="de" href="../de/index.html">
+<link rel="alternate" hreflang="fr" href="../fr/index.html">
+<link rel="alternate" hreflang="es" href="../es/index.html">
+<link rel="alternate" hreflang="ru" href="../ru/index.html">
+</head>
+<body class="ulaz">
+<main>
+<section id="zivi" aria-labelledby="ulaz-naslov">
+<canvas data-scena="ulaz" role="img" aria-label="Lebendiges Bild: ein Blütenkopf wächst aus einem einzigen Samen" data-t-aria-label="ulaz.slika"></canvas>
+<div class="zivi-tekst">
+<h1 id="ulaz-naslov" data-t="ulaz.naslov">Rast · atlas lebendiger Formen</h1>
+<p class="uvod" data-t="ulaz.recenica">Formen, die das Leben wiederholt, und die Gleichungen dahinter. Bewege das Bild: ein Blütenkopf wächst aus einem einzigen Samen.</p>
+<p class="zivi-red"><label for="zivi-klizac" data-t="ulaz.klizac">Bewegen</label><input id="zivi-klizac" type="range" min="0" max="1" step="0.001" value="0.5"></p>
+<p class="ulaz-veze"><a id="kreni" class="glavno" href="izdanja/01-filotaksija/index.html" data-t="ulaz.kreni">Den Atlas betreten</a><a id="nastanak" href="nastanak.html" data-t="ulaz.nastanak">Wie er entstand</a></p>
+<p class="nosi"><button id="nosi-link" type="button" data-t="ulaz.link">Link zu dieser Form kopieren</button><a id="nosi-poster" href="#" download="rast-oblik.svg" data-t="ulaz.poster">Poster speichern</a><span id="nosi-javlja" role="status" aria-live="polite"></span></p>
+<p class="hipoteza" data-t="ulaz.hipoteza">Die Simulation ist eine Hypothese, kein Organismus.</p>
+</div>
+</section>
+<nav id="grane" aria-label="Zweige des Atlas" data-t-aria-label="grane.aria">
+<a data-grana="biljke" href="#grana-biljke" data-t="grane.biljke">Pflanzen</a>
+<a data-grana="sare" href="#grana-sare" data-t="grane.sare">Muster</a>
+<a data-grana="oblici" href="#grana-oblici" data-t="grane.oblici">Formen</a>
+<a data-grana="populacije" href="#grana-populacije" data-t="grane.populacije">Wachstum und Populationen</a>
+<a data-grana="kolektivi" href="#grana-kolektivi" data-t="grane.kolektivi">Kollektive</a>
+<a data-grana="kod" href="#grana-kod" data-t="grane.kod">Code des Lebens</a>
+</nav>
+<section id="grana-biljke" class="soba" aria-labelledby="soba-biljke-naslov">
+<canvas data-scena="biljke" role="img" aria-label="Lebendiges Bild: die Baumkrone wächst zu Anziehungspunkten" data-t-aria-label="soba.biljke.slika"></canvas>
+<div class="soba-tekst">
+<h2 id="soba-biljke-naslov" data-t="soba.biljke.naslov">Pflanzen</h2>
+<p data-t="soba.biljke.recenica">Die Baumkrone wächst zu Anziehungspunkten. Tippen fügt Punkte hinzu, und die Zweige wachsen dorthin.</p>
+</div>
+<div class="kartice" data-kartice></div>
+</section>
+<section id="grana-sare" class="soba" aria-labelledby="soba-sare-naslov">
+<canvas data-scena="sare" role="img" aria-label="Lebendiges Bild: Flecken, die sich teilen" data-t-aria-label="soba.sare.slika"></canvas>
+<div class="soba-tekst">
+<h2 id="soba-sare-naslov" data-t="soba.sare.naslov">Muster</h2>
+<p data-t="soba.sare.recenica">Flecken, die sich teilen. Der Finger sät eine Substanz, aus der neue Flecken entstehen.</p>
+</div>
+<div class="kartice" data-kartice></div>
+</section>
+<section id="grana-oblici" class="soba" aria-labelledby="soba-oblici-naslov">
+<canvas data-scena="oblici" role="img" aria-label="Lebendiges Bild: Zellen ordnen sich zu Waben" data-t-aria-label="soba.oblici.slika"></canvas>
+<div class="soba-tekst">
+<h2 id="soba-oblici-naslov" data-t="soba.oblici.naslov">Formen</h2>
+<p data-t="soba.oblici.recenica">Zellen ordnen sich zu Waben. Tippen fügt eine Zelle hinzu, Ziehen verschiebt sie.</p>
+</div>
+<div class="kartice" data-kartice></div>
+</section>
+<section id="grana-populacije" class="soba" aria-labelledby="soba-populacije-naslov">
+<canvas data-scena="populacije" role="img" aria-label="Lebendiges Bild: Populationen kreisen um ein Gleichgewicht" data-t-aria-label="soba.populacije.slika"></canvas>
+<div class="soba-tekst">
+<h2 id="soba-populacije-naslov" data-t="soba.populacije.naslov">Wachstum und Populationen</h2>
+<p data-t="soba.populacije.recenica">Populationen kreisen um das Gleichgewicht von Beute und Räuber. Tippen setzt eine neue Population.</p>
+</div>
+<div class="kartice" data-kartice></div>
+</section>
+<section id="grana-kolektivi" class="soba" aria-labelledby="soba-kolektivi-naslov">
+<canvas data-scena="kolektivi" role="img" aria-label="Lebendiges Bild: ein Schwarm" data-t-aria-label="soba.kolektivi.slika"></canvas>
+<div class="soba-tekst">
+<h2 id="soba-kolektivi-naslov" data-t="soba.kolektivi.naslov">Kollektive</h2>
+<p data-t="soba.kolektivi.recenica">Ein Schwarm. Die Vögel folgen dem Finger und stieben bei Druck auseinander.</p>
+</div>
+<div class="kartice" data-kartice></div>
+</section>
+<section id="grana-kod" class="soba" aria-labelledby="soba-kod-naslov">
+<canvas data-scena="kod" role="img" aria-label="Lebendiges Bild: mRNA wird in eine Aminosäurekette übersetzt" data-t-aria-label="soba.kod.slika"></canvas>
+<div class="soba-tekst">
+<h2 id="soba-kod-naslov" data-t="soba.kod.naslov">Code des Lebens</h2>
+<p data-t="soba.kod.recenica">mRNA wird in eine Aminosäurekette übersetzt und mutiert gelegentlich. Tippen ändert eine Base.</p>
+</div>
+<div class="kartice" data-kartice></div>
+</section>
+</main>
+<script src="t.js"></script>
+<script src="../jezici.js"></script>
+<script src="izdanja/spisak.js"></script>
+<script src="../sajt/scene/spisak.js"></script>
+<script src="../sajt/sajt.js"></script>
+</body>
+</html>

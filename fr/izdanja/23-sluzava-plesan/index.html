@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="fr" data-koren="../../../" data-strana="izdanja/23-sluzava-plesan/index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Réseau de myxomycète : les tubes s’épaississent là où le flux est plus fort · Rast</title>
+<link rel="stylesheet" href="../../../zajednicko/stil.css">
+<link rel="alternate" hreflang="sr-Latn" href="../../../izdanja/23-sluzava-plesan/index.html">
+<link rel="alternate" hreflang="en" href="../../../en/izdanja/23-sluzava-plesan/index.html">
+<link rel="alternate" hreflang="de" href="../../../de/izdanja/23-sluzava-plesan/index.html">
+<link rel="alternate" hreflang="fr" href="../../../fr/izdanja/23-sluzava-plesan/index.html">
+<link rel="alternate" hreflang="es" href="../../../es/izdanja/23-sluzava-plesan/index.html">
+<link rel="alternate" hreflang="ru" href="../../../ru/izdanja/23-sluzava-plesan/index.html">
+<link rel="stylesheet" href="../../../sajt/sajt.css">
+</head>
+<body>
+<header class="glava"><a href="../../index.html">Rast · atlas des formes vivantes</a><span>Édition 23 · Collectifs</span></header>
+<main class="izdanje">
+<h1>Réseau de myxomycète : les tubes s’épaississent là où le flux est plus fort</h1>
+<p class="uvod">Devant vous se trouve un réseau de 11 × 11 nœuds. Les fines lignes pâles sont tous les tubes, et l'épaisseur des tubes en ocre sont ceux par lesquels il coule encore suffisamment. Les cercles rougeâtres sont les sources de nourriture. Déplacez la taille du réseau, le nombre de sources de nourriture, le nombre d'étapes et l'exposant γ, puis regardez quels tubes restent.</p>
+<div class="radni">
+<div class="pano">
+<section id="prikaz" aria-label="Affichage du modèle"></section>
+<section id="kontrole" aria-label="Paramètres du modèle"></section>
+</div>
+<div class="tekst">
+<section id="objasnjenje">
+<h2>Comment fonctionne le modèle</h2>
+<p>Le réseau de la moisissure visqueuse est un graphe. Les nœuds sont des points, et les arêtes sont des tubes entre eux. <a data-vidi="tero2010" href="#izvori">Tero et ses collaborateurs (2010)</a> ont décrit un modèle dans lequel les tubes du plasmodium s'épaississent là où le débit est fort, et s'amincissent là où il est faible, de sorte que le réseau relie les sources de nourriture.</p>
+<p>Chaque tube a une longueur <i>L</i> et une conductivité <i>D</i>. Un tube épais a une conductivité plus grande. La pression <i>p</i> dans un nœud détermine le débit : à travers un tube coule ce qui est la conductivité fois la différence de pressions à ses extrémités, divisée par la longueur du tube. Le courant 1 entre dans une source et sort d'un puisard. Dans chaque nœud, la somme des débits à travers ses tubes doit être nulle, sauf dans la source et le puisard. Ainsi, les pressions sont la solution d'un système linéaire : chaque équation est linéaire par rapport aux pressions inconnues, et la pression du puisard est 0. Le modèle le résout par élimination de Gauss.</p>
+<p>Après chaque étape, la conductivité s'ajuste. Un tube par lequel il coule beaucoup devient épais, et un tube par lequel il coule peu s'amincit jusqu'à la conductivité minimale. Ainsi, à partir du réseau initial, dans lequel tous les tubes ont une conductivité 1, restent les tubes qui relient les sources de nourriture. La source et le puisard s'échangent : à chaque étape, le courant entre dans une source de nourriture, et sort de la suivante dans le cercle. Ainsi, chaque source de nourriture se trouve à la fois dans le rôle de source et dans le rôle de puisard.</p>
+<p>Déplacez les paramètres et regardez. Un plus petit exposant γ préserve plus de tubes, et un plus grand les supprime ; au-dessus d'environ 1,3, le nombre de tubes vivants ne diminue plus régulièrement. Avec plus d'étapes, le réseau s'éclaircit d'abord brusquement, et alors les sources de nourriture peuvent rester temporairement déconnectées, puis il se rétablit partiellement et se stabilise. Avec plus de sources de nourriture, il reste généralement plus de tubes, mais pas toujours : avec un γ plus grand, cinq sources peuvent laisser moins de tubes que quatre. Lorsque vous réduisez le réseau, les mêmes règles s'appliquent sur un plus petit nombre de nœuds.</p>
+<p class="formula"><i>Q</i> = <i>D</i> · (<i>p</i><sub>a</sub> − <i>p</i><sub>b</sub>) / <i>L</i>, puis <i>D</i>′ = max(1e-6, <i>D</i> + <i>dt</i> · (|<i>Q</i>|<sup>γ</sup> − <i>D</i>))</p>
+</section>
+<section id="provera">
+<h2>Ce qui est vérifié</h2>
+<p>Ces affirmations, l'ordinateur les vérifie sur le cœur du modèle à chaque modification de l'atlas :</p>
+<ul>
+<li>Un tube de longueur 2 et de conductivité 3 donne les pressions (2/3, 0) et un débit 1, et inversement, un tube avec un débit assigné −1 (dans les limites de 1e-12).</li>
+<li>Deux tubes parallèles de longueur 1 et 2, tous deux de conductivité 1, donnent une pression de source 2/3 et des débits 2/3 et 1/3 (dans les limites de 1e-12).</li>
+<li>Un pont de Wheatstone équilibré avec toutes les conductivités 1 donne les pressions (1 ; 0,5 ; 0,5 ; 0) et un débit 0 à travers le pont (dans les limites de 1e-12).</li>
+<li>Sur un réseau 5 × 5 sans étape, il y a 72 arêtes avec une conductivité 1, et la nourriture est [5, 9].</li>
+<li>Pour k = 7, m = 3, γ = 1,5 et 200 étapes : les tubes vivants (seuil 0,05) sont au moins 2 et moins d'un cinquième, et ils relient toute la nourriture.</li>
+</ul>
+</section>
+<section id="granice">
+<h2>Limites du modèle</h2>
+<p class="oznaka">Un modèle, pas un organisme.</p>
+<p>Le réseau est petit et régulier : une grille avec des diagonales, et non un véritable réseau de plasmodium. Les sources de nourriture se trouvent à des emplacements donnés. La paire source–puisard s'échange par ordre, et non au hasard. La forme de la règle d'ajustement (|<i>Q</i>|<sup>γ</sup>, courant unitaire, pas 0,25 et conductivité minimale 1e-6) est un accord de cette édition et une simplification, et non une équation réécrite du fonctionnement. Le modèle ne calcule ni la croissance, ni la nourriture, ni le temps en unités réelles.</p>
+</section>
+<section id="izvori">
+<h2>Sources</h2>
+<ol>
+<li data-izvor="tero2010">Tero, A., Takagi, S., Saigusa, T., Ito, K., Bebber, D. P., Fricker, M. D., Yumiki, K., Kobayashi, R., Nakagaki, T. (2010). Rules for Biologically Inspired Adaptive Network Design. <i>Science 327(5964): 439–442</i>. <a href="https://doi.org/10.1126/science.1177894">doi:10.1126/science.1177894</a></li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<footer class="podnozje"><span>Rast · atlas des formes vivantes</span><span>La simulation est une hypothèse, pas un organisme.</span></footer>
+<script src="../../t.js"></script>
+<script src="prevod.js"></script>
+<script src="../../../izdanja/23-sluzava-plesan/model.js"></script>
+<script src="../../../zajednicko/okvir.js"></script>
+<script>RastOkvir.pokreni(RastModel);</script>
+<script src="../spisak.js"></script>
+<script src="../../../jezici.js"></script>
+<script src="../../../sajt/sajt.js"></script>
+</body>
+</html>

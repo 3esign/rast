@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es" data-koren="../../../" data-strana="izdanja/03-lotka-volterra/index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Depredador y presa: ecuaciones de Lotka y Volterra · Rast</title>
+<link rel="stylesheet" href="../../../zajednicko/stil.css">
+<link rel="alternate" hreflang="sr-Latn" href="../../../izdanja/03-lotka-volterra/index.html">
+<link rel="alternate" hreflang="en" href="../../../en/izdanja/03-lotka-volterra/index.html">
+<link rel="alternate" hreflang="de" href="../../../de/izdanja/03-lotka-volterra/index.html">
+<link rel="alternate" hreflang="fr" href="../../../fr/izdanja/03-lotka-volterra/index.html">
+<link rel="alternate" hreflang="es" href="../../../es/izdanja/03-lotka-volterra/index.html">
+<link rel="alternate" hreflang="ru" href="../../../ru/izdanja/03-lotka-volterra/index.html">
+<link rel="stylesheet" href="../../../sajt/sajt.css">
+</head>
+<body>
+<header class="glava"><a href="../../index.html">Rast · atlas de formas vivas</a><span>Edición 03 · Crecimiento y poblaciones</span></header>
+<main class="izdanje">
+<h1>Depredador y presa: ecuaciones de Lotka y Volterra</h1>
+<p class="uvod">En la figura hay un círculo que presa y depredador describen juntos: la presa se lee horizontalmente, el depredador verticalmente. Mueve las tasas de crecimiento y encuentro y observa cómo el círculo se expande o se contrae. La vista “Flujo en el tiempo” muestra las mismas abundancias como dos curvas.</p>
+<div class="radni">
+<div class="pano">
+<section id="prikaz" aria-label="Vista del modelo"></section>
+<section id="kontrole" aria-label="Parámetros del modelo"></section>
+</div>
+<div class="tekst">
+<section id="objasnjenje">
+<h2>Cómo funciona el modelo</h2>
+<p>Cuando una especie se alimenta de otra, la abundancia de ambas puede crecer y decrecer al compás, y el depredador se retrasa respecto a la presa. <a data-vidi="lotka1920" href="#izvori">Lotka (1920)</a> analizó tales relaciones rítmicas y oscilatorias en un sistema en el que una especie se alimenta de otra, y <a data-vidi="volterra1926" href="#izvori">Volterra (1926)</a> describió matemáticamente las fluctuaciones de las abundancias de especies que viven juntas. Las ecuaciones llevan ambos nombres.</p>
+<p>El modelo tiene cuatro términos. La presa <i>x</i> sin depredador crece a tasa α. El término β·<i>x</i>·<i>y</i> es la pérdida de presa en los encuentros: los encuentros son proporcionales tanto al número de presas como al número de depredadores. El depredador <i>y</i> obtiene de esos mismos encuentros δ·<i>x</i>·<i>y</i>, y sin presa decrece a tasa γ.</p>
+<p>El depredador se retrasa porque crece solo cuando hay mucha presa. Cuando la presa aumenta, el depredador obtiene alimento y se reproduce; la caza intensificada reduce a la presa; entonces el depredador pasa hambre y decrece, y la presa vuelve a crecer. El equilibrio es el punto (γ/δ, α/β) en el que ambas derivadas son cero: quien parte de allí, se queda allí.</p>
+<p>Cada otra trayectoria es una curva cerrada alrededor del equilibrio. La razón es la magnitud V = δ·<i>x</i> − γ·ln <i>x</i> + β·<i>y</i> − α·ln <i>y</i>, que no cambia a lo largo de la solución: la trayectoria permanece en una “isohipsa” de esa magnitud y vuelve al punto inicial. Por eso el tamaño del círculo depende para siempre del estado inicial. Cerca del equilibrio, un círculo dura 2π/√(αγ).</p>
+<p>Cuando cambias los parámetros: un α mayor eleva el número de depredadores en equilibrio α/β, y un δ mayor reduce el número de presas en equilibrio γ/δ. Un inicio más cercano al equilibrio da un círculo más pequeño, cuyo ritmo está más cerca de 2π/√(αγ). Un inicio lejos de él da un círculo alargado, con un salto brusco de la presa y una caída prolongada. El cálculo en la figura es el clásico Runge–Kutta de cuarto orden.</p>
+<p class="formula">d<i>x</i>/d<i>t</i> = α<i>x</i> − β<i>x</i><i>y</i> &nbsp;·&nbsp; d<i>y</i>/d<i>t</i> = δ<i>x</i><i>y</i> − γ<i>y</i></p>
+</section>
+<section id="provera">
+<h2>Lo que se ha verificado</h2>
+<p>Estas afirmaciones las verifica la computadora sobre el núcleo del modelo ante cada cambio del atlas (α = 2/3, β = 4/3, γ = δ = 1):</p>
+<ul>
+<li>El equilibrio es (γ/δ, α/β) = (1; 0,5), la derivada en él es cero, y la solución que comienza en él se queda allí.</li>
+<li>La solución desde (1,2; 1,1) coincide con un cálculo independiente de Runge–Kutta de cuarto orden hasta 10⁻⁹, y el error al reducir a la mitad el paso disminuye de 12 a 20 veces.</li>
+<li>La magnitud V a lo largo de esa solución, durante 20 unidades de tiempo, cambia en menos de 10⁻⁹.</li>
+<li>El período de las oscilaciones pequeñas alrededor del equilibrio es 2π/√(αγ), con un error del 0,5 %.</li>
+<li>Sin encuentro (β = δ = 0), la presa crece como e^(αt), y el depredador decrece como e^(−γt).</li>
+</ul>
+</section>
+<section id="granice">
+<h2>Límites del modelo</h2>
+<p class="oznaka">Modelo, no organismo.</p>
+<p>El modelo no afirma que la abundancia de ninguna especie real esté determinada solo por los encuentros. En él no hay espacio ni edad: todos los individuos son iguales y cada uno se encuentra con todos por igual, por lo que la tasa de encuentro β·x·y es solo la suposición más simple. Tampoco hay azar: los mismos números iniciales siempre dan la misma trayectoria, sin años de suerte ni de desgracia. No hay estaciones, enfermedades, edad, migración, alimento limitado para la presa ni saciedad del depredador, por lo que el círculo nunca pasa a un equilibrio estable ni al caos. Las poblaciones reales rara vez se comportan de manera tan regular, y cuando oscilan, la razón a menudo no es solo la relación depredador-presa. El modelo es un ejercicio computacional sobre el mecanismo de retroalimentación negativa, no la descripción de ningún ecosistema concreto.</p>
+</section>
+<section id="izvori">
+<h2>Fuentes</h2>
+<ol>
+<li data-izvor="lotka1920">Lotka, A. J. (1920). Analytical Note on Certain Rhythmic Relations in Organic Systems. <i>Proceedings of the National Academy of Sciences 6(7): 410–415</i>. <a href="https://doi.org/10.1073/pnas.6.7.410">doi:10.1073/pnas.6.7.410</a></li>
+<li data-izvor="volterra1926">Volterra, V. (1926). Fluctuations in the Abundance of a Species considered Mathematically. <i>Nature 118(2972): 558–560</i>. <a href="https://doi.org/10.1038/118558a0">doi:10.1038/118558a0</a></li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<footer class="podnozje"><span>Rast · atlas de formas vivas</span><span>La simulación es una hipótesis, no un organismo.</span></footer>
+<script src="../../t.js"></script>
+<script src="prevod.js"></script>
+<script src="../../../izdanja/03-lotka-volterra/model.js"></script>
+<script src="../../../zajednicko/okvir.js"></script>
+<script>RastOkvir.pokreni(RastModel);</script>
+<script src="../spisak.js"></script>
+<script src="../../../jezici.js"></script>
+<script src="../../../sajt/sajt.js"></script>
+</body>
+</html>

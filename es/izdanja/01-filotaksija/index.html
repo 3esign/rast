@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es" data-koren="../../../" data-strana="izdanja/01-filotaksija/index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Filotaxis: cabeza de girasol · Rast</title>
+<link rel="stylesheet" href="../../../zajednicko/stil.css">
+<link rel="alternate" hreflang="sr-Latn" href="../../../izdanja/01-filotaksija/index.html">
+<link rel="alternate" hreflang="en" href="../../../en/izdanja/01-filotaksija/index.html">
+<link rel="alternate" hreflang="de" href="../../../de/izdanja/01-filotaksija/index.html">
+<link rel="alternate" hreflang="fr" href="../../../fr/izdanja/01-filotaksija/index.html">
+<link rel="alternate" hreflang="es" href="../../../es/izdanja/01-filotaksija/index.html">
+<link rel="alternate" hreflang="ru" href="../../../ru/izdanja/01-filotaksija/index.html">
+<link rel="stylesheet" href="../../../sajt/sajt.css">
+</head>
+<body>
+<header class="glava"><a href="../../index.html">Rast · atlas de formas vivas</a><span>Edición 01 · Plantas</span></header>
+<main class="izdanje">
+<h1>Filotaxis: cabeza de girasol</h1>
+<p class="uvod">Una regla sobre el ángulo y otra sobre la distancia bastan para que de los puntos surja una cabeza de girasol. Mueve el ángulo una quinta parte de grado y las espirales se deshacen.</p>
+<div class="radni">
+<div class="pano">
+<section id="prikaz" aria-label="Vista del modelo"></section>
+<section id="kontrole" aria-label="Parámetros del modelo"></section>
+</div>
+<div class="tekst">
+<section id="objasnjenje">
+<h2>Cómo funciona el modelo</h2>
+<p>La filotaxis es la disposición de hojas, flores o semillas alrededor del eje de crecimiento. En la cabeza de girasol, cientos de pequeñas flores, de las que surgen las semillas, están colocadas de modo que cada una gira respecto a la anterior por aproximadamente el mismo ángulo.</p>
+<p><a data-vidi="vogel1979" href="#izvori">Vogel (1979)</a> demostró que dicha cabeza se puede dibujar con solo dos reglas. Si numeramos las semillas desde el centro, la <i>k</i>-ésima semilla está bajo el ángulo <i>k</i>·α, a una distancia <i>c</i>·√<i>k</i> del centro:</p>
+<p class="formula">θ<sub><i>k</i></sub> = <i>k</i> · α &nbsp;&nbsp;&nbsp; <i>r</i><sub><i>k</i></sub> = <i>c</i> · √<i>k</i></p>
+<p>La raíz no es un adorno. Gracias a ella, en un círculo de radio <i>R</i> cabe un número de semillas proporcional a <i>R</i>², por lo que cada semilla recibe la misma área, esté cerca del centro o en el borde.</p>
+<p>Todo lo demás lo determina el ángulo α. Cuando α es el ángulo áureo, 360°·(1 − 1/φ) ≈ 137,508°, donde φ = (1 + √5)/2 es la sección áurea, las semillas están distribuidas uniformemente y alrededor de ellas se unen en dos familias de espirales que se enrollan en direcciones opuestas. Activa la vista “Semillas y espirales”: cada semilla está conectada con su vecino más cercano, y el color muestra por cuántos lugares difieren sus números ordinales. En el ángulo áureo esas diferencias son números de Fibonacci (… 13, 21, 34, 55 …), y esos son precisamente los números de espirales que se pueden contar en la cabeza.</p>
+<p>Mueve el ángulo a 137,3° y entre las espirales se abren huecos. Elige un ángulo que sea una parte racional del círculo completo, por ejemplo 5/13, y las semillas se disponen en 13 rayos rectos con campos vacíos entre ellos. La sección áurea es el número que más difícilmente se expresa aproximadamente con fracciones, por lo que en el ángulo áureo no se produce disposición en rayos para ningún número de semillas.</p>
+<p>¿Por qué una planta elegiría justo ese ángulo? <a data-vidi="douady1992" href="#izvori">Douady y Couder (1992)</a> obtuvieron los mismos patrones fuera de la planta, en un laboratorio y en una simulación informática. Los elementos allí surgen uno a uno y se repelen mutuamente, y el arreglo que se estabiliza depende de un parámetro, que describe el ritmo de aparición de nuevos elementos, y de las condiciones iniciales. El ángulo áureo en ese laboratorio no está dado; surge de la dinámica.</p>
+</section>
+<section id="provera">
+<h2>Lo que se ha verificado</h2>
+<p>Estas afirmaciones el ordenador las verifica sobre el núcleo del modelo en cada cambio del atlas:</p>
+<ul>
+<li>El ángulo áureo en el núcleo es igual a 360°·(1 − 1/φ), con una precisión de nueve decimales.</li>
+<li>Para 600 semillas, la <i>k</i>-ésima semilla está a una distancia <i>c</i>·√<i>k</i> y bajo el ángulo <i>k</i>·α.</li>
+<li>En un círculo de radio <i>R</i> (para <i>c</i> = 1) hay exactamente <i>R</i>² semillas, para <i>R</i> = 5, 10 y 20.</li>
+<li>En el ángulo áureo, para cada semilla de la 151 a la 450, el número ordinal del vecino más cercano difiere por un número de Fibonacci: 178 veces por 34 y 122 veces por 55.</li>
+<li>Un ángulo de 90° da cuatro rayos, y el ángulo 360° − α da la imagen en el espejo.</li>
+<li>La menor distancia entre semillas de la 151 a la 600 es mayor en el ángulo áureo (1,68 para <i>c</i> = 1) que medio grado por debajo (1,02) o por encima de él (1,27).</li>
+</ul>
+</section>
+<section id="granice">
+<h2>Límites del modelo</h2>
+<p class="oznaka">Modelo, no organismo.</p>
+<p>Esta es una descripción geométrica de un arreglo terminado, no una explicación de cómo surge. El modelo no contiene tejido, hormonas ni crecimiento, y el ángulo se le asigna desde fuera. Todas las semillas son iguales y están perfectamente colocadas, lo cual en la naturaleza no es el caso.</p>
+<p>En un laboratorio de ciencia ciudadana <a data-vidi="swinton2016" href="#izvori">Swinton y colaboradores (2016)</a> se recopilaron datos de 657 girasoles. En la parte más confiable de esos datos, de 768 números de espiral 565 eran números de Fibonacci, y otros 67 tenían una estructura afín a Fibonacci; el resto no. Por lo tanto, el modelo no afirma que cada cabeza sea de Fibonacci, ni que la planta “calcule” la sección áurea.</p>
+</section>
+<section id="izvori">
+<h2>Fuentes</h2>
+<ol>
+<li data-izvor="vogel1979">Vogel, H. (1979). A better way to construct the sunflower head. <i>Mathematical Biosciences</i> 44(3–4): 179–189. <a href="https://doi.org/10.1016/0025-5564(79)90080-4">doi:10.1016/0025-5564(79)90080-4</a></li>
+<li data-izvor="douady1992">Douady, S., Couder, Y. (1992). Phyllotaxis as a physical self-organized growth process. <i>Physical Review Letters</i> 68(13): 2098–2101. <a href="https://doi.org/10.1103/PhysRevLett.68.2098">doi:10.1103/PhysRevLett.68.2098</a></li>
+<li data-izvor="swinton2016">Swinton, J., Ochu, E. i sar. (2016). Novel Fibonacci and non-Fibonacci structure in the sunflower: results of a citizen science experiment. <i>Royal Society Open Science</i> 3(5): 160091. <a href="https://doi.org/10.1098/rsos.160091">doi:10.1098/rsos.160091</a></li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<footer class="podnozje"><span>Rast · atlas de formas vivas</span><span>La simulación es una hipótesis, no un organismo.</span></footer>
+<script src="../../t.js"></script>
+<script src="prevod.js"></script>
+<script src="../../../izdanja/01-filotaksija/model.js"></script>
+<script src="../../../zajednicko/okvir.js"></script>
+<script>RastOkvir.pokreni(RastModel);</script>
+<script src="../spisak.js"></script>
+<script src="../../../jezici.js"></script>
+<script src="../../../sajt/sajt.js"></script>
+</body>
+</html>

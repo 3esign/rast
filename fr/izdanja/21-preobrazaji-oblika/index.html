@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fr" data-koren="../../../" data-strana="izdanja/21-preobrazaji-oblika/index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transformations de forme : quand une grille se courbe, la forme se courbe aussi · Rast</title>
+<link rel="stylesheet" href="../../../zajednicko/stil.css">
+<link rel="alternate" hreflang="sr-Latn" href="../../../izdanja/21-preobrazaji-oblika/index.html">
+<link rel="alternate" hreflang="en" href="../../../en/izdanja/21-preobrazaji-oblika/index.html">
+<link rel="alternate" hreflang="de" href="../../../de/izdanja/21-preobrazaji-oblika/index.html">
+<link rel="alternate" hreflang="fr" href="../../../fr/izdanja/21-preobrazaji-oblika/index.html">
+<link rel="alternate" hreflang="es" href="../../../es/izdanja/21-preobrazaji-oblika/index.html">
+<link rel="alternate" hreflang="ru" href="../../../ru/izdanja/21-preobrazaji-oblika/index.html">
+<link rel="stylesheet" href="../../../sajt/sajt.css">
+</head>
+<body>
+<header class="glava"><a href="../../index.html">Rast · atlas des formes vivantes</a><span>Édition 21 · Formes</span></header>
+<main class="izdanje">
+<h1>Transformations de forme : quand une grille se courbe, la forme se courbe aussi</h1>
+<p class="uvod">Tu vois une grille rectangulaire et un contour, tracés finement, et par-dessus la même grille et le même contour après une transformation quadratique de force 0,6 : les lignes horizontales se sont courbées, et le contour s'est incurvé. Choisis le type de transformation, déplace la force et la densité de la grille, ou affiche seulement la forme transformée.</p>
+<div class="radni">
+<div class="pano">
+<section id="prikaz" aria-label="Affichage du modèle"></section>
+<section id="kontrole" aria-label="Paramètres du modèle"></section>
+</div>
+<div class="tekst">
+<section id="objasnjenje">
+<h2>Comment le modèle fonctionne</h2>
+<p>Le contour d'une espèce et le contour d'une espèce apparentée sont reliés par une transformation du plan entier. <a data-vidi="thompson1917" href="#izvori">Thompson (1917)</a> a introduit la comparaison des formes d'espèces apparentées par une transformation d'une grille de coordonnées. Dans ce modèle, la grille et le contour passent par la même fonction : chaque point (<i>x</i>, <i>y</i>) va en <i>T</i>(<i>x</i>, <i>y</i>), donc la grille et le contour se déplacent ensemble. Si la grille se courbe, la forme se courbe.</p>
+<p>Le cisaillement et l'étirement sont des transformations affines. Le cisaillement ajoute 2·<i>t</i>·<i>y</i> à <i>x</i>, et l'étirement multiplie <i>x</i> par 1 + <i>t</i> et divise <i>y</i> par 1 + <i>t</i>. Une transformation affine envoie une ligne droite sur une ligne droite, donc les lignes de la grille restent droites : le cisaillement les incline, et l'étirement allonge les cellules. Les transformations quadratique et polaire sont non linéaires. La transformation quadratique laisse <i>x</i> inchangé et ajoute 0,25·<i>t</i>·<i>x</i><sup>2</sup> à <i>y</i>, donc les lignes verticales restent verticales, et les lignes horizontales se courbent en paraboles. La transformation polaire fait tourner chaque point autour de l'origine de l'angle 0,5·<i>t</i>·<i>r</i>, où <i>r</i> est sa distance à l'origine : les points plus éloignés de l'origine tournent davantage, donc la grille s'enroule.</p>
+<p>La force <i>t</i> = 0 est l'identité : la grille et le contour ne se déplacent pas. Avec la croissance de <i>t</i>, l'écart par rapport à la forme initiale augmente. Le type de transformation détermine si la grille reste droite ou se courbe. La densité change seulement le nombre de cellules de la grille, pas la forme.</p>
+<p>Les quatre transformations conservent l'aire. Le cisaillement et l'étirement ont un déterminant 1 : 1·1 et (1 + <i>t</i>)/(1 + <i>t</i>). Pour la transformation quadratique, le déplacement dépend seulement de <i>x</i>, donc chaque ligne verticale se déplace seulement en hauteur. La bande entre deux telles lignes conserve sa largeur, et donc son aire. La transformation polaire est une rotation, et une rotation conserve la distance à l'origine, donc aussi l'aire. C'est pourquoi l'affichage montre la même aire avant et après, et seul le rapport largeur/hauteur change.</p>
+<p>La transformation inverse, l'inverse, ramène la forme initiale. Le cisaillement soustrait 2·<i>t</i>·<i>y</i>, l'étirement divise <i>x</i> par 1 + <i>t</i> et multiplie <i>y</i> par 1 + <i>t</i>, et la transformation quadratique soustrait 0,25·<i>t</i>·<i>x</i><sup>2</sup>. La transformation polaire fait tourner de −0,5·<i>t</i>·<i>r</i> : la distance <i>r</i> est la même avant et après la transformation, donc l'angle est exactement opposé. Quand l'inverse est appliqué au contour transformé, on obtient le contour initial.</p>
+<p class="formula">Contour : θ = 2π·<i>k</i>/<i>n</i>, <i>x</i> = 1,5·(cos θ − sin<sup>2</sup>θ/√2), <i>y</i> = 1,5·cos θ·sin θ, <i>k</i> = 0 … <i>n</i> − 1.</p>
+</section>
+<section id="provera">
+<h2>Ce qui est vérifié</h2>
+<p>L'ordinateur vérifie ces affirmations sur le cœur du modèle à chaque modification de l'atlas :</p>
+<ul>
+<li>Contour avec 8 points : les points <i>k</i> = 0, 1, 2 et 4 sont (1,5; 0), (0,5303; 0,75), (−1,0607; 0) et (−1,5; 0).</li>
+<li>L'aire du contour avec 720 points est 2,25·π·√2/4 = 2,4991, relativement 2e-4.</li>
+<li>Le cisaillement avec <i>t</i> = 0,5 envoie (1, 1) en (2, 1), et avec <i>t</i> = 0,25 envoie (2, −3) en (0,5; −3). L'étirement avec <i>t</i> = 1 envoie (2, 3) en (4; 1,5).</li>
+<li>L'inverse et la transformation s'annulent mutuellement pour les quatre types, à <i>t</i> = 0,3 et <i>t</i> = 1, avec une précision de 1e-12.</li>
+<li>Les quatre transformations conservent l'aire : l'aire du contour transformé avec <i>n</i> = 720 et <i>t</i> = 1 est égale à l'aire du contour initial, relativement 1e-9, et pour la transformation polaire 5e-4.</li>
+<li>La grille avec <i>t</i> = 0 a <i>nx</i> + 1 = 6 lignes verticales et <i>ny</i> + 1 = 4 lignes horizontales de 8 points chacune. La transformation quadratique laisse les lignes verticales verticales, et courbe les lignes horizontales de plus de 0,05. La transformation polaire courbe au moins une ligne de plus de 0,2.</li>
+</ul>
+</section>
+<section id="granice">
+<h2>Limites du modèle</h2>
+<p class="oznaka">Un modèle, pas un organisme.</p>
+<p>Le contour est une courbe inventée donnée par une formule, et non le dessin d'une espèce réelle. Les transformations sont quatre formules simples avec des coefficients donnés et ne sont pas adaptées à des mesures. Le modèle n'estime pas la transformation à partir de deux formes réelles. La grille est petite et régulière, et les espèces réelles diffèrent aussi par des parties qu'une transformation lisse n'explique pas.</p>
+</section>
+<section id="izvori">
+<h2>Sources</h2>
+<ol>
+<li data-izvor="thompson1917">Thompson, D. W. (1917). On growth and form. <i>Cambridge University Press, Cambridge</i>. <a href="https://doi.org/10.5962/bhl.title.11332">doi:10.5962/bhl.title.11332</a></li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<footer class="podnozje"><span>Rast · atlas des formes vivantes</span><span>La simulation est une hypothèse, pas un organisme.</span></footer>
+<script src="../../t.js"></script>
+<script src="prevod.js"></script>
+<script src="../../../izdanja/21-preobrazaji-oblika/model.js"></script>
+<script src="../../../zajednicko/okvir.js"></script>
+<script>RastOkvir.pokreni(RastModel);</script>
+<script src="../spisak.js"></script>
+<script src="../../../jezici.js"></script>
+<script src="../../../sajt/sajt.js"></script>
+</body>
+</html>

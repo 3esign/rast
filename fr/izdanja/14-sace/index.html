@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="fr" data-koren="../../../" data-strana="izdanja/14-sace/index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nid d’abeilles : la paroi la plus courte pour une même surface · Rast</title>
+<link rel="stylesheet" href="../../../zajednicko/stil.css">
+<link rel="alternate" hreflang="sr-Latn" href="../../../izdanja/14-sace/index.html">
+<link rel="alternate" hreflang="en" href="../../../en/izdanja/14-sace/index.html">
+<link rel="alternate" hreflang="de" href="../../../de/izdanja/14-sace/index.html">
+<link rel="alternate" hreflang="fr" href="../../../fr/izdanja/14-sace/index.html">
+<link rel="alternate" hreflang="es" href="../../../es/izdanja/14-sace/index.html">
+<link rel="alternate" hreflang="ru" href="../../../ru/izdanja/14-sace/index.html">
+<link rel="stylesheet" href="../../../sajt/sajt.css">
+</head>
+<body>
+<header class="glava"><a href="../../index.html">Rast · atlas des formes vivantes</a><span>Édition 14 · Formes</span></header>
+<main class="izdanje">
+<h1>Nid d’abeilles : la paroi la plus courte pour une même surface</h1>
+<p class="uvod">Vous voyez trois réseaux de cellules de surface 1, côte à côte : triangles, carrés et hexagones. Déplacez k pour changer la taille de la tuile, ou choisissez l’affichage d’une seule cellule et de son périmètre.</p>
+<div class="radni">
+<div class="pano">
+<section id="prikaz" aria-label="Affichage du modèle"></section>
+<section id="kontrole" aria-label="Paramètres du modèle"></section>
+</div>
+<div class="tekst">
+<section id="objasnjenje">
+<h2>Comment fonctionne le modèle</h2>
+<p>Toutes les cellules de ce réseau ont une surface 1. Un n-gone régulier de surface A a un côté s = √(4·A·tg(π/n)/n) et un périmètre n·s = 2·√(A·n·tg(π/n)). Quand n augmente, n·tg(π/n) tend vers π, donc le périmètre d’une cellule de même surface diminue et reste au-dessus du périmètre du cercle 2·√(π·A). Le cercle a le périmètre le plus court pour une surface donnée, mais il ne remplit pas le plan sans vides. <a data-vidi="hales2001" href="#izvori">Hales (2001)</a> a démontré que le réseau hexagonal divise le plan en cellules de même surface avec le périmètre total minimal. Dans un réseau, chaque mur intérieur est partagé par deux cellules voisines, donc une cellule reçoit la moitié de son périmètre ; le mur par unité de surface est donc périmètre/(2·A) = √(n·tg(π/n)/A). Seuls trois réseaux réguliers remplissent le plan, car autour de chaque sommet doit se trouver un nombre entier de cellules, et cela n’arrive que pour n = 3, 4 et 6. Pour A = 1, le mur par surface vaut ≈ 1,8612 pour l’hexagone, 2 pour le carré et ≈ 2,2795 pour le triangle : l’hexagone consomme ≈ 0,9306 du mur du carré et √(2/3) ≈ 0,8165 du mur du triangle. Quand vous augmentez k, la tuile a plus de cellules, et la part des murs de bord comptés en entier diminue, donc le mur total par surface se rapproche de la valeur limite. Dans l’affichage d’une seule cellule, vous voyez un triangle, un carré, un hexagone et un cercle de surface 1, et sous chacun son périmètre déroulé en longueur ; k ne change pas cet affichage.</p>
+<p class="formula">s = √(4·<i>A</i>·tg(π/<i>n</i>)/<i>n</i>), et le mur par unité de surface = √(<i>n</i>·tg(π/<i>n</i>)/<i>A</i>).</p>
+</section>
+<section id="provera">
+<h2>Ce qui est vérifié</h2>
+<p>L’ordinateur vérifie ces affirmations sur le cœur du modèle à chaque modification de l’atlas :</p>
+<ul>
+<li>Pour A = 2,5, le périmètre du triangle est √(12·√3·A), celui du carré 4·√A, et celui de l’hexagone √(8·√3·A) ; un carré de surface 9 a un côté 3, et un hexagone de surface 6·√3 a un côté 2.</li>
+<li>L’excédent de périmètre par rapport au cercle de même surface est ≈ 0,0501 pour l’hexagone et ≈ 0,1284 pour le carré (1e-12).</li>
+<li>Le mur par unité de surface pour A = 1 vaut 12^(1/4) ≈ 1,8612 pour l’hexagone, 2 pour le carré et ≈ 2,2795 pour le triangle ; le rapport hexagone/carré est 12^(1/4)/2 ≈ 0,9306.</li>
+<li>Pour une tuile k × k, le nombre de murs est 3·k² + 2·k pour les triangles, 2·k·(k + 1) pour les carrés et 3·k² + 4·k − 1 pour les hexagones, et la longueur totale est nombre de murs · s (1e-9).</li>
+</ul>
+</section>
+<section id="granice">
+<h2>Limites du modèle</h2>
+<p class="oznaka">Un modèle, pas un organisme.</p>
+<p>Le théorème de Hales s’applique à toute division du plan en cellules de même surface, et ce modèle ne compare que trois réseaux réguliers : triangles, carrés et hexagones. Le cercle ne remplit pas le plan, donc son périmètre est seulement une borne inférieure du périmètre d’une cellule, et non un réseau. Les murs de bord de la tuile sont comptés en entier, donc le mur par surface dans une petite tuile est supérieur à la valeur limite. Le modèle n’affirme pas comment les cellules se forment ni pourquoi la nature les choisit.</p>
+</section>
+<section id="izvori">
+<h2>Sources</h2>
+<ol>
+<li data-izvor="hales2001">Hales, T. C. (2001). The Honeycomb Conjecture. <i>Discrete & Computational Geometry 25(1): 1–22</i>. <a href="https://doi.org/10.1007/s004540010071">doi:10.1007/s004540010071</a></li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<footer class="podnozje"><span>Rast · atlas des formes vivantes</span><span>La simulation est une hypothèse, pas un organisme.</span></footer>
+<script src="../../t.js"></script>
+<script src="prevod.js"></script>
+<script src="../../../izdanja/14-sace/model.js"></script>
+<script src="../../../zajednicko/okvir.js"></script>
+<script>RastOkvir.pokreni(RastModel);</script>
+<script src="../spisak.js"></script>
+<script src="../../../jezici.js"></script>
+<script src="../../../sajt/sajt.js"></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es" data-koren="../../../" data-strana="izdanja/09-hardi-vajnberg/index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Equilibrio de Hardy-Weinberg: genes que no se pierden · Rast</title>
+<link rel="stylesheet" href="../../../zajednicko/stil.css">
+<link rel="alternate" hreflang="sr-Latn" href="../../../izdanja/09-hardi-vajnberg/index.html">
+<link rel="alternate" hreflang="en" href="../../../en/izdanja/09-hardi-vajnberg/index.html">
+<link rel="alternate" hreflang="de" href="../../../de/izdanja/09-hardi-vajnberg/index.html">
+<link rel="alternate" hreflang="fr" href="../../../fr/izdanja/09-hardi-vajnberg/index.html">
+<link rel="alternate" hreflang="es" href="../../../es/izdanja/09-hardi-vajnberg/index.html">
+<link rel="alternate" hreflang="ru" href="../../../ru/izdanja/09-hardi-vajnberg/index.html">
+<link rel="stylesheet" href="../../../sajt/sajt.css">
+</head>
+<body>
+<header class="glava"><a href="../../index.html">Rast · atlas de formas vivas</a><span>Edición 09 · Código de la vida</span></header>
+<main class="izdanje">
+<h1>Equilibrio de Hardy-Weinberg: genes que no se pierden</h1>
+<p class="uvod">Ante usted está el curso de la frecuencia del alelo A a través de 100 generaciones: la curva parte de p₀ = 0,20 y se eleva hacia una delgada horizontal de equilibrio en 0,67, mientras que la línea discontinua muestra p sin selección. Mueva el p₀ inicial, las aptitudes de AA, Aa y aa y el número de generaciones, o cambie la visualización al triángulo de de Finetti.</p>
+<div class="radni">
+<div class="pano">
+<section id="prikaz" aria-label="Visualización del modelo"></section>
+<section id="kontrole" aria-label="Parámetros del modelo"></section>
+</div>
+<div class="tekst">
+<section id="objasnjenje">
+<h2>Cómo funciona el modelo</h2>
+<p>El modelo sigue un gen con dos alelos, A y a. <a data-vidi="hardy1908" href="#izvori">Hardy (1908)</a> demostró que con apareamiento aleatorio las proporciones de genotipos <i>p</i>², 2<i>pq</i> y <i>q</i>² se mantienen de generación en generación, por lo que el rasgo dominante no desplaza por sí solo al recesivo.</p>
+<p>La frecuencia del alelo A es <i>p</i> = (2·AA + Aa) / (2·(AA + Aa + aa)), y <i>q</i> = 1 − <i>p</i>. A partir de estos dos valores, el modelo calcula la descendencia: la proporción de AA es <i>p</i>², la de Aa es 2<i>pq</i> y la de aa es <i>q</i>². Cuando las tres aptitudes son iguales, a partir de esas proporciones se obtienen las mismas proporciones en la siguiente generación, por lo que una generación basta para establecer el equilibrio. La dominancia no entra en el cálculo: <i>p</i> depende solo de cuántas copias del alelo A hay, no de cómo se expresa el rasgo.</p>
+<p>La aptitud <i>w</i> indica qué proporción de la descendencia de cada genotipo llega a la edad adulta. Cuando la cambia, las proporciones de la descendencia se multiplican por <i>w</i> y se normalizan para sumar 1, por lo que <i>p</i> cambia. Si las aptitudes están ordenadas AA ≥ Aa ≥ aa y no son todas iguales, la curva crece; si están ordenadas aa ≥ Aa ≥ AA y no son todas iguales, la curva cae. Cuando establece las tres aptitudes en 1, la curva se convierte en una línea recta en <i>p</i>₀ y se superpone con la línea discontinua sin selección. Cuando aumenta el número de generaciones, una imagen del mismo ancho muestra un curso más largo, por lo que la parte inicial de la curva se comprime hacia la izquierda.</p>
+<p>Cuando el heterocigoto Aa es más apto que ambos homocigotos, el alelo A tiene ventaja cuando es raro, porque entonces casi todo alelo A está en heterocigotos, y el alelo a tiene ventaja cuando es raro, porque entonces casi todo alelo a está en heterocigotos. Por eso la selección impulsa <i>p</i> hacia un equilibrio interno <i>p</i>* = (waa − wAa) / (wAA − 2·wAa + waa), donde se mantienen ambos alelos. En la imagen es una delgada horizontal: si comienza por debajo, la curva crece, y si comienza por encima, la curva cae. Cuando el heterocigoto no es el más apto, no hay horizontal.</p>
+<p>En el triángulo de de Finetti, cada punto es una composición de la población, y los vértices son los genotipos puros AA, Aa y aa. La parábola une las composiciones en equilibrio. Los puntos unidos por una línea muestran la composición de la descendencia antes de la selección, de generación en generación. Por eso todos yacen sobre la parábola: sin selección permanecen en un solo punto, y con selección se deslizan a lo largo de la parábola hacia el equilibrio o hacia un vértice.</p>
+<p class="formula"><i>p</i><sup>2</sup> + 2<i>pq</i> + <i>q</i><sup>2</sup> = 1, &nbsp; <i>p</i>′ = (<i>p</i><sup>2</sup>·<i>w</i><sub>AA</sub> + <i>pq</i>·<i>w</i><sub>Aa</sub>) / <i>w̄</i>, &nbsp; <i>w̄</i> = <i>p</i><sup>2</sup>·<i>w</i><sub>AA</sub> + 2<i>pq</i>·<i>w</i><sub>Aa</sub> + <i>q</i><sup>2</sup>·<i>w</i><sub>aa</sub></p>
+</section>
+<section id="provera">
+<h2>Qué se ha verificado</h2>
+<p>Estas afirmaciones las verifica el ordenador sobre el núcleo del modelo ante cada cambio del atlas:</p>
+<ul>
+<li><i>genotipos</i> da proporciones por fórmula, y (2<i>pq</i>)² = 4<i>p</i>²<i>q</i>².</li>
+<li><i>frecuencia</i> da lo mismo para proporciones y para números de individuos.</li>
+<li>De la composición {AA: 0,5, Aa: 0, aa: 0,5} una generación da 0,25 / 0,5 / 0,25 y se queda ahí.</li>
+<li><i>generación</i> con selección y <i>curso</i> coinciden con un cálculo independiente (10⁻¹²).</li>
+<li>Con selección dirigida <i>w̄</i> no disminuye, y el alelo favorable se extiende.</li>
+<li>Con ventaja del heterocigoto (0,8 / 1 / 0,6) el equilibrio es 2/3 y el curso tiende a él; para selección dirigida <i>equilibrio</i> es <i>null</i>.</li>
+<li><i>hiCuadrado</i> calcula la suma por fórmula, y para un equilibrio perfecto 250 / 500 / 250 da 0.</li>
+</ul>
+</section>
+<section id="granice">
+<h2>Límites del modelo</h2>
+<p class="oznaka">Modelo, no organismo.</p>
+<p>El modelo asume una población infinita sin azar, apareamiento aleatorio, ausencia de mutaciones y migraciones, generaciones que no se solapan y aptitud constante de los genotipos. Por lo tanto no afirma cómo se moverán las frecuencias alélicas en una población real ni describe ninguna especie concreta. Hi-cuadrado es aquí solo una medida del desvío de los números observados respecto a los esperados: el modelo no usa tablas ni extrae conclusiones sobre significancia.</p>
+</section>
+<section id="izvori">
+<h2>Fuentes</h2>
+<ol>
+<li data-izvor="hardy1908">Hardy, G. H. (1908). Mendelian Proportions in a Mixed Population. <i>Science 28(706): 49–50</i>. <a href="https://doi.org/10.1126/science.28.706.49">doi:10.1126/science.28.706.49</a></li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<footer class="podnozje"><span>Rast · atlas de formas vivas</span><span>La simulación es una hipótesis, no un organismo.</span></footer>
+<script src="../../t.js"></script>
+<script src="prevod.js"></script>
+<script src="../../../izdanja/09-hardi-vajnberg/model.js"></script>
+<script src="../../../zajednicko/okvir.js"></script>
+<script>RastOkvir.pokreni(RastModel);</script>
+<script src="../spisak.js"></script>
+<script src="../../../jezici.js"></script>
+<script src="../../../sajt/sajt.js"></script>
+</body>
+</html>

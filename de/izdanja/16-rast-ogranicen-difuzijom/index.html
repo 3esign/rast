@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="de" data-koren="../../../" data-strana="izdanja/16-rast-ogranicen-difuzijom/index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wachstum, begrenzt durch Diffusion: Zweige aus dem Zufall · Rast</title>
+<link rel="stylesheet" href="../../../zajednicko/stil.css">
+<link rel="alternate" hreflang="sr-Latn" href="../../../izdanja/16-rast-ogranicen-difuzijom/index.html">
+<link rel="alternate" hreflang="en" href="../../../en/izdanja/16-rast-ogranicen-difuzijom/index.html">
+<link rel="alternate" hreflang="de" href="../../../de/izdanja/16-rast-ogranicen-difuzijom/index.html">
+<link rel="alternate" hreflang="fr" href="../../../fr/izdanja/16-rast-ogranicen-difuzijom/index.html">
+<link rel="alternate" hreflang="es" href="../../../es/izdanja/16-rast-ogranicen-difuzijom/index.html">
+<link rel="alternate" hreflang="ru" href="../../../ru/izdanja/16-rast-ogranicen-difuzijom/index.html">
+<link rel="stylesheet" href="../../../sajt/sajt.css">
+</head>
+<body>
+<header class="glava"><a href="../../index.html">Rast · atlas lebendiger Formen</a><span>Ausgabe 16 · Kollektive</span></header>
+<main class="izdanje">
+<h1>Wachstum, begrenzt durch Diffusion: Zweige aus dem Zufall</h1>
+<p class="uvod">Du siehst einen Cluster aus 800 Teilchen: ein Same in der Mitte, darum herum verzweigte und seltene Zweige. Ändere die Anzahl der Teilchen, die Klebrigkeit oder den Same, oder schalte die Darstellung auf Masse gegenüber Radius um.</p>
+<div class="radni">
+<div class="pano">
+<section id="prikaz" aria-label="Modelldarstellung"></section>
+<section id="kontrole" aria-label="Modellparameter"></section>
+</div>
+<div class="tekst">
+<section id="objasnjenje">
+<h2>Wie das Modell funktioniert</h2>
+<p>Auf einem quadratischen Gitter steht in (0, 0) ein Same. Teil für Teil bewegt sich ein Teilchen auf einem Kreis um den Cluster, wandert zufällig und klebt, sobald es den Cluster berührt. So entstehen aus dem Zufall Zweige. Dieses Modell führten <a data-vidi="witten1981" href="#izvori">Witten und Sander (1981)</a> ein: Teilchen wandern zufällig und kleben beim ersten Kontakt am Cluster, sodass fraktale Verzweigung entsteht.</p>
+<p>Die Regel ist kurz. Ein Teilchen wird auf einem Kreis freigesetzt, dessen Radius um 5 größer ist als der größte Radius des Clusters. In jedem Schritt wählt es eines von vier benachbarten Feldern und wechselt darauf, wenn das Feld nicht bereits im Cluster liegt. Wenn es den Cluster berührt, bleibt es mit einer Wahrscheinlichkeit, die der Klebrigkeit entspricht, dort haften und wird Teil des Clusters; andernfalls wandert es weiter. Wenn es doppelt so weit vom Freisetzungskreis entfernt ist, kehrt es auf den Kreis zurück und beginnt von neuem. Da ein Teilchen klebt, sobald es den Cluster berührt, erreichen die äußeren Spitzen es vor den inneren Feldern, sodass die Zweige selten bleiben.</p>
+<p>Das Bild zeigt den Cluster: jedes Teilchen ist ein Gitterquadrat, der Same ist in der Mitte, und die Farbe geht von Mastgrau in der Mitte bis zu Rost an den Enden, in der Reihenfolge des Anhaftens. Standardmäßig sind die Zweige verzweigt und selten.</p>
+<p>Wenn du die Anzahl der Teilchen änderst, wächst der Cluster und die Zweige verlängern sich. Wenn du die Klebrigkeit verringert, bleibt ein Teilchen, das den Cluster berührt, nicht immer haften, sondern wandert weiter, sodass es im Durchschnitt tiefer eindringt und der Cluster kompakter wird, mit geringerem Ausmaß. Wenn du den Same änderst, erhältst du einen anderen Cluster derselben Größe: die Form hängt vom Same ab.</p>
+<p>In der Massedarstellung siehst du, wie die Masse innerhalb eines Radius mit dem Radius wächst. Auf einer Log-Log-Skala ist das fast eine gerade Linie, und ihre Steigung ist die Dimension. Steigung 1 ergibt eine Linie, Steigung 2 einen vollen Kreis. Bei 800 und mehr Teilchen liegt die Steigung gewöhnlich zwischen 1,5 und 1,9. Die rote gerade Linie auf dem Bild hat die Steigung der berechneten Dimension, und die dünnen grauen geraden Linien haben die Steigung 1 und 2.</p>
+<p class="formula"><i>m</i>(<i>r</i>) ~ <i>r</i><sup><i>D</i></sup>; ln <i>m</i>(<i>r</i>) = <i>D</i> ln <i>r</i> + <i>c</i></p>
+</section>
+<section id="provera">
+<h2>Was geprüft wurde</h2>
+<p>Diese Behauptungen prüft der Computer am Modellkern bei jeder Änderung des Atlas:</p>
+<ul>
+<li>der Aggregat liefert genau dieselbe Folge wie eine unabhängige Berechnung (derselbe Generator und dieselbe Ziehungsreihenfolge) für vier Tripel (Teilchen, Same, Klebrigkeit); die Folge hat Teilchen + 1 Glieder, die Glieder sind ganze Zahlen, die Felder sind verschieden und jedes Teilchen berührt ein früheres; Teilchen = 0 ergibt nur den Same.</li>
+<li>der Ausmaß für die Punkte (0, 0), (3, 4) und (−6, 8) ergibt 10, und für nur den Same 0; die Masse auf denselben drei Punkten für r = 5 ergibt 2, für r = 4,99 ergibt 1, für r = 10 ergibt 3, und für r = 0 ergibt 1.</li>
+<li>die Dimension stimmt mit einer unabhängigen Berechnung (10<sup>−9</sup>) auf einer geraden Linie von Punkten (etwa 1 ± 0,15), einem vollen Kreis (etwa 2 ± 0,05) und einem Cluster überein; für Ausmaß 5 ergibt sie 0.</li>
+</ul>
+</section>
+<section id="granice">
+<h2>Grenzen des Modells</h2>
+<p class="oznaka">Ein Modell, kein Organismus.</p>
+<p>Das Ergebnis hängt vom Same ab: eine andere Zahl ergibt einen anderen Cluster. Ein endlicher Cluster liefert nur eine Schätzung der Dimension, nicht den genauen Wert. Das quadratische Gitter und das Freisetzen von Teilchen auf einem Kreis sind eine Modellwahl, keine Eigenschaft des Phänomens. Das Modell behauptet nicht, dass eine Pflanze oder ein Kristall genau so wächst.</p>
+</section>
+<section id="izvori">
+<h2>Quellen</h2>
+<ol>
+<li data-izvor="witten1981">Witten, T. A., Sander, L. M. (1981). Diffusion-Limited Aggregation, a Kinetic Critical Phenomenon. <i>Physical Review Letters 47(19): 1400–1403</i>. <a href="https://doi.org/10.1103/PhysRevLett.47.1400">doi:10.1103/PhysRevLett.47.1400</a></li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<footer class="podnozje"><span>Rast · atlas lebendiger Formen</span><span>Die Simulation ist eine Hypothese, kein Organismus.</span></footer>
+<script src="../../t.js"></script>
+<script src="prevod.js"></script>
+<script src="../../../izdanja/16-rast-ogranicen-difuzijom/model.js"></script>
+<script src="../../../zajednicko/okvir.js"></script>
+<script>RastOkvir.pokreni(RastModel);</script>
+<script src="../spisak.js"></script>
+<script src="../../../jezici.js"></script>
+<script src="../../../sajt/sajt.js"></script>
+</body>
+</html>

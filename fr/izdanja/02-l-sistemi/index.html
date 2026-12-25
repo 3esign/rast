@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fr" data-koren="../../../" data-strana="izdanja/02-l-sistemi/index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L-systèmes : la plante comme réécriture · Rast</title>
+<link rel="stylesheet" href="../../../zajednicko/stil.css">
+<link rel="alternate" hreflang="sr-Latn" href="../../../izdanja/02-l-sistemi/index.html">
+<link rel="alternate" hreflang="en" href="../../../en/izdanja/02-l-sistemi/index.html">
+<link rel="alternate" hreflang="de" href="../../../de/izdanja/02-l-sistemi/index.html">
+<link rel="alternate" hreflang="fr" href="../../../fr/izdanja/02-l-sistemi/index.html">
+<link rel="alternate" hreflang="es" href="../../../es/izdanja/02-l-sistemi/index.html">
+<link rel="alternate" hreflang="ru" href="../../../ru/izdanja/02-l-sistemi/index.html">
+<link rel="stylesheet" href="../../../sajt/sajt.css">
+</head>
+<body>
+<header class="glava"><a href="../../index.html">Rast · atlas des formes vivantes</a><span>Édition 02 · Plantes</span></header>
+<main class="izdanje">
+<h1>L-systèmes : la plante comme réécriture</h1>
+<p class="uvod">Devant vous se trouve une plante issue d'une seule lettre et de quelques règles de réécriture. Choisissez le système, le nombre d'étapes et l'angle de virage — la tortue lit la chaîne réécrite et dessine la forme.</p>
+<div class="radni">
+<div class="pano">
+<section id="prikaz" aria-label="Affichage du modèle"></section>
+<section id="kontrole" aria-label="Paramètres du modèle"></section>
+</div>
+<div class="tekst">
+<section id="objasnjenje">
+<h2>Comment fonctionne le modèle</h2>
+<p>La plante de l'image n'a pas été tracée trait par trait. Elle est issue d'une seule lettre et de quelques règles qui se répètent, de sorte que tout le dessin peut être décrit par une seule ligne de texte. Une telle description s'appelle un L-système.</p>
+<p>Le modèle fonctionne en deux étapes. D'abord la réécriture : à partir de l'axiome et des règles de forme « symbole → remplacement », chaque étape remplace tous les symboles de la chaîne simultanément, et un symbole sans règle reste tel quel. Après <i>n</i> étapes, on obtient une nouvelle chaîne. Ensuite le dessin : la tortue lit cette chaîne lettre par lettre. Les lettres F et G signifient un pas en avant en traçant un segment, le petit f un pas sans tracer, le plus un virage à gauche, le moins un virage à droite, et les crochets mémorisent la position et la direction pour ramener la tortue à l'endroit mémorisé. La direction 90° est vers le haut, et 0° vers la droite.</p>
+<p><a data-vidi="lindenmayer1968a" href="#izvori">Lindenmayer (1968)</a> a introduit ces systèmes comme modèle mathématique du développement de filaments pluricellulaires, dans lequel toutes les cellules sont réécrites simultanément. <a data-vidi="prusinkiewicz1990" href="#izvori">Prusinkiewicz et Lindenmayer (1990)</a> interprètent la chaîne comme le mouvement d'une tortue dans le livre « The Algorithmic Beauty of Plants » et dessinent ainsi des plantes.</p>
+<p>Ajoutez une étape et la chaîne devient plus longue, le dessin plus complexe : pour la courbe de Koch, le nombre de lettres F croît comme 5<sup><i>n</i></sup>, de sorte que la troisième étape donne déjà 125 segments. Changez l'angle de virage et les mêmes règles donnent une autre image : à 90° la courbe se plie en formes quadrangulaires, et avec un petit angle les branches se séparent. Choisissez un autre système et seule la règle change, et de la même manière naissent un épi, un buisson ou un arbre.</p>
+<p class="formula"><i>ω</i><sub><i>n</i>+1</sub> = <i>P</i>(<i>ω</i><sub><i>n</i></sub>)</p>
+</section>
+<section id="provera">
+<h2>Ce qui est vérifié</h2>
+<p>L'ordinateur vérifie ces affirmations sur le cœur du modèle à chaque modification de l'atlas :</p>
+<ul>
+<li>Algue A→AB, B→A : les longueurs de chaîne pour n = 0..12 sont 1, 2, 3, 5, 8, …, 377, et la quatrième étape est ABAABABA.</li>
+<li>prepisi('F+X', {X:'XX'}, 2) donne F+XXXX, et prepisi('AB', {A:'B', B:'A'}, 1) donne BA.</li>
+<li>Courbe de Koch F→F+F-F-F+F : après n étapes, il y a 5<sup><i>n</i></sup> lettres F ; après trois étapes, avec un angle de 90° et une direction initiale de 0, le dessin a 125 segments et se termine en (27, 0).</li>
+</ul>
+</section>
+<section id="granice">
+<h2>Limites du modèle</h2>
+<p class="oznaka">Un modèle, pas un organisme.</p>
+<p>Ce modèle ne décrit aucune plante particulière et n'affirme pas que les plantes poussent exactement ainsi. Il n'y a pas de cellules, de tissus, de lumière, d'eau ni de voisins : une chaîne de symboles se réécrit d'elle-même, et la tortue se contente de la tracer. Il n'y a ni hasard ni milieu : la même chaîne donne toujours la même plante, et deux vraies plantes de la même espèce ne sont pas identiques. Les nombres d'étapes et les angles sont choisis pour que l'image soit lisible, et non mesurés sur du matériel vivant. La forme que vous voyez est une hypothèse sur la façon dont une petite règle peut créer une image complexe — rien de plus que cela.</p>
+</section>
+<section id="izvori">
+<h2>Sources</h2>
+<ol>
+<li data-izvor="lindenmayer1968a">Lindenmayer, A. (1968). Mathematical models for cellular interactions in development I. Filaments with one-sided inputs. <i>Journal of Theoretical Biology 18(3): 280–299</i>. <a href="https://doi.org/10.1016/0022-5193(68)90079-9">doi:10.1016/0022-5193(68)90079-9</a></li>
+<li data-izvor="prusinkiewicz1990">Prusinkiewicz, P., Lindenmayer, A. (1990). The Algorithmic Beauty of Plants. <i>Springer, New York</i>. <a href="https://doi.org/10.1007/978-1-4613-8476-2">doi:10.1007/978-1-4613-8476-2</a></li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<footer class="podnozje"><span>Rast · atlas des formes vivantes</span><span>La simulation est une hypothèse, pas un organisme.</span></footer>
+<script src="../../t.js"></script>
+<script src="prevod.js"></script>
+<script src="../../../izdanja/02-l-sistemi/model.js"></script>
+<script src="../../../zajednicko/okvir.js"></script>
+<script>RastOkvir.pokreni(RastModel);</script>
+<script src="../spisak.js"></script>
+<script src="../../../jezici.js"></script>
+<script src="../../../sajt/sajt.js"></script>
+</body>
+</html>

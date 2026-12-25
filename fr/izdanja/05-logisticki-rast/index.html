@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fr" data-koren="../../../" data-strana="izdanja/05-logisticki-rast/index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Croissance logistique : une population face à une limite · Rast</title>
+<link rel="stylesheet" href="../../../zajednicko/stil.css">
+<link rel="alternate" hreflang="sr-Latn" href="../../../izdanja/05-logisticki-rast/index.html">
+<link rel="alternate" hreflang="en" href="../../../en/izdanja/05-logisticki-rast/index.html">
+<link rel="alternate" hreflang="de" href="../../../de/izdanja/05-logisticki-rast/index.html">
+<link rel="alternate" hreflang="fr" href="../../../fr/izdanja/05-logisticki-rast/index.html">
+<link rel="alternate" hreflang="es" href="../../../es/izdanja/05-logisticki-rast/index.html">
+<link rel="alternate" hreflang="ru" href="../../../ru/izdanja/05-logisticki-rast/index.html">
+<link rel="stylesheet" href="../../../sajt/sajt.css">
+</head>
+<body>
+<header class="glava"><a href="../../index.html">Rast · atlas des formes vivantes</a><span>Édition 05 · Croissance et populations</span></header>
+<main class="izdanje">
+<h1>Croissance logistique : une population face à une limite</h1>
+<p class="uvod">Devant vous se trouve la courbe logistique de l'abondance dans le temps : elle croît de plus en plus lentement et se rapproche de la limite discontinue de capacité portante, et le point indique l'inflexion. Déplacez le taux de croissance, la capacité portante et l'abondance initiale, ou passez l'affichage à la vitesse de croissance selon l'abondance.</p>
+<div class="radni">
+<div class="pano">
+<section id="prikaz" aria-label="Affichage du modèle"></section>
+<section id="kontrole" aria-label="Paramètres du modèle"></section>
+</div>
+<div class="tekst">
+<section id="objasnjenje">
+<h2>Comment fonctionne le modèle</h2>
+<p>Au début, la population est petite par rapport à la capacité portante du milieu, donc presque rien ne ralentit sa croissance et la courbe ressemble à une exponentielle. À mesure que l'abondance croît, le terme (1 − <i>N</i>/<i>K</i>) devient de plus en plus petit et la croissance ralentit. <a data-vidi="verhulst1845" href="#izvori">Verhulst (1845)</a> a examiné la croissance d'une population qui ralentit à mesure qu'elle se rapproche d'une limite supérieure et a appelé cette courbe logistique. <a data-vidi="pearl1920" href="#izvori">Pearl et Reed (1920)</a> ont décrit avec une courbe similaire la croissance de la population des États-Unis à partir de 1790. La capacité portante <i>K</i> est la limite que l'abondance approche, et <i>r</i> est le taux de croissance. Lorsque l'abondance est à la moitié de la capacité portante, le terme (1 − <i>N</i>/<i>K</i>) vaut 1/2, donc la vitesse de croissance <i>r</i>·<i>N</i>·(1 − <i>N</i>/<i>K</i>) est maximale ; c'est pourquoi il y a là l'inflexion de la courbe. Lorsque la population commence au-dessus de <i>K</i>, le terme (1 − <i>N</i>/<i>K</i>) est négatif et l'abondance diminue jusqu'à revenir à <i>K</i>. Dans l'affichage de la courbe dans le temps, une fine courbe de croissance exponentielle <i>N</i><sub>0</sub>·e<sup><i>rt</i></sup> est donnée avec elle, qui se sépare de la logistique dès que l'abondance devient notable.</p>
+<p class="formula">d<i>N</i>/d<i>t</i> = <i>r</i> · <i>N</i> · (1 − <i>N</i>/<i>K</i>)</p>
+</section>
+<section id="provera">
+<h2>Ce qui est vérifié</h2>
+<p>L'ordinateur vérifie ces affirmations sur le cœur du modèle à chaque modification de l'atlas :</p>
+<ul>
+<li><code>izvod</code> est 0 en 0 et en <i>K</i>, <i>rK</i>/4 en <i>K</i>/2, et −2<i>rK</i> en 2<i>K</i>.</li>
+<li><code>tacno</code> suit la formule : en 0 donne <i>N</i><sub>0</sub>, et après un long temps <i>K</i>.</li>
+<li><code>resi</code> correspond à un calcul indépendant de Runge–Kutta du quatrième ordre à 10<sup>−9</sup> et à la solution exacte à 10<sup>−7</sup>, et l'erreur décroît au quatrième ordre (rapport entre le pas divisé par deux entre 12 et 20).</li>
+<li>En dessous de <i>K</i> l'abondance croît, au-dessus de <i>K</i> elle décroît et ne dépasse jamais <i>K</i>.</li>
+<li><code>prevoj</code> suit la formule, et c'est justement alors que <code>izvod</code> le long de la solution est le plus grand.</li>
+<li>Proportions : <i>K</i> et <i>N</i><sub>0</sub> fois <i>c</i> donnent <i>N</i> fois <i>c</i> ; le double de <i>r</i> donne la même chose en moitié moins de temps.</li>
+</ul>
+</section>
+<section id="granice">
+<h2>Limites du modèle</h2>
+<p class="oznaka">Le modèle, pas l'organisme.</p>
+<p><i>K</i> et <i>r</i> sont ici constants, alors que dans la nature ils changent : le milieu se consume et se régénère, et le taux de croissance dépend de la nourriture, des maladies et du temps. Le modèle n'a pas de délai de réponse, de structure par âge, de hasard ni de migration, donc chaque population y croît de manière lisse et selon la même formule. C'est pourquoi une courbe ajustée ne prouve pas que c'est le véritable mécanisme de croissance ; elle décrit seulement comment l'abondance s'est déplacée.</p>
+</section>
+<section id="izvori">
+<h2>Sources</h2>
+<ol>
+<li data-izvor="verhulst1845">Verhulst, P.-F. (1845). Recherches mathématiques sur la loi d’accroissement de la population. <i>Nouveaux mémoires de l’Académie royale des sciences et belles-lettres de Bruxelles 18: 1–40</i>. <a href="https://doi.org/10.3406/marb.1845.3438">doi:10.3406/marb.1845.3438</a></li>
+<li data-izvor="pearl1920">Pearl, R., Reed, L. J. (1920). On the Rate of Growth of the Population of the United States since 1790 and Its Mathematical Representation. <i>Proceedings of the National Academy of Sciences 6(6): 275–288</i>. <a href="https://doi.org/10.1073/pnas.6.6.275">doi:10.1073/pnas.6.6.275</a></li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<footer class="podnozje"><span>Rast · atlas des formes vivantes</span><span>La simulation est une hypothèse, pas un organisme.</span></footer>
+<script src="../../t.js"></script>
+<script src="prevod.js"></script>
+<script src="../../../izdanja/05-logisticki-rast/model.js"></script>
+<script src="../../../zajednicko/okvir.js"></script>
+<script>RastOkvir.pokreni(RastModel);</script>
+<script src="../spisak.js"></script>
+<script src="../../../jezici.js"></script>
+<script src="../../../sajt/sajt.js"></script>
+</body>
+</html>

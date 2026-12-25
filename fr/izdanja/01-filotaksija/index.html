@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="fr" data-koren="../../../" data-strana="izdanja/01-filotaksija/index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phyllotaxie : le capitule du tournesol · Rast</title>
+<link rel="stylesheet" href="../../../zajednicko/stil.css">
+<link rel="alternate" hreflang="sr-Latn" href="../../../izdanja/01-filotaksija/index.html">
+<link rel="alternate" hreflang="en" href="../../../en/izdanja/01-filotaksija/index.html">
+<link rel="alternate" hreflang="de" href="../../../de/izdanja/01-filotaksija/index.html">
+<link rel="alternate" hreflang="fr" href="../../../fr/izdanja/01-filotaksija/index.html">
+<link rel="alternate" hreflang="es" href="../../../es/izdanja/01-filotaksija/index.html">
+<link rel="alternate" hreflang="ru" href="../../../ru/izdanja/01-filotaksija/index.html">
+<link rel="stylesheet" href="../../../sajt/sajt.css">
+</head>
+<body>
+<header class="glava"><a href="../../index.html">Rast · atlas des formes vivantes</a><span>Édition 01 · Plantes</span></header>
+<main class="izdanje">
+<h1>Phyllotaxie : le capitule du tournesol</h1>
+<p class="uvod">Une règle sur l'angle et une règle sur l'espacement suffisent pour qu'à partir de points se forme un tournesol. Déplacez l'angle d'un cinquième de degré et les spirales se défont.</p>
+<div class="radni">
+<div class="pano">
+<section id="prikaz" aria-label="Affichage du modèle"></section>
+<section id="kontrole" aria-label="Paramètres du modèle"></section>
+</div>
+<div class="tekst">
+<section id="objasnjenje">
+<h2>Comment fonctionne le modèle</h2>
+<p>La phyllotaxis est l'arrangement des feuilles, des fleurs ou des graines autour de l'axe de croissance. Dans le capitule du tournesol, des centaines de petites fleurs, d'où proviennent les graines, sont disposées de sorte que chacune est tournée par rapport à la précédente d'environ le même angle.</p>
+<p><a data-vidi="vogel1979" href="#izvori">Vogel (1979)</a> a montré qu'un tel capitule peut être dessiné avec seulement deux règles. Si l'on numérote les graines à partir du centre, la <i>k</i>-ième graine se trouve sous l'angle <i>k</i>·α, à une distance <i>c</i>·√<i>k</i> du centre :</p>
+<p class="formula">θ<sub><i>k</i></sub> = <i>k</i> · α &nbsp;&nbsp;&nbsp; <i>r</i><sub><i>k</i></sub> = <i>c</i> · √<i>k</i></p>
+<p>La racine n'est pas un ornement. Grâce à elle, dans un cercle de rayon <i>R</i> se trouve un nombre de graines proportionnel à <i>R</i>², de sorte que chaque graine reçoit une même surface, qu'elle soit proche du centre ou sur le bord.</p>
+<p>Tout le reste est déterminé par l'angle α. Lorsque α est l'angle d'or, 360°·(1 − 1/φ) ≈ 137,508°, où φ = (1 + √5)/2 est le nombre d'or, les graines sont réparties uniformément, et autour d'elles se lient deux familles de spirales qui s'enroulent dans des sens opposés. Activez l'affichage « Graines et spirales » : chaque graine est reliée à son voisin le plus proche, et la couleur indique de combien de places leurs numéros d'ordre diffèrent. À l'angle d'or, ces différences sont des nombres de Fibonacci (… 13, 21, 34, 55 …), et ce sont justement les nombres de spirales que l'on peut compter dans le capitule.</p>
+<p>Déplacez l'angle à 137,3° et entre les spirales s'ouvrent des vides. Choisissez un angle qui est une partie rationnelle du cercle complet, par exemple 5/13, et les graines se disposent en 13 rayons droits avec des champs vides entre. Le nombre d'or est le nombre qui se laisse le plus difficilement approximer par des fractions, donc à l'angle d'or, l'arrangement en rayons ne se produit pour aucun nombre de graines.</p>
+<p>Pourquoi une plante choisirait-elle justement cet angle ? <a data-vidi="douady1992" href="#izvori">Douady et Couder (1992)</a> ont obtenu les mêmes motifs hors de la plante, dans un plat de laboratoire et dans une simulation informatique. Les éléments y apparaissent un par un et se repoussent mutuellement, et l'arrangement qui se stabilise dépend d'un seul paramètre, qui décrit le rythme d'apparition des nouveaux éléments, et des conditions initiales. L'angle d'or dans ce plat n'est pas imposé ; il découle de la dynamique.</p>
+</section>
+<section id="provera">
+<h2>Ce qui est vérifié</h2>
+<p>Ces affirmations, l'ordinateur les vérifie sur le cœur du modèle à chaque modification de l'atlas :</p>
+<ul>
+<li>L'angle d'or dans le cœur est égal à 360°·(1 − 1/φ), avec une précision de neuf décimales.</li>
+<li>Pour 600 graines, la <i>k</i>-ième graine est à une distance <i>c</i>·√<i>k</i> et sous l'angle <i>k</i>·α.</li>
+<li>Dans un cercle de rayon <i>R</i> (pour <i>c</i> = 1) il y a exactement <i>R</i>² graines, pour <i>R</i> = 5, 10 et 20.</li>
+<li>À l'angle d'or, pour chaque graine de la 151e à la 450e, le numéro d'ordre du voisin le plus proche diffère d'un nombre de Fibonacci : 178 fois pour 34 et 122 fois pour 55.</li>
+<li>Un angle de 90° donne quatre rayons, et l'angle 360° − α donne l'image en miroir.</li>
+<li>Le plus petit espacement entre les graines de la 151e à la 600e est plus grand à l'angle d'or (1,68 pour <i>c</i> = 1) que d'un demi-degré en dessous (1,02) ou au-dessus (1,27).</li>
+</ul>
+</section>
+<section id="granice">
+<h2>Limites du modèle</h2>
+<p class="oznaka">Un modèle, pas un organisme.</p>
+<p>Ceci est une description géométrique d'un arrangement achevé, et non une explication de la façon dont il se forme. Le modèle ne contient ni tissu, ni hormones, ni croissance, et l'angle lui est imposé de l'extérieur. Toutes les graines sont identiques et parfaitement disposées, ce qui n'est pas le cas dans la nature.</p>
+<p>Dans un observatoire scientifique citoyen <a data-vidi="swinton2016" href="#izvori">de Swinton et collaborateurs (2016)</a>, des données sur 657 tournesols ont été recueillies. Dans la partie la plus fiable de ces données, sur 768 nombres de spirales, 565 étaient des nombres de Fibonacci, et 67 de plus avaient une structure apparentée à Fibonacci ; les autres non. Le modèle n'affirme donc pas que chaque capitule est de Fibonacci, ni que la plante « calcule » le nombre d'or.</p>
+</section>
+<section id="izvori">
+<h2>Sources</h2>
+<ol>
+<li data-izvor="vogel1979">Vogel, H. (1979). A better way to construct the sunflower head. <i>Mathematical Biosciences</i> 44(3–4): 179–189. <a href="https://doi.org/10.1016/0025-5564(79)90080-4">doi:10.1016/0025-5564(79)90080-4</a></li>
+<li data-izvor="douady1992">Douady, S., Couder, Y. (1992). Phyllotaxis as a physical self-organized growth process. <i>Physical Review Letters</i> 68(13): 2098–2101. <a href="https://doi.org/10.1103/PhysRevLett.68.2098">doi:10.1103/PhysRevLett.68.2098</a></li>
+<li data-izvor="swinton2016">Swinton, J., Ochu, E. i sar. (2016). Novel Fibonacci and non-Fibonacci structure in the sunflower: results of a citizen science experiment. <i>Royal Society Open Science</i> 3(5): 160091. <a href="https://doi.org/10.1098/rsos.160091">doi:10.1098/rsos.160091</a></li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<footer class="podnozje"><span>Rast · atlas des formes vivantes</span><span>La simulation est une hypothèse, pas un organisme.</span></footer>
+<script src="../../t.js"></script>
+<script src="prevod.js"></script>
+<script src="../../../izdanja/01-filotaksija/model.js"></script>
+<script src="../../../zajednicko/okvir.js"></script>
+<script>RastOkvir.pokreni(RastModel);</script>
+<script src="../spisak.js"></script>
+<script src="../../../jezici.js"></script>
+<script src="../../../sajt/sajt.js"></script>
+</body>
+</html>

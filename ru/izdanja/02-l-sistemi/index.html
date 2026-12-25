@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ru" data-koren="../../../" data-strana="izdanja/02-l-sistemi/index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L-системы: растение как переписывание · Rast</title>
+<link rel="stylesheet" href="../../../zajednicko/stil.css">
+<link rel="alternate" hreflang="sr-Latn" href="../../../izdanja/02-l-sistemi/index.html">
+<link rel="alternate" hreflang="en" href="../../../en/izdanja/02-l-sistemi/index.html">
+<link rel="alternate" hreflang="de" href="../../../de/izdanja/02-l-sistemi/index.html">
+<link rel="alternate" hreflang="fr" href="../../../fr/izdanja/02-l-sistemi/index.html">
+<link rel="alternate" hreflang="es" href="../../../es/izdanja/02-l-sistemi/index.html">
+<link rel="alternate" hreflang="ru" href="../../../ru/izdanja/02-l-sistemi/index.html">
+<link rel="stylesheet" href="../../../sajt/sajt.css">
+</head>
+<body>
+<header class="glava"><a href="../../index.html">Rast · атлас живых форм</a><span>Издание 02 · Растения</span></header>
+<main class="izdanje">
+<h1>L-системы: растение как переписывание</h1>
+<p class="uvod">Перед вами растение, возникшее из одной буквы и нескольких правил переписывания. Выберите систему, число шагов и угол поворота — черепаха читает переписанную цепочку и рисует форму.</p>
+<div class="radni">
+<div class="pano">
+<section id="prikaz" aria-label="Отображение модели"></section>
+<section id="kontrole" aria-label="Параметры модели"></section>
+</div>
+<div class="tekst">
+<section id="objasnjenje">
+<h2>Как работает модель</h2>
+<p>Растение на картинке не рисуется ход за ходом. Оно возникло из одной буквы и нескольких правил, которые повторяются, поэтому весь чертеж можно описать одной строкой текста. Такое описание называется L-системой.</p>
+<p>Модель работает в два этапа. Сначала переписывание: из аксиомы и правил формы «символ → замена» каждый шаг заменяет все символы цепочки одновременно, а символ без правила остается прежним. После <i>n</i> шагов получается новая цепочка. Второе — рисование: черепаха читает эту цепочку по буквам. Буквы F и G означают шаг вперед с рисованием отрезка, маленькая f — шаг без рисования, плюс — поворот налево, минус — направо, а квадратные скобки запоминают положение и направление и возвращают черепаху на запомненное место. Направление 90° — вверх, а 0° — направо.</p>
+<p><a data-vidi="lindenmayer1968a" href="#izvori">Линденмайер (1968)</a> ввел такие системы как математическую модель развития многоклеточных нитей, в которой все клетки переписываются одновременно. <a data-vidi="prusinkiewicz1990" href="#izvori">Прусинкевич и Линденмайер (1990)</a> в книге «The Algorithmic Beauty of Plants» трактуют цепочку как движение черепахи и таким образом рисуют растения.</p>
+<p>Добавьте шаг, и цепочка становится длиннее, а чертеж сложнее: для кривой Коха число букв F растет как 5<sup><i>n</i></sup>, так что уже третий шаг дает 125 отрезков. Измените угол поворота, и те же правила дают другую картину: под 90° кривая ломится в четырехугольные формы, а под малым углом ветви расходятся. Выберите другую систему, и меняется только правило, и таким же образом возникают колосья, куст или дерево.</p>
+<p class="formula"><i>ω</i><sub><i>n</i>+1</sub> = <i>P</i>(<i>ω</i><sub><i>n</i></sub>)</p>
+</section>
+<section id="provera">
+<h2>Что проверено</h2>
+<p>Эти утверждения компьютер проверяет по ядру модели при каждом изменении атласа:</p>
+<ul>
+<li>Альга A→AB, B→A: длины цепочек для n = 0..12 равны 1, 2, 3, 5, 8, …, 377, а четвертый шаг — ABAABABA.</li>
+<li>преписи('F+X', {X:'XX'}, 2) даје F+XXXX, а преписи('AB', {A:'B', B:'A'}, 1) даје BA.</li>
+<li>Кривая Коха F→F+F-F-F+F: после n шагов имеется 5<sup><i>n</i></sup> букв F; после трех шагов, под углом 90° и с начальным направлением 0, чертеж имеет 125 отрезков и заканчивается в (27, 0).</li>
+</ul>
+</section>
+<section id="granice">
+<h2>Границы модели</h2>
+<p class="oznaka">Модель, а не организм.</p>
+<p>Эта модель не описывает ни одно конкретное растение и не утверждает, что растения растут именно так. В ней нет клеток, тканей, света, воды или соседей: цепочка символов переписывается сама по себе, а черепаха лишь изображает ее. Нет ни случая, ни среды: одна и та же цепочка всегда дает одно и то же растение, и ни два настоящих растения одного вида не одинаковы. Числа шагов и углы выбраны так, чтобы картинка была читаемой, а не измеренной на живом материале. Форма, которую вы видите, — гипотеза о том, как малое правило может создать сложную картинку — ничто больше.</p>
+</section>
+<section id="izvori">
+<h2>Источники</h2>
+<ol>
+<li data-izvor="lindenmayer1968a">Lindenmayer, A. (1968). Mathematical models for cellular interactions in development I. Filaments with one-sided inputs. <i>Journal of Theoretical Biology 18(3): 280–299</i>. <a href="https://doi.org/10.1016/0022-5193(68)90079-9">doi:10.1016/0022-5193(68)90079-9</a></li>
+<li data-izvor="prusinkiewicz1990">Prusinkiewicz, P., Lindenmayer, A. (1990). The Algorithmic Beauty of Plants. <i>Springer, New York</i>. <a href="https://doi.org/10.1007/978-1-4613-8476-2">doi:10.1007/978-1-4613-8476-2</a></li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<footer class="podnozje"><span>Rast · атлас живых форм</span><span>Симуляция — гипотеза, а не организм.</span></footer>
+<script src="../../t.js"></script>
+<script src="prevod.js"></script>
+<script src="../../../izdanja/02-l-sistemi/model.js"></script>
+<script src="../../../zajednicko/okvir.js"></script>
+<script>RastOkvir.pokreni(RastModel);</script>
+<script src="../spisak.js"></script>
+<script src="../../../jezici.js"></script>
+<script src="../../../sajt/sajt.js"></script>
+</body>
+</html>

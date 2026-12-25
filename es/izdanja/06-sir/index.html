@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es" data-koren="../../../" data-strana="izdanja/06-sir/index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Epidemia: modelo SIR de Kermack y McKendrick · Rast</title>
+<link rel="stylesheet" href="../../../zajednicko/stil.css">
+<link rel="alternate" hreflang="sr-Latn" href="../../../izdanja/06-sir/index.html">
+<link rel="alternate" hreflang="en" href="../../../en/izdanja/06-sir/index.html">
+<link rel="alternate" hreflang="de" href="../../../de/izdanja/06-sir/index.html">
+<link rel="alternate" hreflang="fr" href="../../../fr/izdanja/06-sir/index.html">
+<link rel="alternate" hreflang="es" href="../../../es/izdanja/06-sir/index.html">
+<link rel="alternate" hreflang="ru" href="../../../ru/izdanja/06-sir/index.html">
+<link rel="stylesheet" href="../../../sajt/sajt.css">
+</head>
+<body>
+<header class="glava"><a href="../../index.html">Rast · atlas de formas vivas</a><span>Edición 06 · Crecimiento y poblaciones</span></header>
+<main class="izdanje">
+<h1>Epidemia: modelo SIR de Kermack y McKendrick</h1>
+<p class="uvod">Al abrir, ves el curso de la epidemia en el tiempo: tres curvas — susceptibles, infectados y recuperados — y una línea horizontal fina en 1/R<sub>0</sub> sobre la curva de susceptibles. Mueve β, γ, la proporción inicial de infectados, la proporción inicial de resistentes y la visualización, y observa cómo se desplazan las curvas y la línea del umbral.</p>
+<div class="radni">
+<div class="pano">
+<section id="prikaz" aria-label="Visualización del modelo"></section>
+<section id="kontrole" aria-label="Parámetros del modelo"></section>
+</div>
+<div class="tekst">
+<section id="objasnjenje">
+<h2>Cómo funciona el modelo</h2>
+<p>β es la tasa de contagio: determina qué tan fácilmente, al encontrarse un infectado y un susceptible, se transmite la infección. γ es la tasa de recuperación: la proporción de infectados que se recuperan por unidad de tiempo y pasan a recuperados, por lo que 1/γ es la duración promedio de la enfermedad. Los susceptibles desaparecen a razón de β·<i>s</i>·<i>i</i>, a los infectados se les añade esa misma cantidad y se les resta γ·<i>i</i>; los recuperados crecen exactamente en la cantidad en que los infectados desaparecen.</p>
+<p>Hay cada vez más infectados solo mientras β·<i>s</i> sea mayor que γ, porque entonces a cada infectado se le añaden más nuevos de los que se recuperan. Como el número reproductivo básico es R<sub>0</sub> = β/γ, esa condición es lo mismo que <i>s</i> sea mayor que 1/R<sub>0</sub>. Al principio es <i>s</i> = <i>s</i><sub>0</sub>, así que el umbral es R<sub>0</sub>·<i>s</i><sub>0</sub> = 1: por encima de él la epidemia crece, y por debajo de él hay cada vez menos infectados. A medida que la enfermedad avanza, hay cada vez menos susceptibles, así que β·<i>s</i> desciende hacia γ.</p>
+<p>El pico llega justo cuando <i>s</i> cae a 1/R<sub>0</sub>. Entonces es β·<i>s</i> = γ, por lo que d<i>i</i>/d<i>t</i> = 0 y la curva de infectados deja de crecer: antes de ese punto cada infectado contagia en promedio a más de uno nuevo, y después de él a menos de uno. Por eso la línea en 1/R<sub>0</sub> es una línea horizontal sobre la curva de susceptibles: en cuanto la curva la cruza, los infectados están en el pico.</p>
+<p>La epidemia se apaga aunque aún queden susceptibles porque entonces los infectados se recuperan más rápido de lo que encuentran nuevos susceptibles. Cada infectado contagia en promedio a menos de uno, así que hay cada vez menos, y la infección se apaga por sí sola. <a data-vidi="kermack1927" href="#izvori">Kermack y McKendrick (1927)</a> establecieron la teoría matemática de la propagación de la infección en una población cerrada y demostraron que una epidemia puede detenerse antes de que todos los susceptibles se infecten.</p>
+<p class="formula">d<i>s</i>/d<i>t</i> = −β·<i>s</i>·<i>i</i>, d<i>i</i>/d<i>t</i> = β·<i>s</i>·<i>i</i> − γ·<i>i</i>, d<i>r</i>/d<i>t</i> = γ·<i>i</i>; <i>s</i> + <i>i</i> + <i>r</i> = 1, R<sub>0</sub> = β/γ, y <i>s</i><sup>∞</sup> es la proporción de susceptibles al final.</p>
+</section>
+<section id="provera">
+<h2>Lo que se ha verificado</h2>
+<p>Estas afirmaciones las verifica la computadora sobre el núcleo del modelo en cada cambio del atlas:</p>
+<ul>
+<li>El número reproductivo básico es 2,5, y la derivada en el punto (0,9; 0,1) es (−0,045; 0,025; 0,02).</li>
+<li>La solución coincide con un cálculo independiente de Runge–Kutta de cuarto orden en 10⁻⁹; s + i + r = 1 en 10⁻¹²; s solo disminuye, r solo crece.</li>
+<li>El valor de s + i − ln(s)/R₀ no cambia a lo largo de la solución (10⁻⁸).</li>
+<li>El pico por fórmula coincide con el máximo en la solución (10⁻⁶).</li>
+<li>La proporción final de susceptibles resuelve su ecuación y coincide con el final de la solución larga (10⁻⁵); para R₀ = 2 se infecta alrededor del 79,7 % de la población.</li>
+<li>Por debajo del umbral (R₀·s₀ &lt; 1) solo hay cada vez menos infectados.</li>
+</ul>
+</section>
+<section id="granice">
+<h2>Límites del modelo</h2>
+<p class="oznaka">Modelo, no organismo.</p>
+<p>En él todos se encuentran con todos por igual, así que nadie está más cerca ni más lejos del contagio. No hay nacimientos, muertes ni pérdida de inmunidad: la población está cerrada, y los recuperados permanecen recuperados para siempre. Los números son proporciones sin azar, así que el modelo no conoce la extinción de la infección en un grupo pequeño, donde el azar decide. Esto no es un pronóstico de ninguna enfermedad real, sino un cálculo de lo que se deriva de tres supuestos simples.</p>
+</section>
+<section id="izvori">
+<h2>Fuentes</h2>
+<ol>
+<li data-izvor="kermack1927">Kermack, W. O., McKendrick, A. G. (1927). A contribution to the mathematical theory of epidemics. <i>Proceedings of the Royal Society of London. Series A 115(772): 700–721</i>. <a href="https://doi.org/10.1098/rspa.1927.0118">doi:10.1098/rspa.1927.0118</a></li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<footer class="podnozje"><span>Rast · atlas de formas vivas</span><span>La simulación es una hipótesis, no un organismo.</span></footer>
+<script src="../../t.js"></script>
+<script src="prevod.js"></script>
+<script src="../../../izdanja/06-sir/model.js"></script>
+<script src="../../../zajednicko/okvir.js"></script>
+<script>RastOkvir.pokreni(RastModel);</script>
+<script src="../spisak.js"></script>
+<script src="../../../jezici.js"></script>
+<script src="../../../sajt/sajt.js"></script>
+</body>
+</html>

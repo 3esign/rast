@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es" data-koren="../../../" data-strana="izdanja/04-murray/index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ley de Murray: cómo se ramifica un vaso sanguíneo · Rast</title>
+<link rel="stylesheet" href="../../../zajednicko/stil.css">
+<link rel="alternate" hreflang="sr-Latn" href="../../../izdanja/04-murray/index.html">
+<link rel="alternate" hreflang="en" href="../../../en/izdanja/04-murray/index.html">
+<link rel="alternate" hreflang="de" href="../../../de/izdanja/04-murray/index.html">
+<link rel="alternate" hreflang="fr" href="../../../fr/izdanja/04-murray/index.html">
+<link rel="alternate" hreflang="es" href="../../../es/izdanja/04-murray/index.html">
+<link rel="alternate" hreflang="ru" href="../../../ru/izdanja/04-murray/index.html">
+<link rel="stylesheet" href="../../../sajt/sajt.css">
+</head>
+<body>
+<header class="glava"><a href="../../index.html">Rast · atlas de formas vivas</a><span>Edición 04 · Formas</span></header>
+<main class="izdanje">
+<h1>Ley de Murray: cómo se ramifica un vaso sanguíneo</h1>
+<p class="uvod">Un vaso sanguíneo se ramifica en dos ramas, y los radios y los ángulos no son arbitrarios: una ley los determina. Mueve la relación entre la rama fina y la gruesa, la profundidad y la longitud, y observa cómo cambia el árbol.</p>
+<div class="radni">
+<div class="pano">
+<section id="prikaz" aria-label="Vista del modelo"></section>
+<section id="kontrole" aria-label="Parámetros del modelo"></section>
+</div>
+<div class="tekst">
+<section id="objasnjenje">
+<h2>Cómo funciona el modelo</h2>
+<p>Un vaso sanguíneo que se ramifica no se divide al azar. <a data-vidi="murray1926a" href="#izvori">Murray (1926)</a> derivó, a partir del principio de mínimo trabajo, que suma el trabajo necesario para impulsar la sangre a través del vaso y el costo de mantener la sangre misma, que el flujo es proporcional al cubo del radio. De ello se desprende la ley de ramificación: el cubo del radio del vaso antes de la ramificación es igual a la suma de los cubos de los radios de las dos ramas. <a data-vidi="murray1926b" href="#izvori">Murray (1926)</a> aplicó el mismo principio al ángulo de ramificación de las arterias.</p>
+<p>Un vaso no puede ser ni demasiado ancho ni demasiado estrecho. Un vaso demasiado ancho requiere mucha sangre para su mantenimiento, y uno demasiado estrecho consume mucho trabajo para impulsar la sangre. Esos dos costos tiran en direcciones opuestas, por lo que el vaso que no es ni demasiado ancho ni demasiado estrecho es el que satisface la ley.</p>
+<p>En el modelo, la relación entre la rama fina y la gruesa es <i>relación</i> = <i>r</i><sub>2</sub>/<i>r</i><sub>1</sub>. La rama gruesa tiene radio <i>r</i><sub>1</sub> = <i>r</i><sub>0</sub> / (1 + <i>relación</i><sup>3</sup>)<sup>1/3</sup>, y la fina <i>r</i><sub>2</sub> = <i>relación</i> · <i>r</i><sub>1</sub>. Los ángulos de desviación respecto a la dirección del padre se calculan a partir de cuartas potencias de los radios: cos θ<sub>1</sub> = (<i>r</i><sub>0</sub><sup>4</sup> + <i>r</i><sub>1</sub><sup>4</sup> − <i>r</i><sub>2</sub><sup>4</sup>) / (2 · <i>r</i><sub>0</sub><sup>2</sup> · <i>r</i><sub>1</sub><sup>2</sup>), y para θ<sub>2</sub> se intercambian los papeles de las dos ramas. Cada segmento tiene longitud <i>longitud</i> · <i>r</i>; la rama gruesa se desvía hacia un lado y la fina hacia el otro, y el lado de la rama gruesa cambia alternativamente por nivel.</p>
+<p>Cuando una rama es muy fina, en ella va poca sangre, por lo que la rama gruesa continúa casi en la dirección del padre, y la fina se va casi en ángulo recto: con una relación de 0,02, la rama fina se va con un ángulo entre 85° y 90°, y la gruesa se desvía menos de 1°. Cuando mueves la relación hacia 1, el árbol se vuelve simétrico y ambas ramas se desvían unos 37,47°. Cada nivel siguiente tiene el doble de segmentos, y la suma de los cubos de los radios en cada nivel sigue siendo 1. La vista "Una ramificación ampliada" muestra solo un nudo, con una línea discontinua de la dirección del padre y arcos de ambos ángulos.</p>
+<p class="formula"><i>r</i><sub>0</sub><sup>3</sup> = <i>r</i><sub>1</sub><sup>3</sup> + <i>r</i><sub>2</sub><sup>3</sup></p>
+</section>
+<section id="provera">
+<h2>Qué se ha verificado</h2>
+<p>El ordenador verifica estas afirmaciones sobre el núcleo del modelo en cada cambio del atlas:</p>
+<ul>
+<li>Para las relaciones 1, 0,8, 0,5, 0,2 y 0,05 se cumple <i>r</i><sub>1</sub><sup>3</sup> + <i>r</i><sub>2</sub><sup>3</sup> = <i>r</i><sub>0</sub><sup>3</sup> y <i>r</i><sub>2</sub>/<i>r</i><sub>1</sub> = relación.</li>
+<li>Con relación 1, cada rama se desvía por arccos(2<sup>−1/3</sup>) ≈ 37,47°.</li>
+<li>Equilibrio en cada nudo (por ejemplo, para relación 0,7): <i>r</i><sub>1</sub><sup>2</sup> · cos θ<sub>1</sub> + <i>r</i><sub>2</sub><sup>2</sup> · cos θ<sub>2</sub> = <i>r</i><sub>0</sub><sup>2</sup> y <i>r</i><sub>1</sub><sup>2</sup> · sin θ<sub>1</sub> = <i>r</i><sub>2</sub><sup>2</sup> · sin θ<sub>2</sub>.</li>
+<li>Para relación 0,02, la rama fina se va con un ángulo entre 85° y 90°, y la gruesa se desvía menos de 1°.</li>
+<li>Un árbol con relación 0,7 y profundidad 5 tiene 63 segmentos; la suma de los cubos de los radios en cada nivel es 1, y cada nudo tiene exactamente dos hijos que comienzan en el extremo del padre.</li>
+</ul>
+</section>
+<section id="granice">
+<h2>Límites del modelo</h2>
+<p class="oznaka">Modelo, no organismo.</p>
+<p>La ley asume un flujo estable y estratificado a través de tubos rígidos. Los vasos reales se desvían de ello, por lo que sus radios y ángulos difieren de los calculados. La longitud del segmento proporcional al radio, la misma relación en cada nudo y el dibujo en el plano son opciones de esta vista, no de Murray. Las ramas del árbol dibujado pueden superponerse. El modelo no describe el crecimiento, sino solo la geometría de una ramificación, y no determina la forma de ningún órgano real.</p>
+</section>
+<section id="izvori">
+<h2>Fuentes</h2>
+<ol>
+<li data-izvor="murray1926a">Murray, C. D. (1926). The Physiological Principle of Minimum Work. <i>Proceedings of the National Academy of Sciences 12(3): 207–214</i>. <a href="https://doi.org/10.1073/pnas.12.3.207">doi:10.1073/pnas.12.3.207</a></li>
+<li data-izvor="murray1926b">Murray, C. D. (1926). The Physiological Principle of Minimum Work Applied to the Angle of Branching of Arteries. <i>Journal of General Physiology 9(6): 835–841</i>. <a href="https://doi.org/10.1085/jgp.9.6.835">doi:10.1085/jgp.9.6.835</a></li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<footer class="podnozje"><span>Rast · atlas de formas vivas</span><span>La simulación es una hipótesis, no un organismo.</span></footer>
+<script src="../../t.js"></script>
+<script src="prevod.js"></script>
+<script src="../../../izdanja/04-murray/model.js"></script>
+<script src="../../../zajednicko/okvir.js"></script>
+<script>RastOkvir.pokreni(RastModel);</script>
+<script src="../spisak.js"></script>
+<script src="../../../jezici.js"></script>
+<script src="../../../sajt/sajt.js"></script>
+</body>
+</html>

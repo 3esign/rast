@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fr" data-koren="../../../" data-strana="izdanja/13-voronoj/index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cellules de Voronoi : un espace divisé par la proximité · Rast</title>
+<link rel="stylesheet" href="../../../zajednicko/stil.css">
+<link rel="alternate" hreflang="sr-Latn" href="../../../izdanja/13-voronoj/index.html">
+<link rel="alternate" hreflang="en" href="../../../en/izdanja/13-voronoj/index.html">
+<link rel="alternate" hreflang="de" href="../../../de/izdanja/13-voronoj/index.html">
+<link rel="alternate" hreflang="fr" href="../../../fr/izdanja/13-voronoj/index.html">
+<link rel="alternate" hreflang="es" href="../../../es/izdanja/13-voronoj/index.html">
+<link rel="alternate" hreflang="ru" href="../../../ru/izdanja/13-voronoj/index.html">
+<link rel="stylesheet" href="../../../sajt/sajt.css">
+</head>
+<body>
+<header class="glava"><a href="../../index.html">Rast · atlas des formes vivantes</a><span>Édition 13 · Formes</span></header>
+<main class="izdanje">
+<h1>Cellules de Voronoi : un espace divisé par la proximité</h1>
+<p class="uvod">Un rectangle 16 × 10 est découpé en 24 cellules : chaque point appartient au site qui lui est le plus proche, et la couleur de la cellule suit le nombre de ses côtés. Déplacez le nombre de sites, la semence ou le nombre de pas de Lloyd, ou choisissez l'affichage des chemins.</p>
+<div class="radni">
+<div class="pano">
+<section id="prikaz" aria-label="Affichage du modèle"></section>
+<section id="kontrole" aria-label="Paramètres du modèle"></section>
+</div>
+<div class="tekst">
+<section id="objasnjenje">
+<h2>Comment le modèle fonctionne</h2>
+<p>Chaque site <i>s</i><sub>i</sub> reçoit sa propre cellule : tous les points <i>q</i> qui lui sont plus proches qu'à tout autre site. <a data-vidi="honda1978" href="#izvori">Honda (1978)</a> a décrit les motifs cellulaires bidimensionnels par les domaines de Dirichlet, c'est-à-dire la partition de Voronoï du plan, et les a comparées à un tissu.</p>
+<p>La règle est le point le plus proche. La condition « plus proche du site <i>i</i> que du site <i>j</i> » est un demi-espace, donc la cellule est l'intersection de demi-espaces et du rectangle. Ainsi chaque cellule est convexe. Les cellules se touchent seulement par leurs arêtes et ne se chevauchent pas, et chaque point du rectangle appartient à exactement une cellule, donc la somme des surfaces donne <i>w</i>·<i>h</i>.</p>
+<p>Le pas de Lloyd déplace chaque site vers le centre de gravité de sa cellule. L'énergie est la somme des intégrales du carré de la distance sur les cellules, et le centre de gravité est le point qui rend cet intégral minimal sur sa cellule. Donc l'énergie ne croît pas au pas, et les cellules deviennent plus uniformes. Le pas ne promet pas de cellules hexagonales.</p>
+<p>Le nombre de sites <i>n</i> modifie la densité des cellules : la surface moyenne est <i>w</i>·<i>h</i>/<i>n</i>. La semence modifie l'arrangement initial des sites. À chaque pas de Lloyd, les sites se dirigent vers les centres de leurs cellules et l'énergie diminue, et l'affichage des chemins montre d'où chaque site est parti et où il s'est arrêté.</p>
+<p class="formula">(<i>s</i><sub>j</sub> − <i>s</i><sub>i</sub>)·<i>q</i> ≤ (|<i>s</i><sub>j</sub>|<sup>2</sup> − |<i>s</i><sub>i</sub>|<sup>2</sup>)/2; &nbsp; <i>E</i> = Σ<sub>i</sub> ∫ |<i>q</i> − <i>s</i><sub>i</sub>|<sup>2</sup> d<i>A</i></p>
+</section>
+<section id="provera">
+<h2>Ce qui est vérifié</h2>
+<p>Ces affirmations, l'ordinateur les vérifie sur le cœur du modèle à chaque modification de l'atlas :</p>
+<ul>
+<li>Pour <i>w</i> = 16, <i>h</i> = 10 et <i>n</i> = 1, 2, 7, 25, 40, la somme des surfaces des cellules est égale à <i>w</i>·<i>h</i> (1e-9) ; les cellules sont orientées dans le sens contraire des aiguilles d'une montre et convexes, chacune contient son site, les sommets sont dans le rectangle, et aucun sommet n'est plus proche d'un site étranger (1e-9).</li>
+<li>Pour <i>n</i> = 1, 2, 9, 18, les sommets des cellules sont identiques à un dénombrement indépendant de l'intersection des médiatrices (1e-6).</li>
+<li>Un seul site au centre donne une énergie <i>w</i>·<i>h</i>·(<i>w</i><sup>2</sup> + <i>h</i><sup>2</sup>)/12 = 4746,67, hors du centre ajoute <i>w</i>·<i>h</i>·(écart au centre)<sup>2</sup>, et les sites (4, 5) et (12, 5) donnent 2186,67 (1e-9).</li>
+<li>En six pas de Lloyd, l'énergie ne croît pas, le premier pas la diminue strictement, et les sites restent dans le rectangle ; les sites aux centres des quatre quadrants égaux sont au repos (1e-9).</li>
+</ul>
+</section>
+<section id="granice">
+<h2>Limites du modèle</h2>
+<p class="oznaka">Un modèle, pas un organisme.</p>
+<p>Les sites sont aléatoires, mais à partir d'un seul générateur : il n'y a pas d'autre source d'aléatoire. La partition se fait par distance ordinaire dans le rectangle 16 × 10, donc la forme du cadre influence les cellules près des bords. Le pas de Lloyd ne promet pas de cellules hexagonales : le nombre de côtés dépend de l'arrangement des sites. Un tissu croît et se divise, et ce modèle est une partition calme : les cellules ne se divisent pas, ne croissent pas et ne meurent pas.</p>
+</section>
+<section id="izvori">
+<h2>Sources</h2>
+<ol>
+<li data-izvor="honda1978">Honda, H. (1978). Description of cellular patterns by Dirichlet domains: The two-dimensional case. <i>Journal of Theoretical Biology 72(3): 523–543</i>. <a href="https://doi.org/10.1016/0022-5193(78)90315-6">doi:10.1016/0022-5193(78)90315-6</a></li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<footer class="podnozje"><span>Rast · atlas des formes vivantes</span><span>La simulation est une hypothèse, pas un organisme.</span></footer>
+<script src="../../t.js"></script>
+<script src="prevod.js"></script>
+<script src="../../../izdanja/13-voronoj/model.js"></script>
+<script src="../../../zajednicko/okvir.js"></script>
+<script>RastOkvir.pokreni(RastModel);</script>
+<script src="../spisak.js"></script>
+<script src="../../../jezici.js"></script>
+<script src="../../../sajt/sajt.js"></script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fr" data-koren="../../../" data-strana="izdanja/07-tjuring/index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les motifs de Turing : réaction et diffusion · Rast</title>
+<link rel="stylesheet" href="../../../zajednicko/stil.css">
+<link rel="alternate" hreflang="sr-Latn" href="../../../izdanja/07-tjuring/index.html">
+<link rel="alternate" hreflang="en" href="../../../en/izdanja/07-tjuring/index.html">
+<link rel="alternate" hreflang="de" href="../../../de/izdanja/07-tjuring/index.html">
+<link rel="alternate" hreflang="fr" href="../../../fr/izdanja/07-tjuring/index.html">
+<link rel="alternate" hreflang="es" href="../../../es/izdanja/07-tjuring/index.html">
+<link rel="alternate" hreflang="ru" href="../../../ru/izdanja/07-tjuring/index.html">
+<link rel="stylesheet" href="../../../sajt/sajt.css">
+</head>
+<body>
+<header class="glava"><a href="../../index.html">Rast · atlas des formes vivantes</a><span>Édition 07 · Motifs</span></header>
+<main class="izdanje">
+<h1>Les motifs de Turing : réaction et diffusion</h1>
+<p class="uvod">À l’ouverture, vous voyez le motif du champ <i>u</i> sur une grille de 40 × 40 : des cases claires et sombres disposées en taches. Modifiez a, b, le rapport de diffusion d, la taille de la grille et l’affichage, et regardez le motif se resserrer, grossir ou disparaître.</p>
+<div class="radni">
+<div class="pano">
+<section id="prikaz" aria-label="Affichage du modèle"></section>
+<section id="kontrole" aria-label="Paramètres du modèle"></section>
+</div>
+<div class="tekst">
+<section id="objasnjenje">
+<h2>Comment fonctionne le modèle</h2>
+<p>Deux substances, <i>u</i> et <i>v</i>, vivent sur le plan. La réaction les crée et les consomme, la diffusion les répand : la substance <i>v</i> se répand <i>d</i> fois plus vite que <i>u</i>. <a data-vidi="turing1952" href="#izvori">Turing (1952)</a> a montré que deux substances qui réagissent et se répandent à des vitesses différentes peuvent, à partir d’un état presque uniforme, former d’elles-mêmes un motif régulier, et il a proposé ce mécanisme comme base de l’apparition des formes au cours du développement. <a data-vidi="schnakenberg1979" href="#izvori">Schnakenberg (1979)</a> a étudié des réactions chimiques simples à deux substances, et la réaction de ce modèle porte son nom.</p>
+<p>Pourquoi la diffusion, qui d’ordinaire égalise tout, crée-t-elle ici un motif ? Parce qu’elle n’égalise pas les deux substances de la même façon. Là où il y a un peu plus de <i>u</i>, la réaction en crée encore davantage et consomme <i>v</i> au passage. Sans diffusion, cette amplification s’éteint d’elle-même avec les valeurs par défaut de <i>a</i> et <i>b</i> : <i>v</i> s’épuise à cet endroit et le champ revient à l’équilibre. Quand <i>v</i> se répand beaucoup plus vite que <i>u</i>, du <i>v</i> nouveau afflue sans cesse des alentours, si bien que le pic de <i>u</i> continue de croître, tandis que les alentours se vident de <i>v</i> et que <i>u</i> y diminue. Ainsi naissent un pic et un creux autour de lui.</p>
+<p>Le seuil est <i>d</i><sub>c</sub> : le plus petit rapport de diffusion pour lequel une onde croît. Sous le seuil, chaque onde s’atténue et le champ reste presque uniforme ; au-dessus, les ondes croissent jusqu’à ce que la non-linéarité de la réaction les arrête. Le motif a sa propre longueur d’onde parce que la vitesse de croissance dépend du nombre d’onde <i>k</i> : l’onde proche de <i>k</i><sub>max</sub> croît le plus vite, et sa longueur 2π/<i>k</i><sub>max</sub> s’impose à tout le reste. Plus <i>d</i> est grand, plus <i>k</i><sub>max</sub> est petit, et plus le motif est grossier. Quand vous faites passer <i>d</i> sous le seuil, le motif disparaît et le champ revient à l’équilibre ; quand vous le ramenez au-dessus, le même motif réapparaît, car la perturbation initiale part toujours du même endroit.</p>
+<p class="formula">∂<i>u</i>/∂<i>t</i> = <i>a</i> − <i>u</i> + <i>u</i>²·<i>v</i> + ∇²<i>u</i>, ∂<i>v</i>/∂<i>t</i> = <i>b</i> − <i>u</i>²·<i>v</i> + <i>d</i>·∇²<i>v</i> ; équilibre <i>u</i>* = <i>a</i> + <i>b</i>, <i>v</i>* = <i>b</i>/(<i>a</i> + <i>b</i>)².</p>
+</section>
+<section id="provera">
+<h2>Ce qui est vérifié</h2>
+<p>L’ordinateur vérifie ces affirmations sur le noyau du modèle à chaque modification de l’atlas :</p>
+<ul>
+<li>L’équilibre est (1 ; 0,9) et les réactions y sont au repos ; la jacobienne concorde avec la dérivée numérique.</li>
+<li>rast par définition pour plusieurs k et d ; sans diffusion, l’équilibre est stable ; d = 1 ne crée pas de motif, d = 10 en crée un ; le seuil est d_c ≈ 8,57.</li>
+<li>korak et simuliraj concordent avec un calcul indépendant à 10⁻¹² près ; l’équilibre uniforme reste uniforme ; un départ décalé donne un motif décalé d’autant.</li>
+<li>Dans la phase linéaire, l’amplitude de l’onde croît à la vitesse donnée par rast (à 2 % près).</li>
+</ul>
+</section>
+<section id="granice">
+<h2>Limites du modèle</h2>
+<p class="oznaka">Un modèle, pas un organisme.</p>
+<p>C’est une chimie-jouet sans dimension, et non la chimie connue d’un animal. La grille est petite et ses bords sont périodiques, si bien que le motif se prolonge en lui-même. Le motif final dépend de la perturbation initiale : un autre départ donnerait une autre disposition des taches. Que le motif ressemble à un pelage ne prouve pas que le pelage se forme ainsi. Le seuil <i>d</i><sub>c</sub> et les phrases sur les ondes qui s’atténuent ne valent que tant que l’équilibre sans diffusion est stable. Quand <i>b</i> − <i>a</i> est supérieur à (<i>a</i> + <i>b</i>)³, par exemple pour <i>a</i> = 0,02 et <i>b</i> = 0,5, l’équilibre est instable même sans diffusion : le champ ne se stabilise alors même pas pour <i>d</i> = 1, il oscille tout entier, et le seuil lu ne décrit pas ce que l’on voit.</p>
+</section>
+<section id="izvori">
+<h2>Sources</h2>
+<ol>
+<li data-izvor="turing1952">Turing, A. M. (1952). The chemical basis of morphogenesis. <i>Philosophical Transactions of the Royal Society of London. Series B 237(641): 37–72</i>. <a href="https://doi.org/10.1098/rstb.1952.0012">doi:10.1098/rstb.1952.0012</a></li>
+<li data-izvor="schnakenberg1979">Schnakenberg, J. (1979). Simple chemical reaction systems with limit cycle behaviour. <i>Journal of Theoretical Biology 81(3): 389–400</i>. <a href="https://doi.org/10.1016/0022-5193(79)90042-0">doi:10.1016/0022-5193(79)90042-0</a></li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<footer class="podnozje"><span>Rast · atlas des formes vivantes</span><span>La simulation est une hypothèse, pas un organisme.</span></footer>
+<script src="../../t.js"></script>
+<script src="prevod.js"></script>
+<script src="../../../izdanja/07-tjuring/model.js"></script>
+<script src="../../../zajednicko/okvir.js"></script>
+<script>RastOkvir.pokreni(RastModel);</script>
+<script src="../spisak.js"></script>
+<script src="../../../jezici.js"></script>
+<script src="../../../sajt/sajt.js"></script>
+</body>
+</html>

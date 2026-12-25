@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es" data-koren="../../../" data-strana="izdanja/18-poravnanje-nizova/index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alineamiento de secuencias: qué tan parecidas son dos secuencias · Rast</title>
+<link rel="stylesheet" href="../../../zajednicko/stil.css">
+<link rel="alternate" hreflang="sr-Latn" href="../../../izdanja/18-poravnanje-nizova/index.html">
+<link rel="alternate" hreflang="en" href="../../../en/izdanja/18-poravnanje-nizova/index.html">
+<link rel="alternate" hreflang="de" href="../../../de/izdanja/18-poravnanje-nizova/index.html">
+<link rel="alternate" hreflang="fr" href="../../../fr/izdanja/18-poravnanje-nizova/index.html">
+<link rel="alternate" hreflang="es" href="../../../es/izdanja/18-poravnanje-nizova/index.html">
+<link rel="alternate" hreflang="ru" href="../../../ru/izdanja/18-poravnanje-nizova/index.html">
+<link rel="stylesheet" href="../../../sajt/sajt.css">
+</head>
+<body>
+<header class="glava"><a href="../../index.html">Rast · atlas de formas vivas</a><span>Edición 18 · Código de la vida</span></header>
+<main class="izdanje">
+<h1>Alineamiento de secuencias: qué tan parecidas son dos secuencias</h1>
+<p class="uvod">Ves una matriz de puntuaciones para las secuencias GCATGCG y GATTACA: las letras están en el borde superior y el izquierdo, y el camino de regreso va desde la celda inferior derecha hasta la superior izquierda. Elija un par de secuencias, mueva m, x y g o cambie a la vista de alineación.</p>
+<div class="radni">
+<div class="pano">
+<section id="prikaz" aria-label="Vista del modelo"></section>
+<section id="kontrole" aria-label="Parámetros del modelo"></section>
+</div>
+<div class="tekst">
+<section id="objasnjenje">
+<h2>Cómo funciona el modelo</h2>
+<p>La alineación escribe dos secuencias una debajo de la otra, en columnas. En cada columna está una letra de la secuencia a sobre una letra de la secuencia b, o una letra sobre un espacio. El espacio se escribe con un guion. Dos espacios nunca están uno sobre el otro. Cada columna tiene puntos: coincidencia m, discrepancia x, columna con espacio g. La puntuación de la alineación es la suma de los puntos de todas las columnas.</p>
+<p>La puntuación se construye por prefijos. <a data-vidi="needleman1970" href="#izvori">Needleman y Wunsch (1970)</a> introdujeron la alineación de dos secuencias con programación dinámica con recompensa por coincidencia y penalización por espacio. La celda F[i][j] guarda la mejor puntuación de las primeras i letras de la secuencia a y las primeras j letras de la secuencia b. Cada alineación de esos prefijos termina con una de las tres últimas columnas: una letra sobre una letra, una letra de la secuencia a sobre un espacio o un espacio sobre una letra de la secuencia b. Por lo tanto, basta con conocer las mejores puntuaciones de tres prefijos más pequeños y tomar el mayor de las tres sumas. La primera fila y la primera columna tienen solo espacios, por lo que F[i][0] = i·g, y F[0][j] = j·g.</p>
+<p>Un camino a través de la matriz es una alineación. El regreso comienza en la celda (|a|, |b|) y vuelve hasta (0, 0). Un paso diagonal une la letra a<sub>i</sub> con la letra b<sub>j</sub>. Un paso hacia arriba coloca a<sub>i</sub> sobre un espacio. Un paso hacia la izquierda coloca un espacio sobre b<sub>j</sub>. Cada paso es una columna, por lo que la secuencia de pasos es el registro completo de la alineación. La suma de los puntos de esas columnas es igual al valor en la última celda.</p>
+<p>Los parámetros m, x y g cambian la forma de la mejor alineación. Un m mayor recompensa más cada coincidencia. x penaliza la discrepancia, y g cada columna con espacio. Una discrepancia siempre puede reemplazarse por dos columnas con espacio. Por eso, cuando <i>x</i> es menor que 2·<i>g</i>, la mejor alineación no tiene ninguna discrepancia, y cuando <i>x</i> es mayor que 2·<i>g</i>, la discrepancia es más barata que ese reemplazo. En la vista de la matriz lo ves como un cambio de tono de las celdas y un camino diferente.</p>
+<p>La misma mejor puntuación puede ser dada por varias alineaciones. La regla de regreso elige una: en la celda (i, j) primero verifica la diagonal, luego la letra a<sub>i</sub> sobre un espacio, y luego un espacio sobre b<sub>j</sub>. El número de alineaciones igualmente buenas está impreso debajo de la imagen. Si m = 0, x = −1 y g = −1, la puntuación es el valor negativo de la distancia de Levenshtein.</p>
+<p class="formula"><i>F</i><sub><i>i</i>,<i>j</i></sub> = el mayor de <i>F</i><sub><i>i</i>−1,<i>j</i>−1</sub> + <i>s</i>, <i>F</i><sub><i>i</i>−1,<i>j</i></sub> + <i>g</i>, <i>F</i><sub><i>i</i>,<i>j</i>−1</sub> + <i>g</i>, donde <i>s</i> = <i>m</i> para letras iguales, de lo contrario <i>x</i>.</p>
+</section>
+<section id="provera">
+<h2>Lo que se ha verificado</h2>
+<p>Estas afirmaciones las verifica la computadora sobre el núcleo del modelo en cada cambio del atlas:</p>
+<ul>
+<li>Las secuencias GCATGCG y GATTACA con m = 1, x = −1, g = −1 dan una puntuación de 0.</li>
+<li>La misma secuencia de 4 letras con m = 2 da una puntuación de 8, y con una secuencia vacía la puntuación es |secuencia|·g.</li>
+<li>Para las secuencias AC y AGC con m = 1, x = −1, g = −1 la alineación es A-C sobre AGC, y AAA y AA dan AAA sobre -AA.</li>
+<li>Para (m, x, g) = (0, 0, 0) el número de alineaciones óptimas es 25 para longitudes 3 y 2, y 13 para longitudes 2 y 2.</li>
+<li>Para m = 0, x = −1, g = −1 la puntuación negativa es la distancia de Levenshtein.</li>
+<li>La identidad de la alineación AC-T sobre ACGT es 0,75, y de AC sobre AG es 0,5.</li>
+</ul>
+</section>
+<section id="granice">
+<h2>Límites del modelo</h2>
+<p class="oznaka">El modelo, no el organismo.</p>
+<p>Se alinean secuencias completas, de la primera a la última letra, no sus partes. La penalización por espacio es la misma en cada columna, por lo que una larga cadena de espacios no es más costosa que una corta. Los puntos m, x y g son una elección de quien calcula, no una medición de la similitud de las moléculas. La identidad depende de la alineación que la regla de regreso haya elegido: otra alineación igualmente buena puede tener una proporción diferente de coincidencias.</p>
+</section>
+<section id="izvori">
+<h2>Fuentes</h2>
+<ol>
+<li data-izvor="needleman1970">Needleman, S. B., Wunsch, C. D. (1970). A general method applicable to the search for similarities in the amino acid sequence of two proteins. <i>Journal of Molecular Biology 48(3): 443–453</i>. <a href="https://doi.org/10.1016/0022-2836(70)90057-4">doi:10.1016/0022-2836(70)90057-4</a></li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<footer class="podnozje"><span>Rast · atlas de formas vivas</span><span>La simulación es una hipótesis, no un organismo.</span></footer>
+<script src="../../t.js"></script>
+<script src="prevod.js"></script>
+<script src="../../../izdanja/18-poravnanje-nizova/model.js"></script>
+<script src="../../../zajednicko/okvir.js"></script>
+<script>RastOkvir.pokreni(RastModel);</script>
+<script src="../spisak.js"></script>
+<script src="../../../jezici.js"></script>
+<script src="../../../sajt/sajt.js"></script>
+</body>
+</html>

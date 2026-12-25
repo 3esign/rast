@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="de" data-koren="../../../" data-strana="izdanja/23-sluzava-plesan/index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Netz des Schleimpilzes: Röhren werden dicker, wo mehr fließt · Rast</title>
+<link rel="stylesheet" href="../../../zajednicko/stil.css">
+<link rel="alternate" hreflang="sr-Latn" href="../../../izdanja/23-sluzava-plesan/index.html">
+<link rel="alternate" hreflang="en" href="../../../en/izdanja/23-sluzava-plesan/index.html">
+<link rel="alternate" hreflang="de" href="../../../de/izdanja/23-sluzava-plesan/index.html">
+<link rel="alternate" hreflang="fr" href="../../../fr/izdanja/23-sluzava-plesan/index.html">
+<link rel="alternate" hreflang="es" href="../../../es/izdanja/23-sluzava-plesan/index.html">
+<link rel="alternate" hreflang="ru" href="../../../ru/izdanja/23-sluzava-plesan/index.html">
+<link rel="stylesheet" href="../../../sajt/sajt.css">
+</head>
+<body>
+<header class="glava"><a href="../../index.html">Rast · atlas lebendiger Formen</a><span>Ausgabe 23 · Kollektive</span></header>
+<main class="izdanje">
+<h1>Netz des Schleimpilzes: Röhren werden dicker, wo mehr fließt</h1>
+<p class="uvod">Vor dir liegt ein Netzwerk mit 11 × 11 Knoten. Dünne blasse Linien sind alle Rohre, und die dicken ockerfarbenen Rohre sind die, durch die noch genug fließt. Rötliche Kreise sind Nahrungsquellen. Verschiebe die Netzwerkgröße, die Anzahl der Nahrungsquellen, die Anzahl der Schritte und den Exponent γ, und sieh, welche Rohre übrig bleiben.</p>
+<div class="radni">
+<div class="pano">
+<section id="prikaz" aria-label="Modellanzeige"></section>
+<section id="kontrole" aria-label="Modellparameter"></section>
+</div>
+<div class="tekst">
+<section id="objasnjenje">
+<h2>Wie das Modell funktioniert</h2>
+<p>Das Netzwerk des Schleimpilzes ist ein Graph. Knoten sind Punkte, und Kanten sind Rohre zwischen ihnen. <a data-vidi="tero2010" href="#izvori">Tero und Mitarbeiter (2010)</a> beschrieben ein Modell, bei dem sich die Rohre des Plasmodiums dort verdicken, wo der Fluss groß ist, und dort dünner werden, wo er klein ist, sodass das Netzwerk die Nahrungsquellen verbindet.</p>
+<p>Jedes Rohr hat eine Länge <i>L</i> und eine Leitfähigkeit <i>D</i>. Ein dickes Rohr hat eine größere Leitfähigkeit. Der Druck <i>p</i> an einem Knoten bestimmt den Fluss: Durch ein Rohr fließt die Leitfähigkeit mal der Druckdifferenz an seinen Enden, geteilt durch die Rohrlänge. Strom 1 fließt in die Quelle ein und aus dem Senke heraus. An jedem Knoten muss die Summe der Flüsse durch seine Rohre null sein, außer an der Quelle und der Senke. Daher sind die Drücke die Lösung eines linearen Systems: Jede Gleichung ist linear in den unbekannten Drücken, und der Druck der Senke ist 0. Das Modell löst es mit der Gauß-Elimination.</p>
+<p>Nach jedem Schritt wird die Leitfähigkeit angepasst. Ein Rohr, durch das viel fließt, wird dick, und ein Rohr, durch das wenig fließt, wird dünner bis zur kleinsten Leitfähigkeit. So bleiben aus dem Anfangsnetzwerk, in dem alle Rohre die Leitfähigkeit 1 haben, die Rohre übrig, die die Nahrungsquellen verbinden. Quelle und Senke wechseln sich ab: In jedem Schritt fließt Strom in eine Nahrungsquelle ein und aus der nächsten im Kreis heraus. Daher ist jede Nahrungsquelle sowohl in der Rolle der Quelle als auch in der Rolle der Senke.</p>
+<p>Verschiebe die Parameter und sieh. Ein kleinerer Exponent γ bewahrt mehr Rohre, und ein größer löscht sie; über etwa 1,3 nimmt die Anzahl der lebenden Rohre nicht mehr regelmäßig ab. Mit mehr Schritten wird das Netzwerk zuerst stark ausgedünnt, und dann können Nahrungsquellen vorübergehend unverbunden bleiben, und danach wird es teilweise wiederhergestellt und stabilisiert. Mit mehr Nahrungsquellen bleiben gewöhnlich mehr Rohre übrig, aber nicht immer: Bei größerem γ können fünf Quellen weniger Rohre übrig lassen als vier. Wenn du das Netzwerk verkleinerst, gelten dieselben Regeln für eine kleinere Anzahl von Knoten.</p>
+<p class="formula"><i>Q</i> = <i>D</i> · (<i>p</i><sub>a</sub> − <i>p</i><sub>b</sub>) / <i>L</i>, und dann <i>D</i>′ = max(1e-6, <i>D</i> + <i>dt</i> · (|<i>Q</i>|<sup>γ</sup> − <i>D</i>))</p>
+</section>
+<section id="provera">
+<h2>Was geprüft wurde</h2>
+<p>Diese Behauptungen prüft der Computer anhand des Modellkerns bei jeder Änderung des Atlas:</p>
+<ul>
+<li>Ein Rohr der Länge 2 und Leitfähigkeit 3 ergibt Drücke (2/3, 0) und Fluss 1, und umgekehrt ergibt die vorgegebene Rohrleitung Fluss −1 (innerhalb von 1e-12).</li>
+<li>Zwei parallele Rohre der Länge 1 und 2, beide Leitfähigkeit 1, ergeben Quellendruck 2/3 und Flüsse 2/3 und 1/3 (innerhalb von 1e-12).</li>
+<li>Eine ausgewogene Wheatstone-Brücke mit allen Leitfähigkeiten 1 ergibt Drücke (1; 0,5; 0,5; 0) und Fluss 0 durch die Brücke (innerhalb von 1e-12).</li>
+<li>Auf einem Netzwerk 5 × 5 ohne Schritte gibt es 72 Kanten mit Leitfähigkeit 1, und die Nahrung ist [5, 9].</li>
+<li>Für k = 7, m = 3, γ = 1,5 und 200 Schritte: Es gibt mindestens 2 und weniger als ein Fünftel lebende Rohre (Schwelle 0,05), und sie verbinden alles Essen.</li>
+</ul>
+</section>
+<section id="granice">
+<h2>Grenzen des Modells</h2>
+<p class="oznaka">Ein Modell, kein Organismus.</p>
+<p>Das Netzwerk ist klein und regelmäßig: ein Gitter mit Diagonalen, kein echtes Plasmodium-Netzwerk. Die Nahrungsquellen stehen an vorgegebenen Orten. Das Paar Quelle–Senke wechselt der Reihe nach ab, nicht zufällig. Die Form der Anpassungsregel (|<i>Q</i>|<sup>γ</sup>, Einheitstrom, Schritt 0,25 und kleinste Leitfähigkeit 1e-6) ist eine Vereinbarung dieser Ausgabe und eine Vereinfachung, keine abgeschriebene Gleichung der Funktion. Das Modell berechnet Wachstum, Nahrung oder Zeit in realen Einheiten nicht.</p>
+</section>
+<section id="izvori">
+<h2>Quellen</h2>
+<ol>
+<li data-izvor="tero2010">Tero, A., Takagi, S., Saigusa, T., Ito, K., Bebber, D. P., Fricker, M. D., Yumiki, K., Kobayashi, R., Nakagaki, T. (2010). Rules for Biologically Inspired Adaptive Network Design. <i>Science 327(5964): 439–442</i>. <a href="https://doi.org/10.1126/science.1177894">doi:10.1126/science.1177894</a></li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<footer class="podnozje"><span>Rast · atlas lebendiger Formen</span><span>Die Simulation ist eine Hypothese, kein Organismus.</span></footer>
+<script src="../../t.js"></script>
+<script src="prevod.js"></script>
+<script src="../../../izdanja/23-sluzava-plesan/model.js"></script>
+<script src="../../../zajednicko/okvir.js"></script>
+<script>RastOkvir.pokreni(RastModel);</script>
+<script src="../spisak.js"></script>
+<script src="../../../jezici.js"></script>
+<script src="../../../sajt/sajt.js"></script>
+</body>
+</html>

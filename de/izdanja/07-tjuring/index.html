@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="de" data-koren="../../../" data-strana="izdanja/07-tjuring/index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turing-Muster: Reaktion und Diffusion · Rast</title>
+<link rel="stylesheet" href="../../../zajednicko/stil.css">
+<link rel="alternate" hreflang="sr-Latn" href="../../../izdanja/07-tjuring/index.html">
+<link rel="alternate" hreflang="en" href="../../../en/izdanja/07-tjuring/index.html">
+<link rel="alternate" hreflang="de" href="../../../de/izdanja/07-tjuring/index.html">
+<link rel="alternate" hreflang="fr" href="../../../fr/izdanja/07-tjuring/index.html">
+<link rel="alternate" hreflang="es" href="../../../es/izdanja/07-tjuring/index.html">
+<link rel="alternate" hreflang="ru" href="../../../ru/izdanja/07-tjuring/index.html">
+<link rel="stylesheet" href="../../../sajt/sajt.css">
+</head>
+<body>
+<header class="glava"><a href="../../index.html">Rast · atlas lebendiger Formen</a><span>Ausgabe 07 · Muster</span></header>
+<main class="izdanje">
+<h1>Turing-Muster: Reaktion und Diffusion</h1>
+<p class="uvod">Beim Öffnen siehst du ein Muster des Feldes <i>u</i> auf einem 40 × 40-Gitter: helle und dunkle Felder in Flecken angeordnet. Verschiebe a, b, das Diffusionsverhältnis d, die Gittergröße und die Darstellung, und sieh zu, wie das Muster enger wird, grober wird oder verschwindet.</p>
+<div class="radni">
+<div class="pano">
+<section id="prikaz" aria-label="Darstellung des Modells"></section>
+<section id="kontrole" aria-label="Modellparameter"></section>
+</div>
+<div class="tekst">
+<section id="objasnjenje">
+<h2>Wie das Modell funktioniert</h2>
+<p>Auf der Ebene leben zwei Substanzen, <i>u</i> und <i>v</i>. Reaktion erzeugt und verbraucht sie, Diffusion verbreitet sie: Substanz <i>v</i> verbreitet sich <i>d</i> mal schneller als <i>u</i>. <a data-vidi="turing1952" href="#izvori">Turing (1952)</a> zeigte, dass zwei Substanzen, die reagieren und sich mit unterschiedlicher Geschwindigkeit ausbreiten, aus einem fast gleichmäßigen Zustand selbst ein regelmäßiges Muster erzeugen können, und schlug dies als Grundlage der Formbildung in der Entwicklung vor. <a data-vidi="schnakenberg1979" href="#izvori">Schnakenberg (1979)</a> untersuchte einfache chemische Reaktionen mit zwei Substanzen, und die Reaktion dieses Modells trägt seinen Namen.</p>
+<p>Warum erzeugt Diffusion, die sonst alles ausgleicht, hier ein Muster? Weil sie die beiden Substanzen nicht gleich ausgleicht. Wo <i>u</i> etwas mehr ist, erzeugt die Reaktion noch mehr davon und verbraucht dabei <i>v</i>. Ohne Diffusion würde diese Verstärkung bei den Standardwerten <i>a</i> und <i>b</i> einfach erstarren: <i>v</i> würde an dieser Stelle verbraucht und das Feld kehre ins Gleichgewicht zurück. Wenn sich <i>v</i> viel schneller ausbreitet als <i>u</i>, kommt ständig neues <i>v</i> von außen, also wächst der Gipfel von <i>u</i> weiter, während die Umgebung ohne <i>v</i> bleibt und dort <i>u</i> abnimmt. So entstehen Gipfel und Täler um sie herum.</p>
+<p>Die Schwelle ist <i>d</i><sub>c</sub>: das kleinste Diffusionsverhältnis, bei dem überhaupt eine Welle wächst. Unter der Schwelle erstirbt jede Welle und das Feld bleibt fast gleichmäßig; über der Schwelle wachsen Wellen, bis die Nichtlinearität der Reaktion sie stoppt. Das Muster hat seine eigene Wellenlänge, weil die Wachstumsrate von der Wellenzahl <i>k</i> abhängt: am schnellsten wächst eine Welle um <i>k</i><sub>max</sub>, daher setzt sich ihre Länge 2π/<i>k</i><sub>max</sub> allem anderen durch. Je größer <i>d</i>, desto kleiner ist <i>k</i><sub>max</sub>, desto grober ist das Muster. Wenn du <i>d</i> unter die Schwelle schiebst, verschwindet das Muster und das Feld kehrt ins Gleichgewicht zurück; wenn du es über die Schwelle zurückbringst, wächst dasselbe Muster erneut, weil die erste Störung immer vom selben Ort ausgeht.</p>
+<p class="formula">∂<i>u</i>/∂<i>t</i> = <i>a</i> − <i>u</i> + <i>u</i>²·<i>v</i> + ∇²<i>u</i>, ∂<i>v</i>/∂<i>t</i> = <i>b</i> − <i>u</i>²·<i>v</i> + <i>d</i>·∇²<i>v</i>; Gleichgewicht <i>u</i>* = <i>a</i> + <i>b</i>, <i>v</i>* = <i>b</i>/(<i>a</i> + <i>b</i>)².</p>
+</section>
+<section id="provera">
+<h2>Was geprüft wurde</h2>
+<p>Diese Behauptungen prüft der Computer bei jeder Änderung des Atlas am Modellkern:</p>
+<ul>
+<li>Das Gleichgewicht ist (1; 0,9) und darin ruhen die Reaktionen; die Jakobianer stimmt mit der numerischen Ableitung überein.</li>
+<li>Wachstum per Definition für mehrere k und d; ohne Diffusion ist das Gleichgewicht stabil; d = 1 erzeugt kein Muster, d = 10 erzeugt eines; die Schwelle ist d_c ≈ 8,57.</li>
+<li>korak und simuliraj stimmen mit einer unabhängigen Berechnung auf 10⁻¹² überein; ein gleichmäßiges Gleichgewicht bleibt gleichmäßig; ein verschobener Anfang ergibt ein ebenso verschobenes Muster.</li>
+<li>In der linearen Phase wächst die Amplitude einer Welle mit der Rate, die durch Wachstum angegeben wird (auf 2 %).</li>
+</ul>
+</section>
+<section id="granice">
+<h2>Grenzen des Modells</h2>
+<p class="oznaka">Ein Modell, kein Organismus.</p>
+<p>Dies ist eine dimensionslose Spielzeug-Chemie, nicht die bekannte Chemie irgendeines Tieres. Das Gitter ist klein und die Ränder sind periodisch, daher setzt sich das Muster in sich selbst fort. Das endgültige Muster hängt von der ersten Störung ab: ein anderer Anfang würde eine andere Anordnung der Streifen ergeben. Dass ein Muster einem Fell ähnelt, beweist nicht, dass ein Fell auf diese Weise entsteht. Die Schwelle <i>d</i><sub>c</sub> und die Aussagen über Wellen, die erstirben, gelten nur, solange das Gleichgewicht ohne Diffusion stabil ist. Wenn <i>b</i> − <i>a</i> größer ist als (<i>a</i> + <i>b</i>)³, zum Beispiel für <i>a</i> = 0,02 und <i>b</i> = 0,5, ist das Gleichgewicht auch ohne Diffusion instabil: dann oszilliert das Feld nicht nur bei <i>d</i> = 1 nicht zur Ruhe, sondern schwingt insgesamt, und die offensichtliche Schwelle beschreibt nicht, was zu sehen ist.</p>
+</section>
+<section id="izvori">
+<h2>Quellen</h2>
+<ol>
+<li data-izvor="turing1952">Turing, A. M. (1952). The chemical basis of morphogenesis. <i>Philosophical Transactions of the Royal Society of London. Series B 237(641): 37–72</i>. <a href="https://doi.org/10.1098/rstb.1952.0012">doi:10.1098/rstb.1952.0012</a></li>
+<li data-izvor="schnakenberg1979">Schnakenberg, J. (1979). Simple chemical reaction systems with limit cycle behaviour. <i>Journal of Theoretical Biology 81(3): 389–400</i>. <a href="https://doi.org/10.1016/0022-5193(79)90042-0">doi:10.1016/0022-5193(79)90042-0</a></li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<footer class="podnozje"><span>Rast · atlas lebendiger Formen</span><span>Die Simulation ist eine Hypothese, kein Organismus.</span></footer>
+<script src="../../t.js"></script>
+<script src="prevod.js"></script>
+<script src="../../../izdanja/07-tjuring/model.js"></script>
+<script src="../../../zajednicko/okvir.js"></script>
+<script>RastOkvir.pokreni(RastModel);</script>
+<script src="../spisak.js"></script>
+<script src="../../../jezici.js"></script>
+<script src="../../../sajt/sajt.js"></script>
+</body>
+</html>

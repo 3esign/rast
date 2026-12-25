@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fr" data-koren="../../../" data-strana="izdanja/04-murray/index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La loi de Murray : comment un vaisseau sanguin se ramifie · Rast</title>
+<link rel="stylesheet" href="../../../zajednicko/stil.css">
+<link rel="alternate" hreflang="sr-Latn" href="../../../izdanja/04-murray/index.html">
+<link rel="alternate" hreflang="en" href="../../../en/izdanja/04-murray/index.html">
+<link rel="alternate" hreflang="de" href="../../../de/izdanja/04-murray/index.html">
+<link rel="alternate" hreflang="fr" href="../../../fr/izdanja/04-murray/index.html">
+<link rel="alternate" hreflang="es" href="../../../es/izdanja/04-murray/index.html">
+<link rel="alternate" hreflang="ru" href="../../../ru/izdanja/04-murray/index.html">
+<link rel="stylesheet" href="../../../sajt/sajt.css">
+</head>
+<body>
+<header class="glava"><a href="../../index.html">Rast · atlas des formes vivantes</a><span>Édition 04 · Formes</span></header>
+<main class="izdanje">
+<h1>La loi de Murray : comment un vaisseau sanguin se ramifie</h1>
+<p class="uvod">Un vaisseau sanguin se divise en deux branches, et les rayons et les angles ne sont pas arbitraires : une loi les détermine. Déplacez le rapport entre la branche fine et la branche épaisse, la profondeur et la longueur, et regardez comment l'arbre change.</p>
+<div class="radni">
+<div class="pano">
+<section id="prikaz" aria-label="Affichage du modèle"></section>
+<section id="kontrole" aria-label="Paramètres du modèle"></section>
+</div>
+<div class="tekst">
+<section id="objasnjenje">
+<h2>Comment fonctionne le modèle</h2>
+<p>Un vaisseau sanguin qui se ramifie ne se divise pas au hasard. <a data-vidi="murray1926a" href="#izvori">Murray (1926)</a> a tiré du principe de moindre travail, qui additionne le travail nécessaire pour pousser le sang à travers le vaisseau et le coût de maintien du sang lui-même, que le débit est proportionnel au cube du rayon. De là découle la loi de ramification : le cube du rayon du vaisseau avant la ramification est égal à la somme des cubes des rayons des deux branches. <a data-vidi="murray1926b" href="#izvori">Murray (1926)</a> a appliqué le même principe à l'angle de ramification des artères.</p>
+<p>Un vaisseau ne peut être ni trop large ni trop étroit. Un vaisseau trop large demande beaucoup de sang pour son entretien, et un vaisseau trop étroit consomme beaucoup de travail pour pousser le sang. Ces deux coûts tirent dans des directions opposées, donc le vaisseau qui n'est ni trop large ni trop étroit est celui qui satisfait à la loi.</p>
+<p>Dans le modèle, le rapport entre la branche fine et la branche épaisse est <i>rapport</i> = <i>r</i><sub>2</sub>/<i>r</i><sub>1</sub>. La branche épaisse a un rayon <i>r</i><sub>1</sub> = <i>r</i><sub>0</sub> / (1 + <i>rapport</i><sup>3</sup>)<sup>1/3</sup>, et la branche fine <i>r</i><sub>2</sub> = <i>rapport</i> · <i>r</i><sub>1</sub>. Les angles de déviation par rapport à la direction du parent se calculent à partir des quatrièmes puissances des rayons : cos θ<sub>1</sub> = (<i>r</i><sub>0</sub><sup>4</sup> + <i>r</i><sub>1</sub><sup>4</sup> − <i>r</i><sub>2</sub><sup>4</sup>) / (2 · <i>r</i><sub>0</sub><sup>2</sup> · <i>r</i><sub>1</sub><sup>2</sup>), et pour θ<sub>2</sub> les rôles des deux branches sont échangés. Chaque segment a une longueur <i>longueur</i> · <i>r</i> ; la branche épaisse dévie d'un côté, et la branche fine de l'autre, et le côté de la branche épaisse change alternativement par niveau.</p>
+<p>Quand une branche est beaucoup plus fine, peu de sang y va, donc la branche épaisse continue presque la direction du parent, et la branche fine part presque à angle droit : pour un rapport de 0,02, la branche fine part sous un angle entre 85° et 90°, et la branche épaisse dévie de moins de 1°. Quand vous déplacez le rapport vers 1, l'arbre devient symétrique et les deux branches dévient d'environ 37,47°. Chaque niveau suivant a deux fois plus de segments, et la somme des cubes des rayons à chaque niveau reste 1. L'affichage « Une ramification agrandie » montre seulement un nœud, avec une ligne en pointillé de la direction du parent et des arcs des deux angles.</p>
+<p class="formula"><i>r</i><sub>0</sub><sup>3</sup> = <i>r</i><sub>1</sub><sup>3</sup> + <i>r</i><sub>2</sub><sup>3</sup></p>
+</section>
+<section id="provera">
+<h2>Ce qui est vérifié</h2>
+<p>L'ordinateur vérifie ces affirmations sur le cœur du modèle à chaque modification de l'atlas :</p>
+<ul>
+<li>Pour les rapports 1, 0,8, 0,5, 0,2 et 0,05, <i>r</i><sub>1</sub><sup>3</sup> + <i>r</i><sub>2</sub><sup>3</sup> = <i>r</i><sub>0</sub><sup>3</sup> et <i>r</i><sub>2</sub>/<i>r</i><sub>1</sub> = rapport.</li>
+<li>Pour le rapport 1, chaque branche dévie de arccos(2<sup>−1/3</sup>) ≈ 37,47°.</li>
+<li>Équilibre à chaque nœud (par exemple pour le rapport 0,7) : <i>r</i><sub>1</sub><sup>2</sup> · cos θ<sub>1</sub> + <i>r</i><sub>2</sub><sup>2</sup> · cos θ<sub>2</sub> = <i>r</i><sub>0</sub><sup>2</sup> et <i>r</i><sub>1</sub><sup>2</sup> · sin θ<sub>1</sub> = <i>r</i><sub>2</sub><sup>2</sup> · sin θ<sub>2</sub>.</li>
+<li>Pour le rapport 0,02, la branche fine part sous un angle entre 85° et 90°, et la branche épaisse dévie de moins de 1°.</li>
+<li>L'arbre avec un rapport de 0,7 et une profondeur de 5 a 63 segments ; la somme des cubes des rayons à chaque niveau est 1, et chaque nœud a exactement deux enfants qui commencent à l'extrémité du parent.</li>
+</ul>
+</section>
+<section id="granice">
+<h2>Limites du modèle</h2>
+<p class="oznaka">Un modèle, pas un organisme.</p>
+<p>La loi suppose un écoulement calme, laminaire, à travers des tubes rigides. Les vrais vaisseaux s'en écartent, donc leurs rayons et leurs angles diffèrent des valeurs calculées. La longueur du segment proportionnelle au rayon, le même rapport à chaque nœud et le dessin dans un plan sont des choix de cet affichage, et non de Murray. Les branches de l'arbre dessiné peuvent se chevaucher. Le modèle ne décrit pas la croissance, mais seulement la géométrie d'une seule ramification, et ne détermine la forme d'aucun organe réel.</p>
+</section>
+<section id="izvori">
+<h2>Sources</h2>
+<ol>
+<li data-izvor="murray1926a">Murray, C. D. (1926). The Physiological Principle of Minimum Work. <i>Proceedings of the National Academy of Sciences 12(3): 207–214</i>. <a href="https://doi.org/10.1073/pnas.12.3.207">doi:10.1073/pnas.12.3.207</a></li>
+<li data-izvor="murray1926b">Murray, C. D. (1926). The Physiological Principle of Minimum Work Applied to the Angle of Branching of Arteries. <i>Journal of General Physiology 9(6): 835–841</i>. <a href="https://doi.org/10.1085/jgp.9.6.835">doi:10.1085/jgp.9.6.835</a></li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<footer class="podnozje"><span>Rast · atlas des formes vivantes</span><span>La simulation est une hypothèse, pas un organisme.</span></footer>
+<script src="../../t.js"></script>
+<script src="prevod.js"></script>
+<script src="../../../izdanja/04-murray/model.js"></script>
+<script src="../../../zajednicko/okvir.js"></script>
+<script>RastOkvir.pokreni(RastModel);</script>
+<script src="../spisak.js"></script>
+<script src="../../../jezici.js"></script>
+<script src="../../../sajt/sajt.js"></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="fr" data-koren="../../../" data-strana="izdanja/19-nervatura-lista/index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nervation de la feuille : des nervures qui cherchent l’hormone · Rast</title>
+<link rel="stylesheet" href="../../../zajednicko/stil.css">
+<link rel="alternate" hreflang="sr-Latn" href="../../../izdanja/19-nervatura-lista/index.html">
+<link rel="alternate" hreflang="en" href="../../../en/izdanja/19-nervatura-lista/index.html">
+<link rel="alternate" hreflang="de" href="../../../de/izdanja/19-nervatura-lista/index.html">
+<link rel="alternate" hreflang="fr" href="../../../fr/izdanja/19-nervatura-lista/index.html">
+<link rel="alternate" hreflang="es" href="../../../es/izdanja/19-nervatura-lista/index.html">
+<link rel="alternate" hreflang="ru" href="../../../ru/izdanja/19-nervatura-lista/index.html">
+<link rel="stylesheet" href="../../../sajt/sajt.css">
+</head>
+<body>
+<header class="glava"><a href="../../index.html">Rast · atlas des formes vivantes</a><span>Édition 19 · Plantes</span></header>
+<main class="izdanje">
+<h1>Nervation de la feuille : des nervures qui cherchent l’hormone</h1>
+<p class="uvod">La feuille est une ellipse, et en elle se trouvent les sources d'auxine. Les veines poussent de la base de la feuille vers les sources, de sorte que le réseau se ramifie, et dans la nervation fermée, il se rejoint en boucles. Déplacez le nombre de sources, l'anneau de disparition, le nombre maximal de pas, la semence et le type de nervation.</p>
+<div class="radni">
+<div class="pano">
+<section id="prikaz" aria-label="Affichage du modèle"></section>
+<section id="kontrole" aria-label="Paramètres du modèle"></section>
+</div>
+<div class="tekst">
+<section id="objasnjenje">
+<h2>Comment fonctionne le modèle</h2>
+<p>La feuille est l'ellipse x²/a² + y²/b² ≤ 1, et la racine de la veine est sa base. Dans la feuille sont placées des points — des sources d'hormone (auxine). Chaque source attire les veines : le nœud qui lui est le plus proche pousse vers elle d'un pas D, et la source disparaît quand une veine s'en approche à moins de dk. Ainsi, les veines recherchent l'hormone, et le réseau se forme sans plan prédéfini. <a data-vidi="runions2005" href="#izvori">Runions et ses collaborateurs (2005)</a> ont introduit un algorithme dans lequel les sources d'auxine attirent les sommets de veine les plus proches, de sorte que le réseau de veines se ramifie et se referme en boucles tandis que la feuille croît.</p>
+<p>Dans la nervation ouverte, une source n'attire que le nœud le plus proche, de sorte que le réseau ne fait que se ramifier. Dans la nervation fermée, elle attire plusieurs nœuds — ce sont les voisins relatifs : un nœud est voisin de la source s'il n'existe aucun autre nœud j qui soit à la fois plus proche de la source et plus proche du nœud i. Ainsi, une seule source peut attirer deux ou trois sommets à la fois. Quand une telle source disparaît, les nouveaux nœuds que ses voisins ont produits à ce pas se rejoignent par des veines supplémentaires — ce sont les liens transversaux rouges qui ferment les boucles.</p>
+<p>Un nœud ne pousse pas dans deux cas. Si plusieurs sources le tirent dans des directions différentes, de sorte que les attractions s'annulent (la somme des vecteurs unitaires a une longueur inférieure à 0,2), le nœud reste au repos. Si la nouvelle position tomberait à moins de D/2 d'un ancien nœud, la position est occupée et le nœud ne pousse pas. Ces deux règles protègent le réseau des chevauchements.</p>
+<p>Le paramètre dk détermine l'anneau de disparition : un dk plus grand signifie que la source disparaît plus tôt, de sorte qu'il y a moins de nœuds et de sommets. La longueur totale des veines diminue en moyenne, mais dans le cas de la nervation fermée, un réseau individuel peut être plus long. Plus de sources donne un réseau plus dense. L'épaisseur de la veine suit le nombre de nœuds qu'elle porte (la racine porte tous), et c'est un comptage dans le modèle, non une mesure du flux hormonal.</p>
+<p class="formula">Nouvelle position : <i>v</i>′ = <i>v</i> + <i>D</i>·<i>z</i>/|<i>z</i>|, où <i>z</i> = Σ<sub><i>s</i> ∈ <i>A</i>(<i>v</i>)</sub> (<i>s</i> − <i>v</i>)/|<i>s</i> − <i>v</i>|, et le nœud pousse seulement si |<i>z</i>| ≥ 0,2. Feuille : <i>x</i>²/<i>a</i>² + <i>y</i>²/<i>b</i>² ≤ 1.</p>
+</section>
+<section id="provera">
+<h2>Ce qui est vérifié</h2>
+<p>Ces affirmations, l'ordinateur les vérifie sur le cœur du modèle à chaque modification de l'atlas :</p>
+<ul>
+<li>Une source en (0, 5) et un nœud en (0, 0) donnent en un pas le nœud (0, 1).</li>
+<li>Les nœuds (0, 0) et (2, 0) avec la source (1 ; 1,2) : la nervation ouverte donne un nouveau nœud, la nervation fermée deux nœuds et une boucle [2, 3].</li>
+<li>Une source (0, 5) donne une chaîne de 6 nœuds en 5 pas, et maxKoraka 3 et 0 arrêtent la croissance.</li>
+<li>Pour l'exemple manuel [5, 3, 1, 1, 1], le protocole s'accorde avec le calcul via les parents, et la longueur est de 12 avec boucle et 7 sans elle.</li>
+<li>Avec les valeurs par défaut, le réseau a 291 nœuds, 59 boucles et une longueur de 33,13.</li>
+</ul>
+</section>
+<section id="granice">
+<h2>Limites du modèle</h2>
+<p class="oznaka">Un modèle, pas un organisme.</p>
+<p>La feuille ne croît pas : l'ellipse est la même depuis le début et toutes les sources existent immédiatement, tandis que l'algorithme d'origine ajoute des sources dans une feuille qui croît. Les sources sont aléatoires d'un seul générateur. La règle des boucles (voisins relatifs et jonction des nouveaux nœuds) est simplifiée et on n'affirme pas qu'elle est identique à celle du travail original. Les conditions d'équilibre (|z| &lt; 0,2) et d'occupation (D/2) sont des règles de ce modèle, pas de l'original. Il n'y a ni flux hormonal ni protéine porteuse, la forme est une ellipse plane, et le résultat dépend de la semence.</p>
+</section>
+<section id="izvori">
+<h2>Sources</h2>
+<ol>
+<li data-izvor="runions2005">Runions, A., Fuhrer, M., Lane, B., Federl, P., Rolland-Lagan, A.-G., Prusinkiewicz, P. (2005). Modeling and visualization of leaf venation patterns. <i>ACM Transactions on Graphics 24(3): 702–711</i>. <a href="https://doi.org/10.1145/1073204.1073251">doi:10.1145/1073204.1073251</a></li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<footer class="podnozje"><span>Rast · atlas des formes vivantes</span><span>La simulation est une hypothèse, pas un organisme.</span></footer>
+<script src="../../t.js"></script>
+<script src="prevod.js"></script>
+<script src="../../../izdanja/19-nervatura-lista/model.js"></script>
+<script src="../../../zajednicko/okvir.js"></script>
+<script>RastOkvir.pokreni(RastModel);</script>
+<script src="../spisak.js"></script>
+<script src="../../../jezici.js"></script>
+<script src="../../../sajt/sajt.js"></script>
+</body>
+</html>

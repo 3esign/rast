@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es" data-koren="../../../" data-strana="izdanja/20-krosnja/index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Copa por colonización del espacio: ramas que buscan lugar · Rast</title>
+<link rel="stylesheet" href="../../../zajednicko/stil.css">
+<link rel="alternate" hreflang="sr-Latn" href="../../../izdanja/20-krosnja/index.html">
+<link rel="alternate" hreflang="en" href="../../../en/izdanja/20-krosnja/index.html">
+<link rel="alternate" hreflang="de" href="../../../de/izdanja/20-krosnja/index.html">
+<link rel="alternate" hreflang="fr" href="../../../fr/izdanja/20-krosnja/index.html">
+<link rel="alternate" hreflang="es" href="../../../es/izdanja/20-krosnja/index.html">
+<link rel="alternate" hreflang="ru" href="../../../ru/izdanja/20-krosnja/index.html">
+<link rel="stylesheet" href="../../../sajt/sajt.css">
+</head>
+<body>
+<header class="glava"><a href="../../index.html">Rast · atlas de formas vivas</a><span>Edición 20 · Plantas</span></header>
+<main class="izdanje">
+<h1>Copa por colonización del espacio: ramas que buscan lugar</h1>
+<p class="uvod">Ante ti hay un árbol que creció desde el tronco hacia una nube de puntos en una elipse: las ramas se bifurcan y buscan lugar, el tronco en el suelo. Mueve el alcance, la distancia de eliminación, el número de puntos o la semilla y observa cómo cambia la copa.</p>
+<div class="radni">
+<div class="pano">
+<section id="prikaz" aria-label="Vista del modelo"></section>
+<section id="kontrole" aria-label="Parámetros del modelo"></section>
+</div>
+<div class="tekst">
+<section id="objasnjenje">
+<h2>Cómo funciona el modelo</h2>
+<p>La nube de puntos en una elipse imagina el espacio libre que la copa debe ocupar. <a data-vidi="runions2007" href="#izvori">Runions, Lane y Prusinkiewicz (2007)</a> introdujeron el algoritmo de colonización del espacio: las ramas del árbol crecen hacia la nube de puntos de espacio libre, y un punto desaparece cuando una rama se le acerca.</p>
+<p>El modelo funciona en el plano. El árbol es una serie de nodos, y cada nuevo nodo recuerda a su padre, por lo que las ramas surgen como cadenas. En cada paso, cada punto vivo encuentra el nodo más cercano. Si ese nodo está a una distancia menor que el alcance <i>dr</i>, el punto lo atrae. Atrae solo a un nodo, al más cercano, porque si no, cada punto en el alcance tiraría de la misma rama en todas direcciones. Todos los puntos que atraen al mismo nodo se suman como vectores unitarios: la dirección de crecimiento es el promedio de sus direcciones, y un punto lejano no tira más fuerte que uno cercano. Si la suma es corta, menor que 0,2, las atracciones se anulan y el nodo no crece. De lo contrario, el nodo obtiene un hijo en el paso <i>D</i> en esa dirección, a menos que eso lo pusiera a menos de <i>D</i>/2 de algún nodo existente.</p>
+<p>Un punto desaparece cuando algún nodo, viejo o nuevo, se le acerca a una distancia menor que <i>dk</i>. Por eso las ramas dejan de crecer solas: cuando el espacio está lleno, no hay más puntos que las atraigan.</p>
+<p>Mira qué se ve cuando mueves los parámetros. Cambia <i>dr</i>: en este rango, el alcance cambia poco la copa, porque los puntos de la nube están cerca de las ramas. La altura y el ancho se mantienen casi iguales, y el número de nodos cambia en unos pocos porcentajes. Aumenta <i>dk</i>: los puntos desaparecen antes, por lo que las ramas se ramifican con menos frecuencia. Cambia <i>n</i>: más puntos dan una nube más densa y una copa más llena. Cambia la semilla: los mismos parámetros con otra semilla dan otra disposición de puntos y otro árbol. En la vista de puntos se ven también los puntos que han desaparecido.</p>
+<p>El grosor de las ramas sigue la regla del tubo: una hoja tiene diámetro <i>r</i><sub>0</sub>, y una rama en la bifurcación tiene un diámetro cuyo <i>e</i>-ésimo grado es igual a la suma de los <i>e</i>-ésimos grados de los diámetros de las hijas. Para <i>e</i> = 2, esto significa que la suma de las áreas de sección de las hijas es igual a la sección del padre. Cambiar <i>e</i> solo redistribuye el grosor, no cambia la forma.</p>
+<p class="formula"><i>r</i><sup><i>e</i></sup> = Σ <i>r</i><sub><i>i</i></sub><sup><i>e</i></sup> por hijas <i>i</i>; nuevo nodo: <i>v</i> + <i>D</i>·<i>z</i>/|<i>z</i>|</p>
+</section>
+<section id="provera">
+<h2>Qué se ha verificado</h2>
+<p>Estas afirmaciones las verifica la computadora sobre el núcleo del modelo en cada cambio del atlas:</p>
+<ul>
+<li>Árbol: árbol(3; 0,5) da (0, 0), (0; 0,5), (0, 1), (0; 1,5) con padres −1, 0, 1, 2; árbol(0, 1) da solo la raíz; árbol(28; 0,05) tiene 29 nodos.</li>
+<li>Inicio: con el tronco (0, 0), (0, 1), (0, 2) y dk = 1, los puntos (0,5; 0) y (0,9; 1) desaparecen, y el punto (1, 0) en exactamente 1 permanece.</li>
+<li>Paso: con los nodos (0, 0), (0, 1) y el punto (0,1; 1,4), solo crece el nodo 1, hacia el punto, para D = 0,5; el alcance es estricto: un punto a distancia 3 no atrae para dr = 2,5 y 3, y atrae para 3,5.</li>
+<li>Paso: dos puntos bajo ±10° sobre la horizontal crecen hacia arriba, y bajo ±3° (|z| ≈ 0,1) no; un punto a 0,4 del nuevo nodo desaparece para dk = 0,5, permanece para 0,35, y en exactamente dk permanece.</li>
+<li>Crecimiento: el punto (0, 5) y dr = 6 dan 6 nodos en 5 pasos, dr = 2 no da crecimiento, y maxKoraka 3 y 0 interrumpen.</li>
+<li>Diámetro: un nodo con dos hojas y un nodo con una hoja bajo la raíz dan √3 para e = 2, 3 para e = 1 y ∛3 para e = 3.</li>
+<li>El paso coincide con un cálculo independiente paso a paso: 14 pasos, tres semillas, hasta 10⁻⁹.</li>
+</ul>
+</section>
+<section id="granice">
+<h2>Límites del modelo</h2>
+<p class="oznaka">Modelo, no organismo.</p>
+<p>El modelo funciona en el plano, y el algoritmo original es tridimensional. La nube es una sola elipse, el tronco está dado, y no hay luz, sombra, competencia de brotes ni crecimiento estacional. Las condiciones de equilibrio (|z| &lt; 0,2) y ocupación (D/2) son reglas de este modelo para que las ramas no se enreden, no del trabajo original. La regla del tubo es una adición de este modelo y no se atribuye al origen. El grosor es un dibujo de la regla, no una medición. Los puntos son aleatorios de un generador, por lo que el resultado depende de la semilla. Modelo, no árbol real.</p>
+</section>
+<section id="izvori">
+<h2>Fuentes</h2>
+<ol>
+<li data-izvor="runions2007">Runions, A., Lane, B., Prusinkiewicz, P. (2007). Modeling Trees with a Space Colonization Algorithm. <i>Eurographics Workshop on Natural Phenomena 2007: 63–70</i>. <a href="https://doi.org/10.2312/NPH/NPH07/063-070">doi:10.2312/NPH/NPH07/063-070</a></li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<footer class="podnozje"><span>Rast · atlas de formas vivas</span><span>La simulación es una hipótesis, no un organismo.</span></footer>
+<script src="../../t.js"></script>
+<script src="prevod.js"></script>
+<script src="../../../izdanja/20-krosnja/model.js"></script>
+<script src="../../../zajednicko/okvir.js"></script>
+<script>RastOkvir.pokreni(RastModel);</script>
+<script src="../spisak.js"></script>
+<script src="../../../jezici.js"></script>
+<script src="../../../sajt/sajt.js"></script>
+</body>
+</html>

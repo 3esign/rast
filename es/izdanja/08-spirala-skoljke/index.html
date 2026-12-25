@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es" data-koren="../../../" data-strana="izdanja/08-spirala-skoljke/index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Espiral de la concha: crecimiento sin cambio de forma · Rast</title>
+<link rel="stylesheet" href="../../../zajednicko/stil.css">
+<link rel="alternate" hreflang="sr-Latn" href="../../../izdanja/08-spirala-skoljke/index.html">
+<link rel="alternate" hreflang="en" href="../../../en/izdanja/08-spirala-skoljke/index.html">
+<link rel="alternate" hreflang="de" href="../../../de/izdanja/08-spirala-skoljke/index.html">
+<link rel="alternate" hreflang="fr" href="../../../fr/izdanja/08-spirala-skoljke/index.html">
+<link rel="alternate" hreflang="es" href="../../../es/izdanja/08-spirala-skoljke/index.html">
+<link rel="alternate" hreflang="ru" href="../../../ru/izdanja/08-spirala-skoljke/index.html">
+<link rel="stylesheet" href="../../../sajt/sajt.css">
+</head>
+<body>
+<header class="glava"><a href="../../index.html">Rast · atlas de formas vivas</a><span>Edición 08 · Formas</span></header>
+<main class="izdanje">
+<h1>Espiral de la concha: crecimiento sin cambio de forma</h1>
+<p class="uvod">Ante usted tiene una vista lateral de un caracol con cinco vueltas: los círculos de sección se disponen desde el vértice hacia la abertura, y el contorno exterior los envuelve. Mueva W, D, T y el número de vueltas, o cambie la vista a una vista superior a lo largo del eje.</p>
+<div class="radni">
+<div class="pano">
+<section id="prikaz" aria-label="Vista del modelo"></section>
+<section id="kontrole" aria-label="Parámetros del modelo"></section>
+</div>
+<div class="tekst">
+<section id="objasnjenje">
+<h2>Cómo funciona el modelo</h2>
+<p>La concha del caracol crece, y su forma permanece igual: la concha adulta es una copia ampliada de la joven. <a data-vidi="raup1962" href="#izvori">Raup (1962)</a> dibujó con una computadora las formas de conchas de caracol a partir de un pequeño número de parámetros geométricos.</p>
+<p>El modelo parte de un círculo que crece. El círculo gira alrededor del eje y se desplaza a lo largo de él, y su radio se multiplica por W en cada vuelta completa. Por eso cada vuelta es W veces más grande que la anterior, y la concha ampliada tiene la misma forma que la más pequeña. Eso es autosemejanza.</p>
+<p>El parámetro W determina cuántas veces crece la vuelta por un círculo. Cuando lo aumenta, la abertura se ensancha más rápido y la espiral se enrolla menos. El parámetro D es la relación entre la distancia del borde interior y el borde exterior del círculo respecto al eje. Cuando lo aumenta, el círculo se aleja del eje en relación con su tamaño, por lo que las vueltas adyacentes se solapan menos; cuando D = 0, el borde interior toca el eje. El parámetro T determina el desplazamiento a lo largo del eje. Cuando lo aumenta, la concha se vuelve más alta.</p>
+<p>En una concha plana, las vueltas se superponen una sobre otra cuando W·D es menor que 1. Entonces el borde exterior de la vuelta más pequeña cruza el borde interior de la más grande, por lo que los círculos de sección se solapan. Cuando W·D es mayor que 1, queda un espacio entre las vueltas. El mismo modelo da concha plana y alta: para T = 0 el círculo no se desplaza a lo largo del eje y la concha es plana, y para T mayor que cero se eleva y la concha es alta.</p>
+<p class="formula"><i>ρ</i>(<i>θ</i>) = <i>r</i><sub>0</sub>·<i>W</i><sup><i>θ</i>/2π</sup>, &nbsp; <i>R</i>(<i>θ</i>) = <i>ρ</i>(<i>θ</i>)·(1 + <i>D</i>)/(1 − <i>D</i>), &nbsp; <i>y</i> = <i>T</i>·<i>R</i>(<i>θ</i>)</p>
+</section>
+<section id="provera">
+<h2>Qué se ha verificado</h2>
+<p>Estas afirmaciones las verifica la computadora sobre el núcleo del modelo en cada cambio del atlas:</p>
+<ul>
+<li>El radio es <i>r</i><sub>0</sub> en el ángulo 0, <i>W</i>·<i>r</i><sub>0</sub> después de una vuelta y <i>W</i><sup>2</sup>·<i>r</i><sub>0</sub> después de dos.</li>
+<li>Autosemejanza: el punto después de un círculo completo, <i>tacka</i>(<i>θ</i> + 2π, <i>φ</i>), es exactamente <i>W</i> veces <i>tacka</i>(<i>θ</i>, <i>φ</i>).</li>
+<li>El centro está a una distancia <i>R</i> del eje y a una altura <i>T</i>·<i>R</i>, y los puntos del círculo están a una distancia <i>ρ</i> del centro, en un plano que contiene el eje; <i>D</i> es la relación entre el borde interior y el borde exterior.</li>
+<li><i>T</i> = 0 da una concha plana.</li>
+<li>El solapamiento coincide con la medición de los bordes de vueltas adyacentes para una malla de valores de <i>W</i> y <i>D</i>.</li>
+<li>El ángulo de la espiral coincide con el ángulo medido numéricamente, y <i>W</i> = e<sup>2π</sup> da 45°.</li>
+</ul>
+</section>
+<section id="granice">
+<h2>Límites del modelo</h2>
+<p class="oznaka">Modelo, no organismo.</p>
+<p>El círculo es una sección simplificada, y la sección real de la concha tiene su propia forma. Este modelo no la calcula. Los parámetros W, D y T son constantes en este modelo durante todo el crecimiento. El modelo describe la geometría, no cómo el animal realmente construye la concha. Las fórmulas exactas y las notaciones W, D y T son una elección de esta vista.</p>
+</section>
+<section id="izvori">
+<h2>Fuentes</h2>
+<ol>
+<li data-izvor="raup1962">Raup, D. M. (1962). Computer as Aid in Describing Form in Gastropod Shells. <i>Science 138(3537): 150–152</i>. <a href="https://doi.org/10.1126/science.138.3537.150">doi:10.1126/science.138.3537.150</a></li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<footer class="podnozje"><span>Rast · atlas de formas vivas</span><span>La simulación es una hipótesis, no un organismo.</span></footer>
+<script src="../../t.js"></script>
+<script src="prevod.js"></script>
+<script src="../../../izdanja/08-spirala-skoljke/model.js"></script>
+<script src="../../../zajednicko/okvir.js"></script>
+<script>RastOkvir.pokreni(RastModel);</script>
+<script src="../spisak.js"></script>
+<script src="../../../jezici.js"></script>
+<script src="../../../sajt/sajt.js"></script>
+</body>
+</html>

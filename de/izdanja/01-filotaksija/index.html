@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="de" data-koren="../../../" data-strana="izdanja/01-filotaksija/index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phyllotaxis: Sonnenblumenkopf · Rast</title>
+<link rel="stylesheet" href="../../../zajednicko/stil.css">
+<link rel="alternate" hreflang="sr-Latn" href="../../../izdanja/01-filotaksija/index.html">
+<link rel="alternate" hreflang="en" href="../../../en/izdanja/01-filotaksija/index.html">
+<link rel="alternate" hreflang="de" href="../../../de/izdanja/01-filotaksija/index.html">
+<link rel="alternate" hreflang="fr" href="../../../fr/izdanja/01-filotaksija/index.html">
+<link rel="alternate" hreflang="es" href="../../../es/izdanja/01-filotaksija/index.html">
+<link rel="alternate" hreflang="ru" href="../../../ru/izdanja/01-filotaksija/index.html">
+<link rel="stylesheet" href="../../../sajt/sajt.css">
+</head>
+<body>
+<header class="glava"><a href="../../index.html">Rast · atlas lebendiger Formen</a><span>Ausgabe 01 · Pflanzen</span></header>
+<main class="izdanje">
+<h1>Phyllotaxis: Sonnenblumenkopf</h1>
+<p class="uvod">Eine Regel für den Winkel und eine für den Abstand genügen, damit aus Punkten ein Sonnenblumenkopf entsteht. Verschiebe den Winkel um ein Fünftel Grad und die Spirale zerfallen.</p>
+<div class="radni">
+<div class="pano">
+<section id="prikaz" aria-label="Modellanzeige"></section>
+<section id="kontrole" aria-label="Modellparameter"></section>
+</div>
+<div class="tekst">
+<section id="objasnjenje">
+<h2>Wie das Modell funktioniert</h2>
+<p>Phyllotaxis ist die Anordnung von Blättern, Blüten oder Samen um die Wachstumsachse. Im Sonnenblumenkopf stehen Hunderte kleiner Blüten, aus denen Samen werden, so dass jede im Vergleich zur vorherigen um ungefähr denselben Winkel gedreht ist.</p>
+<p><a data-vidi="vogel1979" href="#izvori">Vogel (1979)</a> hat gezeigt, dass ein solcher Kopf mit nur zwei Regeln gezeichnet werden kann. Wenn man die Samen vom Zentrum aus zählt, steht das <i>k</i>-te Samen unter dem Winkel <i>k</i>·α, in einem Abstand von <i>c</i>·√<i>k</i> vom Zentrum:</p>
+<p class="formula">θ<sub><i>k</i></sub> = <i>k</i> · α &nbsp;&nbsp;&nbsp; <i>r</i><sub><i>k</i></sub> = <i>c</i> · √<i>k</i></p>
+<p>Die Wurzel ist kein Schmuck. Wegen ihr steht in einem Kreis mit dem Radius <i>R</i> eine Anzahl von Samen, die proportional zu <i>R</i>² ist, sodass jedes Samen die gleiche Fläche erhält, ob nahe am Zentrum oder am Rand.</p>
+<p>Alles andere bestimmt der Winkel α. Ist α der Goldene Winkel, 360°·(1 − 1/φ) ≈ 137,508°, wobei φ = (1 + √5)/2 der Goldene Schnitt ist, sind die Samen gleichmäßig verteilt, und um sie herum verbinden sich zwei Familien von Spiralen, die sich in entgegengesetzten Richtungen winden. Aktiviere die Anzeige „Samen und Spiralen“: jedes Samen ist mit seinem nächsten Nachbarn verbunden, und die Farbe zeigt, um wie viele Plätze sich ihre Ordnungsnummern unterscheiden. Am Goldenen Winkel sind diese Differenzen Fibonacci-Zahlen (… 13, 21, 34, 55 …), und das sind genau die Spiralenzahlen, die man im Sonnenblumenkopf zählen kann.</p>
+<p>Verschiebe den Winkel auf 137,3° und zwischen den Spiralen öffnen sich Lücken. Wähle einen Winkel, der ein rationaler Teil des vollen Kreises ist, zum Beispiel 5/13, und die Samen ordnen sich in 13 geraden Strahlen mit leeren Feldern dazwischen an. Der Goldene Schnitt ist eine Zahl, die sich durch Brüche am schwersten annähern lässt, sodass am Goldenen Winkel für keine Samenanzahl eine Anordnung in Strahlen entsteht.</p>
+<p>Warum sollte eine Pflanze genau diesen Winkel treffen? <a data-vidi="douady1992" href="#izvori">Douady und Couder (1992)</a> erhielten dieselben Muster außerhalb der Pflanze, im Laborschälchen und in der Computersimulation. Dort entstehen Elemente eines nach dem anderen und stoßen sich gegenseitig ab, und welches Muster sich einstellt, hängt von einem Parameter ab, der den Rhythmus des Entstehens neuer Elemente beschreibt, und von den Anfangsbedingungen. Der Goldene Winkel ist in diesem Schälchen nicht vorgegeben; er ergibt sich aus der Dynamik.</p>
+</section>
+<section id="provera">
+<h2>Was geprüft wird</h2>
+<p>Diese Behauptungen prüft der Computer am Modellkern bei jeder Änderung des Atlas:</p>
+<ul>
+<li>Der Goldene Winkel im Modellkern ist gleich 360°·(1 − 1/φ), mit einer Genauigkeit von neun Dezimalstellen.</li>
+<li>Bei 600 Samen steht das <i>k</i>-te Samen in einem Abstand von <i>c</i>·√<i>k</i> und unter dem Winkel <i>k</i>·α.</li>
+<li>In einem Kreis mit dem Radius <i>R</i> (für <i>c</i> = 1) befinden sich genau <i>R</i>² Samen, für <i>R</i> = 5, 10 und 20.</li>
+<li>Am Goldenen Winkel unterscheidet sich für jedes Samen von 151 bis 450 die Ordnungsnummer des nächsten Nachbarn um eine Fibonacci-Zahl: 178-mal um 34 und 122-mal um 55.</li>
+<li>Ein Winkel von 90° ergibt vier Strahlen, und der Winkel 360° − α ergibt das Spiegelbild.</li>
+<li>Der kleinste Abstand zwischen den Samen von 151 bis 600 ist am Goldenen Winkel größer (1,68 für <i>c</i> = 1) als ein halbes Grad darunter (1,02) oder darüber (1,27).</li>
+</ul>
+</section>
+<section id="granice">
+<h2>Grenzen des Modells</h2>
+<p class="oznaka">Ein Modell, kein Organismus.</p>
+<p>Dies ist eine geometrische Beschreibung einer fertigen Anordnung, keine Erklärung, wie sie entsteht. Das Modell enthält kein Gewebe, keine Hormone und kein Wachstum, und der Winkel wird ihm von außen vorgegeben. Alle Samen sind gleich und vollkommen regelmäßig angeordnet, was in der Natur nicht der Fall ist.</p>
+<p>Im Bürgerwissenschaftsprojekt <a data-vidi="swinton2016" href="#izvori">Swinton und Mitarbeiter (2016)</a> wurden Daten zu 657 Sonnenblumen gesammelt. Im zuverlässigsten Teil dieser Daten waren von 768 Spiralenzahlen 565 Fibonacci-Zahlen, und weitere 67 hatten eine verwandte Fibonacci-Struktur; die übrigen nicht. Das Modell behauptet daher nicht, dass jeder Kopf fibonaccisch ist, noch dass die Pflanze den „Goldenen Schnitt ausrechnet“.</p>
+</section>
+<section id="izvori">
+<h2>Quellen</h2>
+<ol>
+<li data-izvor="vogel1979">Vogel, H. (1979). A better way to construct the sunflower head. <i>Mathematical Biosciences</i> 44(3–4): 179–189. <a href="https://doi.org/10.1016/0025-5564(79)90080-4">doi:10.1016/0025-5564(79)90080-4</a></li>
+<li data-izvor="douady1992">Douady, S., Couder, Y. (1992). Phyllotaxis as a physical self-organized growth process. <i>Physical Review Letters</i> 68(13): 2098–2101. <a href="https://doi.org/10.1103/PhysRevLett.68.2098">doi:10.1103/PhysRevLett.68.2098</a></li>
+<li data-izvor="swinton2016">Swinton, J., Ochu, E. i sar. (2016). Novel Fibonacci and non-Fibonacci structure in the sunflower: results of a citizen science experiment. <i>Royal Society Open Science</i> 3(5): 160091. <a href="https://doi.org/10.1098/rsos.160091">doi:10.1098/rsos.160091</a></li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<footer class="podnozje"><span>Rast · atlas lebendiger Formen</span><span>Die Simulation ist eine Hypothese, kein Organismus.</span></footer>
+<script src="../../t.js"></script>
+<script src="prevod.js"></script>
+<script src="../../../izdanja/01-filotaksija/model.js"></script>
+<script src="../../../zajednicko/okvir.js"></script>
+<script>RastOkvir.pokreni(RastModel);</script>
+<script src="../spisak.js"></script>
+<script src="../../../jezici.js"></script>
+<script src="../../../sajt/sajt.js"></script>
+</body>
+</html>

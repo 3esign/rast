@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es" data-koren="../../../" data-strana="izdanja/22-metabolizam/index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tamaño corporal y metabolismo: el consumo crece más lento que la masa · Rast</title>
+<link rel="stylesheet" href="../../../zajednicko/stil.css">
+<link rel="alternate" hreflang="sr-Latn" href="../../../izdanja/22-metabolizam/index.html">
+<link rel="alternate" hreflang="en" href="../../../en/izdanja/22-metabolizam/index.html">
+<link rel="alternate" hreflang="de" href="../../../de/izdanja/22-metabolizam/index.html">
+<link rel="alternate" hreflang="fr" href="../../../fr/izdanja/22-metabolizam/index.html">
+<link rel="alternate" hreflang="es" href="../../../es/izdanja/22-metabolizam/index.html">
+<link rel="alternate" hreflang="ru" href="../../../ru/izdanja/22-metabolizam/index.html">
+<link rel="stylesheet" href="../../../sajt/sajt.css">
+</head>
+<body>
+<header class="glava"><a href="../../index.html">Rast · atlas de formas vivas</a><span>Edición 22 · Crecimiento y poblaciones</span></header>
+<main class="izdanje">
+<h1>Tamaño corporal y metabolismo: el consumo crece más lento que la masa</h1>
+<p class="uvod">Dos diagramas logarítmicos dobles muestran el consumo según la masa y el consumo específico según la masa. Mueve el exponente, el número de puntos, la dispersión y la semilla, y observa cómo se aparta la recta estimada de la dada.</p>
+<div class="radni">
+<div class="pano">
+<section id="prikaz" aria-label="Vista del modelo"></section>
+<section id="kontrole" aria-label="Parámetros del modelo"></section>
+</div>
+<div class="tekst">
+<section id="objasnjenje">
+<h2>Cómo funciona el modelo</h2>
+<p>El modelo asume que el consumo energético de un cuerpo de masa <i>M</i> es igual a <i>B</i> = <i>B</i><sub>0</sub>·<i>M</i><sup>b</sup>. En escala log–log eso es una recta: ln <i>B</i> = ln <i>B</i><sub>0</sub> + <i>b</i>·ln <i>M</i>, por lo que la pendiente de la recta es precisamente el exponente <i>b</i>. El exponente 1 significa consumo proporcional a la masa, el exponente 2/3 proporcional a la superficie del cuerpo (masa a 2/3), y el exponente alrededor de 3/4 es el que es objeto de esta página. <a data-vidi="kleiber1932" href="#izvori">Kleiber (1932)</a> mostró mediante mediciones que el consumo energético crece con la masa corporal como una potencia con exponente alrededor de 3/4.</p>
+<p>El consumo específico es <i>B</i>/<i>M</i> = <i>B</i><sub>0</sub>·<i>M</i><sup>b−1</sup>. Por eso, para <i>b</i> &lt; 1 disminuye con la masa, para <i>b</i> = 1 es constante, y para <i>b</i> &gt; 1 crece. En el diagrama inferior es una recta de pendiente <i>b</i> − 1.</p>
+<p>El exponente se estima mediante una regresión lineal simple de ln <i>B</i> sobre ln <i>M</i> sobre los puntos del generador. El error estándar <code>se</code> indica cuán incierto es el declive, y <i>R</i>² cuán cerca se encuentran los puntos de la recta. El parámetro <code>sum</code> añade dispersión alrededor de la ley, <code>n</code> cambia el número de puntos, y <code>seme</code> otra serie de números aleatorios. Más dispersión y menos puntos dan una estimación más incierta, no otra ley: la ley dada permanece fija, y la recta estimada es rara.</p>
+<p class="formula"><i>B</i> = <i>B</i><sub>0</sub>·<i>M</i><sup>b</sup>, y <i>B</i>/<i>M</i> = <i>B</i><sub>0</sub>·<i>M</i><sup>b−1</sup>.</p>
+</section>
+<section id="provera">
+<h2>Lo que se ha verificado</h2>
+<p>Estas afirmaciones las verifica el ordenador sobre el núcleo del modelo en cada cambio del atlas:</p>
+<ul>
+<li><code>potrosnja(16, 2, 3/4)</code> da 16, y <code>faktor(2, 3/4)</code> da 1,6818.</li>
+<li>Regresión sobre ln <i>M</i> = 0, 1, 2 y ln <i>B</i> = 1, 3, 2 da <i>b</i> = 0,5, <i>R</i>² = 0,25 y <code>se</code> = 0,8660.</li>
+<li>En 4000 puntos la estimación es <i>b</i> = 0,75 ± 0,01, <i>B</i><sub>0</sub> = 3 ± 5 %, y <i>R</i>² &gt; 0,98.</li>
+<li><code>pravac</code> con <i>m</i> = 8 da 9 puntos en la ley, y la regresión sobre ellos devuelve <i>b</i> y <i>R</i>² = 1.</li>
+</ul>
+</section>
+<section id="granice">
+<h2>Límites del modelo</h2>
+<p class="oznaka">Modelo, no organismo.</p>
+<p>Todos los puntos son sintéticos: surgen de la ley con el exponente dado y una dispersión aleatoria, no de mediciones de animales. La estimación del exponente a partir de ellos muestra solo cómo funciona la regresión y cuánto oscurece la dispersión la pendiente. El modelo no afirma cuál es el exponente correcto para especies reales ni por qué es así, y las masas y el consumo están en unidades relativas. La explicación mediante una red ramificada que abastece el cuerpo no se calcula aquí.</p>
+</section>
+<section id="izvori">
+<h2>Fuentes</h2>
+<ol>
+<li data-izvor="kleiber1932">Kleiber, M. (1932). Body size and metabolism. <i>Hilgardia 6(11): 315–353</i>. <a href="https://doi.org/10.3733/hilg.v06n11p315">doi:10.3733/hilg.v06n11p315</a></li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<footer class="podnozje"><span>Rast · atlas de formas vivas</span><span>La simulación es una hipótesis, no un organismo.</span></footer>
+<script src="../../t.js"></script>
+<script src="prevod.js"></script>
+<script src="../../../izdanja/22-metabolizam/model.js"></script>
+<script src="../../../zajednicko/okvir.js"></script>
+<script>RastOkvir.pokreni(RastModel);</script>
+<script src="../spisak.js"></script>
+<script src="../../../jezici.js"></script>
+<script src="../../../sajt/sajt.js"></script>
+</body>
+</html>

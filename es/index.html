@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es" data-koren="../" data-strana="index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-t="ulaz.naslov-strane">Rast · atlas de formas vivas</title>
+<meta name="description" content="Rast es un atlas de formas vivas: 23 modelos matemáticos del crecimiento biológico, cada uno con una imagen que mueves y afirmaciones verificadas." data-t-content="ulaz.opis">
+<link rel="stylesheet" href="../zajednicko/stil.css">
+<link rel="stylesheet" href="../sajt/sajt.css">
+<link rel="alternate" hreflang="sr-Latn" href="../index.html">
+<link rel="alternate" hreflang="en" href="../en/index.html">
+<link rel="alternate" hreflang="de" href="../de/index.html">
+<link rel="alternate" hreflang="fr" href="../fr/index.html">
+<link rel="alternate" hreflang="es" href="../es/index.html">
+<link rel="alternate" hreflang="ru" href="../ru/index.html">
+</head>
+<body class="ulaz">
+<main>
+<section id="zivi" aria-labelledby="ulaz-naslov">
+<canvas data-scena="ulaz" role="img" aria-label="Imagen viva: una cabezuela crece a partir de una sola semilla" data-t-aria-label="ulaz.slika"></canvas>
+<div class="zivi-tekst">
+<h1 id="ulaz-naslov" data-t="ulaz.naslov">Rast · atlas de formas vivas</h1>
+<p class="uvod" data-t="ulaz.recenica">Formas que la vida repite, y las ecuaciones detrás de ellas. Mueve la imagen: una cabezuela crece a partir de una sola semilla.</p>
+<p class="zivi-red"><label for="zivi-klizac" data-t="ulaz.klizac">Mover</label><input id="zivi-klizac" type="range" min="0" max="1" step="0.001" value="0.5"></p>
+<p class="ulaz-veze"><a id="kreni" class="glavno" href="izdanja/01-filotaksija/index.html" data-t="ulaz.kreni">Entrar al atlas</a><a id="nastanak" href="nastanak.html" data-t="ulaz.nastanak">Cómo se creó</a></p>
+<p class="nosi"><button id="nosi-link" type="button" data-t="ulaz.link">Copiar enlace a esta forma</button><a id="nosi-poster" href="#" download="rast-oblik.svg" data-t="ulaz.poster">Guardar póster</a><span id="nosi-javlja" role="status" aria-live="polite"></span></p>
+<p class="hipoteza" data-t="ulaz.hipoteza">La simulación es una hipótesis, no un organismo.</p>
+</div>
+</section>
+<nav id="grane" aria-label="Ramas del atlas" data-t-aria-label="grane.aria">
+<a data-grana="biljke" href="#grana-biljke" data-t="grane.biljke">Plantas</a>
+<a data-grana="sare" href="#grana-sare" data-t="grane.sare">Patrones</a>
+<a data-grana="oblici" href="#grana-oblici" data-t="grane.oblici">Formas</a>
+<a data-grana="populacije" href="#grana-populacije" data-t="grane.populacije">Crecimiento y poblaciones</a>
+<a data-grana="kolektivi" href="#grana-kolektivi" data-t="grane.kolektivi">Colectivos</a>
+<a data-grana="kod" href="#grana-kod" data-t="grane.kod">Código de la vida</a>
+</nav>
+<section id="grana-biljke" class="soba" aria-labelledby="soba-biljke-naslov">
+<canvas data-scena="biljke" role="img" aria-label="Imagen viva: la copa crece hacia los puntos de atracción" data-t-aria-label="soba.biljke.slika"></canvas>
+<div class="soba-tekst">
+<h2 id="soba-biljke-naslov" data-t="soba.biljke.naslov">Plantas</h2>
+<p data-t="soba.biljke.recenica">La copa crece hacia los puntos de atracción. Tocar añade puntos, y las ramas van hacia ellos.</p>
+</div>
+<div class="kartice" data-kartice></div>
+</section>
+<section id="grana-sare" class="soba" aria-labelledby="soba-sare-naslov">
+<canvas data-scena="sare" role="img" aria-label="Imagen viva: manchas que se dividen" data-t-aria-label="soba.sare.slika"></canvas>
+<div class="soba-tekst">
+<h2 id="soba-sare-naslov" data-t="soba.sare.naslov">Patrones</h2>
+<p data-t="soba.sare.recenica">Manchas que se dividen. El dedo siembra una sustancia de la que brotan nuevas manchas.</p>
+</div>
+<div class="kartice" data-kartice></div>
+</section>
+<section id="grana-oblici" class="soba" aria-labelledby="soba-oblici-naslov">
+<canvas data-scena="oblici" role="img" aria-label="Imagen viva: las células se ordenan en panal" data-t-aria-label="soba.oblici.slika"></canvas>
+<div class="soba-tekst">
+<h2 id="soba-oblici-naslov" data-t="soba.oblici.naslov">Formas</h2>
+<p data-t="soba.oblici.recenica">Las células se ordenan en panal. Tocar añade una célula, y arrastrar la mueve.</p>
+</div>
+<div class="kartice" data-kartice></div>
+</section>
+<section id="grana-populacije" class="soba" aria-labelledby="soba-populacije-naslov">
+<canvas data-scena="populacije" role="img" aria-label="Imagen viva: poblaciones giran alrededor del equilibrio" data-t-aria-label="soba.populacije.slika"></canvas>
+<div class="soba-tekst">
+<h2 id="soba-populacije-naslov" data-t="soba.populacije.naslov">Crecimiento y poblaciones</h2>
+<p data-t="soba.populacije.recenica">Las poblaciones giran alrededor del equilibrio entre presa y depredador. Tocar coloca una nueva población.</p>
+</div>
+<div class="kartice" data-kartice></div>
+</section>
+<section id="grana-kolektivi" class="soba" aria-labelledby="soba-kolektivi-naslov">
+<canvas data-scena="kolektivi" role="img" aria-label="Imagen viva: una bandada" data-t-aria-label="soba.kolektivi.slika"></canvas>
+<div class="soba-tekst">
+<h2 id="soba-kolektivi-naslov" data-t="soba.kolektivi.naslov">Colectivos</h2>
+<p data-t="soba.kolektivi.recenica">Una bandada. Las aves siguen al dedo y, al presionar, se dispersan.</p>
+</div>
+<div class="kartice" data-kartice></div>
+</section>
+<section id="grana-kod" class="soba" aria-labelledby="soba-kod-naslov">
+<canvas data-scena="kod" role="img" aria-label="Imagen viva: el ARNm se traduce en una cadena de aminoácidos" data-t-aria-label="soba.kod.slika"></canvas>
+<div class="soba-tekst">
+<h2 id="soba-kod-naslov" data-t="soba.kod.naslov">Código de la vida</h2>
+<p data-t="soba.kod.recenica">El ARNm se traduce en una cadena de aminoácidos y muta de vez en cuando. Tocar cambia una base.</p>
+</div>
+<div class="kartice" data-kartice></div>
+</section>
+</main>
+<script src="t.js"></script>
+<script src="../jezici.js"></script>
+<script src="izdanja/spisak.js"></script>
+<script src="../sajt/scene/spisak.js"></script>
+<script src="../sajt/sajt.js"></script>
+</body>
+</html>

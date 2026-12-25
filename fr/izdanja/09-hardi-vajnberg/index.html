@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="fr" data-koren="../../../" data-strana="izdanja/09-hardi-vajnberg/index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Équilibre de Hardy–Weinberg : des gènes qui ne se perdent pas · Rast</title>
+<link rel="stylesheet" href="../../../zajednicko/stil.css">
+<link rel="alternate" hreflang="sr-Latn" href="../../../izdanja/09-hardi-vajnberg/index.html">
+<link rel="alternate" hreflang="en" href="../../../en/izdanja/09-hardi-vajnberg/index.html">
+<link rel="alternate" hreflang="de" href="../../../de/izdanja/09-hardi-vajnberg/index.html">
+<link rel="alternate" hreflang="fr" href="../../../fr/izdanja/09-hardi-vajnberg/index.html">
+<link rel="alternate" hreflang="es" href="../../../es/izdanja/09-hardi-vajnberg/index.html">
+<link rel="alternate" hreflang="ru" href="../../../ru/izdanja/09-hardi-vajnberg/index.html">
+<link rel="stylesheet" href="../../../sajt/sajt.css">
+</head>
+<body>
+<header class="glava"><a href="../../index.html">Rast · atlas des formes vivantes</a><span>Édition 09 · Code de la vie</span></header>
+<main class="izdanje">
+<h1>Équilibre de Hardy–Weinberg : des gènes qui ne se perdent pas</h1>
+<p class="uvod">Devant toi se trouve l'évolution de la fréquence de l'allèle A sur 100 générations : la courbe part de p₀ = 0,20 et monte vers l'horizontale mince de l'équilibre à 0,67, tandis que la droite en pointillés indique p sans sélection. Déplace la fréquence initiale p₀, les aptitudes AA, Aa et aa et le nombre de générations, ou bascule l'affichage sur le triangle de de Finetti.</p>
+<div class="radni">
+<div class="pano">
+<section id="prikaz" aria-label="Affichage du modèle"></section>
+<section id="kontrole" aria-label="Paramètres du modèle"></section>
+</div>
+<div class="tekst">
+<section id="objasnjenje">
+<h2>Comment fonctionne le modèle</h2>
+<p>Le modèle suit un gène avec deux allèles, A et a. <a data-vidi="hardy1908" href="#izvori">Hardy (1908)</a> a montré que lors d'un accouplement aléatoire, les proportions des génotypes <i>p</i>², 2<i>pq</i> et <i>q</i>² se maintiennent de génération en génération, de sorte que le caractère dominant n'élimine pas de lui-même le caractère récessif.</p>
+<p>La fréquence de l'allèle A est <i>p</i> = (2·AA + Aa) / (2·(AA + Aa + aa)), et <i>q</i> = 1 − <i>p</i>. À partir de ces deux valeurs, le modèle calcule les descendants : la proportion d'AA est <i>p</i>², la proportion d'Aa est 2<i>pq</i>, et la proportion d'aa est <i>q</i>². Lorsque les trois aptitudes sont égales, à partir de ces proportions on obtient les mêmes proportions dans la génération suivante, donc une génération suffit pour que l'équilibre s'établisse. La dominance n'entre pas dans le calcul : <i>p</i> dépend uniquement du nombre de copies de l'allèle A, et non de la manière dont le caractère s'exprime.</p>
+<p>L'aptitude <i>w</i> indique quelle proportion de descendants de chaque génotype atteint l'âge adulte. Lorsque tu la modifies, les proportions de descendants sont multipliées par <i>w</i> et ramenées à une somme de 1, donc <i>p</i> change. Si les aptitudes sont classées AA ≥ Aa ≥ aa et ne sont pas toutes égales, la courbe augmente ; si elles sont classées aa ≥ Aa ≥ AA et ne sont pas toutes égales, la courbe diminue. Lorsque tu fixes les trois aptitudes à 1, la courbe devient une ligne droite à <i>p</i>₀ et se superpose à la ligne en pointillés sans sélection. Lorsque tu augmentes le nombre de générations, l'image de même largeur montre un flux plus long, donc la partie initiale de la courbe se recroqueville vers la gauche.</p>
+<p>Lorsque l'hétérozygote Aa est plus adapté que les deux homozygotes, l'allèle A est avantagé lorsqu'il est rare, car alors presque chaque allèle A se trouve dans un hétérozygote, et l'allèle a est avantagé lorsqu'il est rare, car alors presque chaque allèle a se trouve dans un hétérozygote. C'est pourquoi la sélection pousse <i>p</i> vers un équilibre interne <i>p</i>* = (waa − wAa) / (wAA − 2·wAa + waa), où les deux allèles sont maintenus. Sur l'image, c'est l'horizontale mince : si tu commences en dessous, la courbe augmente, et si tu commences au-dessus, la courbe diminue. Lorsque l'hétérozygote n'est pas le plus adapté, il n'y a pas d'horizontale.</p>
+<p>Dans le triangle de de Finetti, chaque point est une composition de population, et les sommets sont les génotypes purs AA, Aa et aa. La parabole relie les compositions à l'équilibre. Les points reliés par une ligne montrent la composition des descendants avant sélection, de génération en génération. C'est pourquoi ils se trouvent tous sur la parabole : sans sélection, ils restent en un seul point, et avec sélection, ils glissent le long de la parabole vers l'équilibre ou vers un sommet.</p>
+<p class="formula"><i>p</i><sup>2</sup> + 2<i>pq</i> + <i>q</i><sup>2</sup> = 1, &nbsp; <i>p</i>′ = (<i>p</i><sup>2</sup>·<i>w</i><sub>AA</sub> + <i>pq</i>·<i>w</i><sub>Aa</sub>) / <i>w̄</i>, &nbsp; <i>w̄</i> = <i>p</i><sup>2</sup>·<i>w</i><sub>AA</sub> + 2<i>pq</i>·<i>w</i><sub>Aa</sub> + <i>q</i><sup>2</sup>·<i>w</i><sub>aa</sub></p>
+</section>
+<section id="provera">
+<h2>Ce qui est vérifié</h2>
+<p>Ces affirmations sont vérifiées par l'ordinateur sur le cœur du modèle à chaque modification de l'atlas :</p>
+<ul>
+<li><i>génotypes</i> donne les proportions par formule, et (2<i>pq</i>)² = 4<i>p</i>²<i>q</i>².</li>
+<li><i>fréquence</i> donne le même résultat pour les proportions et pour les nombres d'individus.</li>
+<li>À partir de la composition {AA: 0,5, Aa: 0, aa: 0,5}, une génération donne 0,25 / 0,5 / 0,25 et y reste.</li>
+<li><i>génération</i> avec sélection et <i>flux</i> s'accordent avec un calcul indépendant (10⁻¹²).</li>
+<li>Lors d'une sélection dirigée, <i>w̄</i> ne diminue pas, et l'allèle favorable se répand.</li>
+<li>Lors d'un avantage de l'hétérozygote (0,8 / 1 / 0,6), l'équilibre est de 2/3 et le flux y tend ; pour une sélection dirigée, <i>équilibre</i> est <i>null</i>.</li>
+<li><i>hiKvadrat</i> calcule la somme par formule, et pour un équilibre parfait 250 / 500 / 250 donne 0.</li>
+</ul>
+</section>
+<section id="granice">
+<h2>Limites du modèle</h2>
+<p class="oznaka">Un modèle, pas un organisme.</p>
+<p>Le modèle suppose une population infinie sans hasard, un accouplement aléatoire, l'absence de mutations et de migrations, des générations qui ne se chevauchent pas et une aptitude constante des génotypes. Il n'affirme donc pas comment les fréquences des allèles évolueront dans une population réelle et ne décrit aucune espèce spécifique. Le khi-deux n'est ici qu'une mesure de l'écart des nombres observés par rapport aux nombres attendus : le modèle n'utilise pas de tables et ne tire aucune conclusion sur la significativité.</p>
+</section>
+<section id="izvori">
+<h2>Sources</h2>
+<ol>
+<li data-izvor="hardy1908">Hardy, G. H. (1908). Mendelian Proportions in a Mixed Population. <i>Science 28(706): 49–50</i>. <a href="https://doi.org/10.1126/science.28.706.49">doi:10.1126/science.28.706.49</a></li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<footer class="podnozje"><span>Rast · atlas des formes vivantes</span><span>La simulation est une hypothèse, pas un organisme.</span></footer>
+<script src="../../t.js"></script>
+<script src="prevod.js"></script>
+<script src="../../../izdanja/09-hardi-vajnberg/model.js"></script>
+<script src="../../../zajednicko/okvir.js"></script>
+<script>RastOkvir.pokreni(RastModel);</script>
+<script src="../spisak.js"></script>
+<script src="../../../jezici.js"></script>
+<script src="../../../sajt/sajt.js"></script>
+</body>
+</html>

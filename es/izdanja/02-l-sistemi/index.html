@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es" data-koren="../../../" data-strana="izdanja/02-l-sistemi/index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sistemas L: la planta como reescritura · Rast</title>
+<link rel="stylesheet" href="../../../zajednicko/stil.css">
+<link rel="alternate" hreflang="sr-Latn" href="../../../izdanja/02-l-sistemi/index.html">
+<link rel="alternate" hreflang="en" href="../../../en/izdanja/02-l-sistemi/index.html">
+<link rel="alternate" hreflang="de" href="../../../de/izdanja/02-l-sistemi/index.html">
+<link rel="alternate" hreflang="fr" href="../../../fr/izdanja/02-l-sistemi/index.html">
+<link rel="alternate" hreflang="es" href="../../../es/izdanja/02-l-sistemi/index.html">
+<link rel="alternate" hreflang="ru" href="../../../ru/izdanja/02-l-sistemi/index.html">
+<link rel="stylesheet" href="../../../sajt/sajt.css">
+</head>
+<body>
+<header class="glava"><a href="../../index.html">Rast · atlas de formas vivas</a><span>Edición 02 · Plantas</span></header>
+<main class="izdanje">
+<h1>Sistemas L: la planta como reescritura</h1>
+<p class="uvod">Ante usted hay una planta surgida de una sola letra y algunas reglas de reescritura. Elija el sistema, el número de pasos y el ángulo de giro: la tortuga lee la cadena reescrita y dibuja la forma.</p>
+<div class="radni">
+<div class="pano">
+<section id="prikaz" aria-label="Vista del modelo"></section>
+<section id="kontrole" aria-label="Parámetros del modelo"></section>
+</div>
+<div class="tekst">
+<section id="objasnjenje">
+<h2>Cómo funciona el modelo</h2>
+<p>La planta de la imagen no se dibujó trazo a trazo. Surgió de una sola letra y algunas reglas que se repiten, por lo que todo el dibujo puede describirse con una sola línea de texto. A tal descripción se le llama L-sistema.</p>
+<p>El modelo funciona en dos pasos. Primero la reescritura: a partir del axioma y las reglas de forma “símbolo → reemplazo”, cada paso reemplaza todos los símbolos de la cadena simultáneamente, y un símbolo sin regla permanece igual. Después de <i>n</i> pasos se obtiene una nueva cadena. Segundo el dibujo: la tortuga lee esa cadena letra por letra. Las letras F y G significan avanzar dibujando un segmento, la f pequeña avanzar sin dibujar, el plus girar a la izquierda, el menos a la derecha, y los corchetes recuerdan la posición y la dirección para devolver la tortuga al lugar memorizado. La dirección 90° es hacia arriba, y 0° hacia la derecha.</p>
+<p><a data-vidi="lindenmayer1968a" href="#izvori">Lindenmayer (1968)</a> introdujo estos sistemas como modelo matemático del desarrollo de filamentos pluricelulares, en el que todas las células se reescriben simultáneamente. <a data-vidi="prusinkiewicz1990" href="#izvori">Prusinkiewicz y Lindenmayer (1990)</a> en el libro “The Algorithmic Beauty of Plants” interpretan la cadena como el movimiento de una tortuga y así dibujan plantas.</p>
+<p>Añada un paso y la cadena se vuelve más larga, y el dibujo más complejo: en la curva de Koch el número de letras F crece como 5<sup><i>n</i></sup>, por lo que ya el tercer paso da 125 segmentos. Cambie el ángulo de giro y las mismas reglas dan otra imagen: bajo 90° la curva se dobla en formas cuadrangulares, y con un ángulo pequeño las ramas se separan. Elija otro sistema y solo cambia la regla, así del mismo modo surgen una espiga, un arbusto o un árbol.</p>
+<p class="formula"><i>ω</i><sub><i>n</i>+1</sub> = <i>P</i>(<i>ω</i><sub><i>n</i></sub>)</p>
+</section>
+<section id="provera">
+<h2>Qué se verifica</h2>
+<p>Estas afirmaciones el ordenador las verifica sobre el núcleo del modelo en cada cambio del atlas:</p>
+<ul>
+<li>Alga A→AB, B→A: las longitudes de la cadena para n = 0..12 son 1, 2, 3, 5, 8, …, 377, y el cuarto paso es ABAABABA.</li>
+<li>prepisi('F+X', {X:'XX'}, 2) da F+XXXX, y prepisi('AB', {A:'B', B:'A'}, 1) da BA.</li>
+<li>Curva de Koch F→F+F-F-F+F: después de n pasos hay 5<sup><i>n</i></sup> letras F; después de tres pasos, con ángulo 90° y dirección inicial 0, el dibujo tiene 125 segmentos y termina en (27, 0).</li>
+</ul>
+</section>
+<section id="granice">
+<h2>Límites del modelo</h2>
+<p class="oznaka">Modelo, no organismo.</p>
+<p>Este modelo no describe ninguna planta en particular ni afirma que las plantas crezcan exactamente así. En él no hay células, tejidos, luz, agua ni vecinos: una cadena de símbolos se reescribe sola, y la tortuga solo la dibuja. No hay azar ni entorno: la misma cadena siempre da la misma planta, y ni dos plantas reales de la misma especie son iguales. Los números de pasos y los ángulos se eligen para que la imagen sea legible, no para medirse en material vivo. La forma que ve es una hipótesis sobre cómo una regla pequeña puede crear una imagen compleja — nada más que eso.</p>
+</section>
+<section id="izvori">
+<h2>Fuentes</h2>
+<ol>
+<li data-izvor="lindenmayer1968a">Lindenmayer, A. (1968). Mathematical models for cellular interactions in development I. Filaments with one-sided inputs. <i>Journal of Theoretical Biology 18(3): 280–299</i>. <a href="https://doi.org/10.1016/0022-5193(68)90079-9">doi:10.1016/0022-5193(68)90079-9</a></li>
+<li data-izvor="prusinkiewicz1990">Prusinkiewicz, P., Lindenmayer, A. (1990). The Algorithmic Beauty of Plants. <i>Springer, New York</i>. <a href="https://doi.org/10.1007/978-1-4613-8476-2">doi:10.1007/978-1-4613-8476-2</a></li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<footer class="podnozje"><span>Rast · atlas de formas vivas</span><span>La simulación es una hipótesis, no un organismo.</span></footer>
+<script src="../../t.js"></script>
+<script src="prevod.js"></script>
+<script src="../../../izdanja/02-l-sistemi/model.js"></script>
+<script src="../../../zajednicko/okvir.js"></script>
+<script>RastOkvir.pokreni(RastModel);</script>
+<script src="../spisak.js"></script>
+<script src="../../../jezici.js"></script>
+<script src="../../../sajt/sajt.js"></script>
+</body>
+</html>

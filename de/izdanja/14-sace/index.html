@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="de" data-koren="../../../" data-strana="izdanja/14-sace/index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Waben: die kürzeste Wand für dieselbe Fläche · Rast</title>
+<link rel="stylesheet" href="../../../zajednicko/stil.css">
+<link rel="alternate" hreflang="sr-Latn" href="../../../izdanja/14-sace/index.html">
+<link rel="alternate" hreflang="en" href="../../../en/izdanja/14-sace/index.html">
+<link rel="alternate" hreflang="de" href="../../../de/izdanja/14-sace/index.html">
+<link rel="alternate" hreflang="fr" href="../../../fr/izdanja/14-sace/index.html">
+<link rel="alternate" hreflang="es" href="../../../es/izdanja/14-sace/index.html">
+<link rel="alternate" hreflang="ru" href="../../../ru/izdanja/14-sace/index.html">
+<link rel="stylesheet" href="../../../sajt/sajt.css">
+</head>
+<body>
+<header class="glava"><a href="../../index.html">Rast · atlas lebendiger Formen</a><span>Ausgabe 14 · Formen</span></header>
+<main class="izdanje">
+<h1>Waben: die kürzeste Wand für dieselbe Fläche</h1>
+<p class="uvod">Du siehst drei Netze von Zellen mit der Fläche 1, nebeneinander: Dreiecke, Quadrate und Sechsecke. Verschiebe k, um die Fliesengröße zu ändern, oder wähle die Ansicht einer einzelnen Zelle und ihres Umfangs.</p>
+<div class="radni">
+<div class="pano">
+<section id="prikaz" aria-label="Modellansicht"></section>
+<section id="kontrole" aria-label="Modellparameter"></section>
+</div>
+<div class="tekst">
+<section id="objasnjenje">
+<h2>Wie das Modell funktioniert</h2>
+<p>Alle Zellen in diesem Netz haben die Fläche 1. Ein regelmäßiges n-Eck der Fläche A hat die Seite s = √(4·A·tg(π/n)/n) und den Umfang n·s = 2·√(A·n·tg(π/n)). Wenn n wächst, fällt n·tg(π/n) gegen π, daher sinkt der Umfang einer Zelle gleicher Fläche und bleibt über dem Umfang des Kreises 2·√(π·A). Der Kreis hat den kürzesten Umfang für eine gegebene Fläche, füllt die Ebene aber nicht ohne Lücken aus. <a data-vidi="hales2001" href="#izvori">Hales (2001)</a> hat bewiesen, dass das sechseckige Netz die Ebene in Zellen gleicher Fläche mit dem kleinsten Gesamtumfang teilt. Im Netz teilt sich jede innere Wand zwei benachbarte Zellen, daher entfällt auf eine Zelle die Hälfte ihres Umfangs; die Wand pro Fläche ist deshalb Umfang/(2·A) = √(n·tg(π/n)/A). Nur drei regelmäßige Netze füllen die Ebene aus, denn um jede Ecke herum muss eine ganze Anzahl von Zellen stehen, und das geschieht nur für n = 3, 4 und 6. Für A = 1 beträgt die Wand pro Fläche ≈ 1,8612 beim Sechseck, 2 beim Quadrat und ≈ 2,2795 beim Dreieck: Das Sechseck verbraucht ≈ 0,9306 der Wand des Quadrats und √(2/3) ≈ 0,8165 der Wand des Dreiecks. Wenn du k erhöhst, hat die Fliese mehr Zellen, und der Anteil der Randwände, die vollständig gezählt werden, sinkt, daher nähert sich die Gesamtwand pro Fläche dem Grenzwert. In der Ansicht einer einzelnen Zelle siehst ein Dreieck, ein Quadrat, ein Sechseck und einen Kreis der Fläche 1, und unter jedem seinen Umfang, der in die Länge gelegt ist; k ändert diese Ansicht nicht.</p>
+<p class="formula">s = √(4·<i>A</i>·tg(π/<i>n</i>)/<i>n</i>), und die Wand pro Flächeneinheit = √(<i>n</i>·tg(π/<i>n</i>)/<i>A</i>).</p>
+</section>
+<section id="provera">
+<h2>Was geprüft wurde</h2>
+<p>Diese Behauptungen prüft der Computer gegenüber dem Modellkern bei jeder Änderung des Atlas:</p>
+<ul>
+<li>Für A = 2,5 ist der Umfang des Dreiecks √(12·√3·A), des Quadrats 4·√A und des Sechsecks √(8·√3·A); ein Quadrat der Fläche 9 hat die Seite 3, und ein Sechseck der Fläche 6·√3 hat die Seite 2.</li>
+<li>Der Umfangüberschuss gegenüber dem Kreis gleicher Fläche beträgt ≈ 0,0501 für das Sechseck und ≈ 0,1284 für das Quadrat (1e-12).</li>
+<li>Die Wand pro Flächeneinheit für A = 1 beträgt 12^(1/4) ≈ 1,8612 für das Sechseck, 2 für das Quadrat und ≈ 2,2795 für das Dreieck; das Verhältnis Sechseck/Quadrat ist 12^(1/4)/2 ≈ 0,9306.</li>
+<li>Für eine Fliese k × k ist die Anzahl der Wände 3·k² + 2·k für Dreiecke, 2·k·(k + 1) für Quadrate und 3·k² + 4·k − 1 für Sechsecke, und die Gesamtlänge ist Anzahl der Wände · s (1e-9).</li>
+</ul>
+</section>
+<section id="granice">
+<h2>Grenzen des Modells</h2>
+<p class="oznaka">Ein Modell, kein Organismus.</p>
+<p>Hales' Theorem gilt für jede Teilung der Ebene in Zellen gleicher Fläche, und dieses Modell vergleicht nur drei regelmäßige Netze: Dreiecke, Quadrate und Sechsecke. Der Kreis füllt die Ebene nicht aus, daher ist sein Umfang nur eine untere Grenze für den Umfang einer Zelle, nicht für ein Netz. Die Randwände der Fliese werden vollständig gezählt, daher ist die Wand pro Fläche in einer kleinen Fliese größer als der Grenzwert. Das Modell behauptet nicht, wie Zellen entstehen noch warum die Natur sie wählt.</p>
+</section>
+<section id="izvori">
+<h2>Quellen</h2>
+<ol>
+<li data-izvor="hales2001">Hales, T. C. (2001). The Honeycomb Conjecture. <i>Discrete & Computational Geometry 25(1): 1–22</i>. <a href="https://doi.org/10.1007/s004540010071">doi:10.1007/s004540010071</a></li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<footer class="podnozje"><span>Rast · atlas lebendiger Formen</span><span>Die Simulation ist eine Hypothese, kein Organismus.</span></footer>
+<script src="../../t.js"></script>
+<script src="prevod.js"></script>
+<script src="../../../izdanja/14-sace/model.js"></script>
+<script src="../../../zajednicko/okvir.js"></script>
+<script>RastOkvir.pokreni(RastModel);</script>
+<script src="../spisak.js"></script>
+<script src="../../../jezici.js"></script>
+<script src="../../../sajt/sajt.js"></script>
+</body>
+</html>

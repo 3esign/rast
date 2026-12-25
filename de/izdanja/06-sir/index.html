@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="de" data-koren="../../../" data-strana="izdanja/06-sir/index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Epidemie: das SIR-Modell von Kermack und McKendrick · Rast</title>
+<link rel="stylesheet" href="../../../zajednicko/stil.css">
+<link rel="alternate" hreflang="sr-Latn" href="../../../izdanja/06-sir/index.html">
+<link rel="alternate" hreflang="en" href="../../../en/izdanja/06-sir/index.html">
+<link rel="alternate" hreflang="de" href="../../../de/izdanja/06-sir/index.html">
+<link rel="alternate" hreflang="fr" href="../../../fr/izdanja/06-sir/index.html">
+<link rel="alternate" hreflang="es" href="../../../es/izdanja/06-sir/index.html">
+<link rel="alternate" hreflang="ru" href="../../../ru/izdanja/06-sir/index.html">
+<link rel="stylesheet" href="../../../sajt/sajt.css">
+</head>
+<body>
+<header class="glava"><a href="../../index.html">Rast · atlas lebendiger Formen</a><span>Ausgabe 06 · Wachstum und Populationen</span></header>
+<main class="izdanje">
+<h1>Epidemie: das SIR-Modell von Kermack und McKendrick</h1>
+<p class="uvod">Beim Öffnen siehst du den Verlauf der Epidemie über die Zeit: drei Kurven – anfällige, infizierte und genesene – und eine dünne horizontale Linie bei 1/R<sub>0</sub> über der Kurve der Anfälligen. Verschiebe β, γ, den anfänglichen Anteil der Infizierten, den anfänglichen Anteil der Immunen und die Darstellung, und beobachte, wie sich die Kurven und die Schwellenlinie verschieben.</p>
+<div class="radni">
+<div class="pano">
+<section id="prikaz" aria-label="Darstellung des Modells"></section>
+<section id="kontrole" aria-label="Modellparameter"></section>
+</div>
+<div class="tekst">
+<section id="objasnjenje">
+<h2>Wie das Modell funktioniert</h2>
+<p>β ist die Ansteckungsrate: Sie bestimmt, wie leicht sich die Infektion bei einem Treffen zwischen Infiziertem und Anfälligem überträgt. γ ist die Genesungsrate: der Anteil der Infizierten, der pro Zeiteinheit gesund wird und zu den Genesenen übergeht, daher ist 1/γ die durchschnittliche Krankheitsdauer. Anfällige verschwinden mit der Rate β·<i>s</i>·<i>i</i>, Infizierte bekommen ebenso viele hinzugefügt und verlieren γ·<i>i</i>; Genesene wachsen genau so stark, wie Infizierte verschwinden.</p>
+<p>Es gibt immer mehr Infizierte, solange β·<i>s</i> größer als γ ist, denn dann kommt jedem Infizierten mehr neue hinzu, als genesen. Da die Basisreproduktionszahl R<sub>0</sub> = β/γ ist, ist diese Bedingung dasselbe wie <i>s</i> größer als 1/R<sub>0</sub>. Am Anfang ist <i>s</i> = <i>s</i><sub>0</sub>, daher ist die Schwelle R<sub>0</sub>·<i>s</i><sub>0</sub> = 1: darüber wächst die Epidemie, darunter gibt es immer weniger Infizierte. Im Verlauf der Krankheit werden weniger Anfällige, daher sinkt β·<i>s</i> auf γ ab.</p>
+<p>Der Höhepunkt kommt genau dann, wenn <i>s</i> auf 1/R<sub>0</sub> fällt. Dann ist β·<i>s</i> = γ, also d<i>i</i>/d<i>t</i> = 0 und die Kurve der Infizierten hört auf zu wachsen: Vor diesem Punkt steckt jeder Infizierte im Durchschnitt mehr als einen neuen an, danach weniger als einen. Deshalb ist die Linie bei 1/R<sub>0</sub> eine horizontale Linie über der Kurve der Anfälligen: Sobald die Kurve sie schneidet, sind die Infizierten am Höhepunkt.</p>
+<p>Die Epidemie klingt ab, obwohl noch Anfällige da sind, weil sich die Infizierten dann schneller erholen, als neue Anfällige finden. Jeder Infizierte steckt im Durchschnitt weniger als einen an, daher werden es immer weniger, und die Infektion erlischt von selbst. <a data-vidi="kermack1927" href="#izvori">Kermack und McKendrick (1927)</a> stellten die mathematische Theorie der Verbreitung von Infektionen in einer geschlossenen Population auf und zeigten, dass eine Epidemie enden kann, bevor alle Anfälligen angesteckt sind.</p>
+<p class="formula">d<i>s</i>/d<i>t</i> = −β·<i>s</i>·<i>i</i>, d<i>i</i>/d<i>t</i> = β·<i>s</i>·<i>i</i> − γ·<i>i</i>, d<i>r</i>/d<i>t</i> = γ·<i>i</i>; <i>s</i> + <i>i</i> + <i>r</i> = 1, R<sub>0</sub> = β/γ, und <i>s</i><sup>∞</sup> ist der Anteil der Anfälligen am Ende.</p>
+</section>
+<section id="provera">
+<h2>Was geprüft wurde</h2>
+<p>Der Computer prüft diese Behauptungen am Modellkern bei jeder Änderung des Atlas:</p>
+<ul>
+<li>Die Basisreproduktionszahl ist 2,5, und die Ableitung im Punkt (0,9; 0,1) ist (−0,045; 0,025; 0,02).</li>
+<li>Die Lösung stimmt mit einer unabhängigen Berechnung nach Runge–Kutta vierter Ordnung auf 10⁻⁹ überein; s + i + r = 1 auf 10⁻¹²; s nimmt nur ab, r nimmt nur zu.</li>
+<li>Die Größe s + i − ln(s)/R₀ ändert sich entlang der Lösung nicht (10⁻⁸).</li>
+<li>Der Höhepunkt nach Formel stimmt mit dem Maximum in der Lösung überein (10⁻⁶).</li>
+<li>Der endgültige Anteil der Anfälligen löst seine Gleichung und stimmt mit dem Ende der langen Lösung überein (10⁻⁵); für R₀ = 2 stecken sich etwa 79,7 % der Bevölkerung an.</li>
+<li>Unter der Schwelle (R₀·s₀ &lt; 1) gibt es nur immer weniger Infizierte.</li>
+</ul>
+</section>
+<section id="granice">
+<h2>Grenzen des Modells</h2>
+<p class="oznaka">Ein Modell, kein Organismus.</p>
+<p>Darin trifft jeder jeden gleichermaßen, niemand ist näher oder ferner von der Ansteckung. Es gibt keine Geburt, keinen Tod und keinen Verlust der Immunität: Die Population ist geschlossen, und Genesene bleiben für immer genesen. Die Zahlen sind Anteile ohne Zufall, daher kennt das Modell nicht das Aussterben der Infektion in einer kleinen Gruppe, wo der Zufall entscheidet. Dies ist keine Prognose einer realen Krankheit, sondern eine Berechnung dessen, was aus drei einfachen Annahmen folgt.</p>
+</section>
+<section id="izvori">
+<h2>Quellen</h2>
+<ol>
+<li data-izvor="kermack1927">Kermack, W. O., McKendrick, A. G. (1927). A contribution to the mathematical theory of epidemics. <i>Proceedings of the Royal Society of London. Series A 115(772): 700–721</i>. <a href="https://doi.org/10.1098/rspa.1927.0118">doi:10.1098/rspa.1927.0118</a></li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<footer class="podnozje"><span>Rast · atlas lebendiger Formen</span><span>Die Simulation ist eine Hypothese, kein Organismus.</span></footer>
+<script src="../../t.js"></script>
+<script src="prevod.js"></script>
+<script src="../../../izdanja/06-sir/model.js"></script>
+<script src="../../../zajednicko/okvir.js"></script>
+<script>RastOkvir.pokreni(RastModel);</script>
+<script src="../spisak.js"></script>
+<script src="../../../jezici.js"></script>
+<script src="../../../sajt/sajt.js"></script>
+</body>
+</html>
