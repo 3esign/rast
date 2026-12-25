@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en" data-koren="../../../" data-strana="izdanja/04-murray/index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Murray's law: how a blood vessel branches · Rast</title>
+<link rel="stylesheet" href="../../../zajednicko/stil.css">
+<link rel="alternate" hreflang="sr-Latn" href="../../../izdanja/04-murray/index.html">
+<link rel="alternate" hreflang="en" href="../../../en/izdanja/04-murray/index.html">
+<link rel="stylesheet" href="../../../sajt/sajt.css">
+</head>
+<body>
+<header class="glava"><a href="../../index.html">Rast · atlas of living forms</a><span>Edition 04 · Forms</span></header>
+<main class="izdanje">
+<h1>Murray's law: how a blood vessel branches</h1>
+<p class="uvod">A blood vessel branches into two branches, and the radii and angles are not arbitrary: one law determines them. Move the ratio of thin to thick branch, depth and length, and watch how the tree changes.</p>
+<div class="radni">
+<div class="pano">
+<section id="prikaz" aria-label="Model display"></section>
+<section id="kontrole" aria-label="Model parameters"></section>
+</div>
+<div class="tekst">
+<section id="objasnjenje">
+<h2>How the model works</h2>
+<p>A branching blood vessel does not divide at random. <a data-vidi="murray1926a" href="#izvori">Murray (1926)</a> derived from the principle of least work, which sums the work needed to push blood through the vessel and the cost of maintaining the blood itself, that flow is proportional to the cube of the radius. From this follows the branching law: the cube of the radius of the vessel before branching equals the sum of the cubes of the radii of the two branches. <a data-vidi="murray1926b" href="#izvori">Murray (1926)</a> applied the same principle to the branching angle of arteries.</p>
+<p>A vessel cannot be too wide or too narrow. A too wide vessel requires a lot of blood for its maintenance, and a too narrow one consumes a lot of work to push blood. These two costs pull in opposite directions, so a vessel that is neither too wide nor too narrow is the one that satisfies the law.</p>
+<p>In the model, the ratio of thin to thick branch is <i>odnos</i> = <i>r</i><sub>2</sub>/<i>r</i><sub>1</sub>. The thick branch has radius <i>r</i><sub>1</sub> = <i>r</i><sub>0</sub> / (1 + <i>odnos</i><sup>3</sup>)<sup>1/3</sup>, and the thin one <i>r</i><sub>2</sub> = <i>odnos</i> · <i>r</i><sub>1</sub>. Branching angles from the parent direction are calculated from fourth powers of radii: cos θ<sub>1</sub> = (<i>r</i><sub>0</sub><sup>4</sup> + <i>r</i><sub>1</sub><sup>4</sup> − <i>r</i><sub>2</sub><sup>4</sup>) / (2 · <i>r</i><sub>0</sub><sup>2</sup> · <i>r</i><sub>1</sub><sup>2</sup>), and for θ<sub>2</sub> the roles of the two branches are swapped. Each segment is long <i>dužina</i> · <i>r</i>; the thick branch turns to one side, and the thin one to the other, and the side of the thick branch alternates by level.</p>
+<p>When one branch is much thinner, little blood flows into it, so the thick branch almost continues the parent direction, and the thin one leaves almost at a right angle: at a ratio of 0.02 the thin branch leaves at an angle between 85° and 90°, and the thick one turns less than 1°. When you move the ratio toward 1, the tree becomes symmetric and both branches turn by about 37.47°. Each next level has twice as many segments, and the sum of cubes of radii at each level remains 1. The display "One branch enlarged" shows only one node, with a dashed line of the parent direction and arcs of both angles.</p>
+<p class="formula"><i>r</i><sub>0</sub><sup>3</sup> = <i>r</i><sub>1</sub><sup>3</sup> + <i>r</i><sub>2</sub><sup>3</sup></p>
+</section>
+<section id="provera">
+<h2>What is verified</h2>
+<p>The computer verifies these claims against the model core at every atlas change:</p>
+<ul>
+<li>For ratios 1, 0.8, 0.5, 0.2 and 0.05 holds <i>r</i><sub>1</sub><sup>3</sup> + <i>r</i><sub>2</sub><sup>3</sup> = <i>r</i><sub>0</sub><sup>3</sup> and <i>r</i><sub>2</sub>/<i>r</i><sub>1</sub> = ratio.</li>
+<li>At ratio 1 each branch turns by arccos(2<sup>−1/3</sup>) ≈ 37.47°.</li>
+<li>Balance at each node (for example for ratio 0.7): <i>r</i><sub>1</sub><sup>2</sup> · cos θ<sub>1</sub> + <i>r</i><sub>2</sub><sup>2</sup> · cos θ<sub>2</sub> = <i>r</i><sub>0</sub><sup>2</sup> and <i>r</i><sub>1</sub><sup>2</sup> · sin θ<sub>1</sub> = <i>r</i><sub>2</sub><sup>2</sup> · sin θ<sub>2</sub>.</li>
+<li>For ratio 0.02 the thin branch leaves at an angle between 85° and 90°, and the thick one turns less than 1°.</li>
+<li>A tree with ratio 0.7 and depth 5 has 63 segments; the sum of cubes of radii at each level is 1, and each node has exactly two children that start at the end of the parent.</li>
+</ul>
+</section>
+<section id="granice">
+<h2>Model limits</h2>
+<p class="oznaka">Model, not organism.</p>
+<p>The law assumes steady, layered flow through rigid tubes. Real vessels deviate from this, so their radii and angles differ from the calculated ones. Segment length proportional to radius, same ratio at each node, and drawing in a plane are choices of this display, not Murray's. Branches of the drawn tree may overlap. The model does not describe growth, but only the geometry of one branching, and it does not determine the shape of any real organ.</p>
+</section>
+<section id="izvori">
+<h2>Sources</h2>
+<ol>
+<li data-izvor="murray1926a">Murray, C. D. (1926). The Physiological Principle of Minimum Work. <i>Proceedings of the National Academy of Sciences 12(3): 207–214</i>. <a href="https://doi.org/10.1073/pnas.12.3.207">doi:10.1073/pnas.12.3.207</a></li>
+<li data-izvor="murray1926b">Murray, C. D. (1926). The Physiological Principle of Minimum Work Applied to the Angle of Branching of Arteries. <i>Journal of General Physiology 9(6): 835–841</i>. <a href="https://doi.org/10.1085/jgp.9.6.835">doi:10.1085/jgp.9.6.835</a></li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<footer class="podnozje"><span>Rast · atlas of living forms</span><span>Simulation is a hypothesis, not an organism.</span></footer>
+<script src="../../t.js"></script>
+<script src="prevod.js"></script>
+<script src="../../../izdanja/04-murray/model.js"></script>
+<script src="../../../zajednicko/okvir.js"></script>
+<script>RastOkvir.pokreni(RastModel);</script>
+<script src="../spisak.js"></script>
+<script src="../../../jezici.js"></script>
+<script src="../../../sajt/sajt.js"></script>
+</body>
+</html>

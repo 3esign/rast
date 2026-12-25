@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="sr-Latn" data-koren="../../" data-strana="izdanja/03-lotka-volterra/index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lovac i plen: jednačine Lotke i Volterre · Rast</title>
+<link rel="stylesheet" href="../../zajednicko/stil.css">
+<link rel="stylesheet" href="../../sajt/sajt.css">
+</head>
+<body>
+<header class="glava"><a href="../../index.html">Rast · atlas živih oblika</a><span>Izdanje 03 · Rast i populacije</span></header>
+<main class="izdanje">
+<h1>Lovac i plen: jednačine Lotke i Volterre</h1>
+<p class="uvod">Na slici je krug koji plen i lovac opisuju zajedno: plen se čita vodoravno, lovac uspravno. Pomeri stope rasta i susreta i gledaj kako se krug širi ili skuplja. Prikaz „Tok u vremenu“ pokazuje iste brojnosti kao dve krive.</p>
+<div class="radni">
+<div class="pano">
+<section id="prikaz" aria-label="Prikaz modela"></section>
+<section id="kontrole" aria-label="Parametri modela"></section>
+</div>
+<div class="tekst">
+<section id="objasnjenje">
+<h2>Kako model radi</h2>
+<p>Kad se jedna vrsta hrani drugom, brojnost obe može da raste i opada u ritmu, a lovac kasni za plenom. <a data-vidi="lotka1920" href="#izvori">Lotka (1920)</a> je analizirao takve ritmičke, oscilatorne odnose u sistemu u kome se jedna vrsta hrani drugom, a <a data-vidi="volterra1926" href="#izvori">Volterra (1926)</a> je matematički opisao kolebanja brojnosti vrsta koje žive zajedno. Jednačine nose oba imena.</p>
+<p>Model ima četiri člana. Plen <i>x</i> bez lovca raste stopom α. Član β·<i>x</i>·<i>y</i> je gubitak plena u susretima: susreta ima srazmerno i broju plena i broju lovaca. Lovac <i>y</i> iz istih susreta dobija δ·<i>x</i>·<i>y</i>, a bez plena opada stopom γ.</p>
+<p>Lovac kasni jer raste tek kad plena ima mnogo. Kad plen naraste, lovac dobija hranu i umnožava se; pojačan lov obara plen; lovac tada gladuje i opada, a plen ponovo raste. Ravnoteža je tačka (γ/δ, α/β) u kojoj su oba izvoda nula: ko krene iz nje, tu i ostaje.</p>
+<p>Svaka druga putanja je zatvorena kriva oko ravnoteže. Razlog je veličina V = δ·<i>x</i> − γ·ln <i>x</i> + β·<i>y</i> − α·ln <i>y</i>, koja se duž rešenja ne menja: putanja ostaje na jednoj „izohipsi“ te veličine i vraća se u početnu tačku. Zato veličina kruga zauvek zavisi od početnog stanja. Blizu ravnoteže jedan krug traje 2π/√(αγ).</p>
+<p>Kad pomeriš parametre: veće α podiže ravnotežni broj lovaca α/β, a veće δ spušta ravnotežni broj plena γ/δ. Početak bliži ravnoteži daje manji krug, čiji je ritam bliži 2π/√(αγ). Početak daleko od nje daje izdužen krug, sa naglim skokom plena i dugim padom. Račun na slici je klasični Runge–Kutta četvrtog reda.</p>
+<p class="formula">d<i>x</i>/d<i>t</i> = α<i>x</i> − β<i>x</i><i>y</i> &nbsp;·&nbsp; d<i>y</i>/d<i>t</i> = δ<i>x</i><i>y</i> − γ<i>y</i></p>
+</section>
+<section id="provera">
+<h2>Šta je provereno</h2>
+<p>Ove tvrdnje računar proverava nad jezgrom modela pri svakoj izmeni atlasa (α = 2/3, β = 4/3, γ = δ = 1):</p>
+<ul>
+<li>Ravnoteža je (γ/δ, α/β) = (1; 0,5), izvod u njoj je nula, a rešenje koje počne u njoj tu i ostaje.</li>
+<li>Rešenje iz (1,2; 1,1) poklapa se sa nezavisnim računom Runge–Kutta četvrtog reda na 10⁻⁹, a greška pri prepolovljenom koraku padne 12 do 20 puta.</li>
+<li>Veličina V se duž tog rešenja, kroz 20 jedinica vremena, menja za manje od 10⁻⁹.</li>
+<li>Period malih oscilacija oko ravnoteže je 2π/√(αγ), na 0,5 %.</li>
+<li>Bez susreta (β = δ = 0) plen raste kao e^(αt), a lovac opada kao e^(−γt).</li>
+</ul>
+</section>
+<section id="granice">
+<h2>Granice modela</h2>
+<p class="oznaka">Model, ne organizam.</p>
+<p>Model ne tvrdi da je brojnost ijedne stvarne vrste određena samo susretima. U njemu nema prostora ni starosti: sve jedinke su iste i svaka se sreće sa svakom podjednako, pa je stopa susreta β·x·y tek najjednostavnija pretpostavka. Nema ni slučaja: isti početni brojevi uvek daju istu putanju, bez godina sreće i nesreće. Nema sezone, bolesti, starosti, migracije, ograničene hrane za plen ni zasićenja lovca, pa zato krug nikada ne prelazi u mirnu ravnotežu ili haos. Stvarne populacije se retko ponašaju ovako pravilno, a kad osciluju, razlog često nije samo odnos lovca i plena. Model je računska vežba o mehanizmu povratne sprege, ne opis nijednog konkretnog ekosistema.</p>
+</section>
+<section id="izvori">
+<h2>Izvori</h2>
+<ol>
+<li data-izvor="lotka1920">Lotka, A. J. (1920). Analytical Note on Certain Rhythmic Relations in Organic Systems. <i>Proceedings of the National Academy of Sciences 6(7): 410–415</i>. <a href="https://doi.org/10.1073/pnas.6.7.410">doi:10.1073/pnas.6.7.410</a></li>
+<li data-izvor="volterra1926">Volterra, V. (1926). Fluctuations in the Abundance of a Species considered Mathematically. <i>Nature 118(2972): 558–560</i>. <a href="https://doi.org/10.1038/118558a0">doi:10.1038/118558a0</a></li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<footer class="podnozje"><span>Rast · atlas živih oblika</span><span>Simulacija je hipoteza, ne organizam.</span></footer>
+<script src="../../t.js"></script>
+<script src="model.js"></script>
+<script src="../../zajednicko/okvir.js"></script>
+<script>RastOkvir.pokreni(RastModel);</script>
+<script src="../spisak.js"></script>
+<script src="../../jezici.js"></script>
+<script src="../../sajt/sajt.js"></script>
+</body>
+</html>

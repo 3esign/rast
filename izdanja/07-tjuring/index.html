@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="sr-Latn" data-koren="../../" data-strana="izdanja/07-tjuring/index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tjuringove šare: reakcija i difuzija · Rast</title>
+<link rel="stylesheet" href="../../zajednicko/stil.css">
+<link rel="stylesheet" href="../../sajt/sajt.css">
+</head>
+<body>
+<header class="glava"><a href="../../index.html">Rast · atlas živih oblika</a><span>Izdanje 07 · Šare</span></header>
+<main class="izdanje">
+<h1>Tjuringove šare: reakcija i difuzija</h1>
+<p class="uvod">Pri otvaranju gledaš šaru polja <i>u</i> na mreži 40 × 40: svetla i tamna polja raspoređena u pege. Pomeri a, b, odnos difuzije d, veličinu mreže i prikaz, pa gledaj kako se šara zgušnjava, postaje krupnija ili nestaje.</p>
+<div class="radni">
+<div class="pano">
+<section id="prikaz" aria-label="Prikaz modela"></section>
+<section id="kontrole" aria-label="Parametri modela"></section>
+</div>
+<div class="tekst">
+<section id="objasnjenje">
+<h2>Kako model radi</h2>
+<p>Na ravni žive dve supstance, <i>u</i> i <i>v</i>. Reakcija ih stvara i troši, a difuzija ih širi: supstanca <i>v</i> širi se <i>d</i> puta brže od <i>u</i>. <a data-vidi="turing1952" href="#izvori">Turing (1952)</a> je pokazao da dve supstance koje reaguju i šire se različitom brzinom mogu da iz skoro ravnomernog stanja same naprave pravilnu šaru, i predložio to kao osnovu nastanka oblika u razvoju. <a data-vidi="schnakenberg1979" href="#izvori">Schnakenberg (1979)</a> je proučavao jednostavne hemijske reakcije sa dve supstance, i reakcija ovog modela nosi njegovo ime.</p>
+<p>Zašto difuzija, koja inače sve izravnava, ovde pravi šaru? Zato što dve supstance ne izravnava podjednako. Gde je <i>u</i> malo više, reakcija ga stvara još više i pri tome troši <i>v</i>. Bez difuzije se to pojačavanje, pri podrazumevanim <i>a</i> i <i>b</i>, samo ugasi: <i>v</i> se na tom mestu potroši i polje se vrati u ravnotežu. Kad se <i>v</i> širi mnogo brže od <i>u</i>, novo <i>v</i> stalno dotiče iz okoline, pa vrh <i>u</i> nastavlja da raste, a okolina ostaje bez <i>v</i> i u njoj <i>u</i> opada. Tako nastaju vrh i udolina oko njega.</p>
+<p>Prag je <i>d</i><sub>c</sub>: najmanji odnos difuzije za koji neki talas uopšte raste. Ispod praga svaki talas jenjava i polje ostaje skoro ravnomerno; iznad praga talasi rastu, dok ih nelinearnost reakcije ne zaustavi. Šara ima svoju talasnu dužinu zato što brzina rasta zavisi od talasnog broja <i>k</i>: najbrže raste talas oko <i>k</i><sub>max</sub>, pa se njegova dužina 2π/<i>k</i><sub>max</sub> nametne svemu ostalom. Što je <i>d</i> veće, <i>k</i><sub>max</sub> je manji, pa je šara krupnija. Kad pomeriš <i>d</i> ispod praga, šara nestaje i polje se vraća ravnoteži; kad ga vratiš iznad praga, ista šara naraste ponovo, jer početni poremećaj uvek kreće od istog mesta.</p>
+<p class="formula">∂<i>u</i>/∂<i>t</i> = <i>a</i> − <i>u</i> + <i>u</i>²·<i>v</i> + ∇²<i>u</i>, ∂<i>v</i>/∂<i>t</i> = <i>b</i> − <i>u</i>²·<i>v</i> + <i>d</i>·∇²<i>v</i>; ravnoteža <i>u</i>* = <i>a</i> + <i>b</i>, <i>v</i>* = <i>b</i>/(<i>a</i> + <i>b</i>)².</p>
+</section>
+<section id="provera">
+<h2>Šta je provereno</h2>
+<p>Ove tvrdnje računar proverava nad jezgrom modela pri svakoj izmeni atlasa:</p>
+<ul>
+<li>Ravnoteža je (1; 0,9) i u njoj reakcije miruju; jakobijan se slaže sa numeričkim izvodom.</li>
+<li>rast po definiciji za više k i d; bez difuzije ravnoteža je stabilna; d = 1 ne pravi šaru, d = 10 pravi; prag je d_c ≈ 8,57.</li>
+<li>korak i simuliraj se slažu sa nezavisnim računom na 10⁻¹²; ravnomerna ravnoteža ostaje ravnomerna; pomeren početak daje isto toliko pomerenu šaru.</li>
+<li>U linearnoj fazi amplituda talasa raste brzinom koju daje rast (na 2 %).</li>
+</ul>
+</section>
+<section id="granice">
+<h2>Granice modela</h2>
+<p class="oznaka">Model, ne organizam.</p>
+<p>Ovo je bezdimenziona igračka-hemija, a ne poznata hemija nijedne životinje. Mreža je mala i ivice su periodične, pa se šara nastavlja sama u sebe. Konačna šara zavisi od početnog poremećaja: drugi početak dao bi drugi raspored pega. To što šara liči na krzno ne dokazuje da krzno nastaje ovako. Prag <i>d</i><sub>c</sub> i rečenice o talasima koji jenjavaju važe samo dok je ravnoteža bez difuzije stabilna. Kad je <i>b</i> − <i>a</i> veće od (<i>a</i> + <i>b</i>)³, na primer za <i>a</i> = 0,02 i <i>b</i> = 0,5, ravnoteža je nestabilna i bez difuzije: tada polje ne miruje ni pri <i>d</i> = 1, nego celo osciluje zajedno, a očitani prag ne opisuje ono što se vidi.</p>
+</section>
+<section id="izvori">
+<h2>Izvori</h2>
+<ol>
+<li data-izvor="turing1952">Turing, A. M. (1952). The chemical basis of morphogenesis. <i>Philosophical Transactions of the Royal Society of London. Series B 237(641): 37–72</i>. <a href="https://doi.org/10.1098/rstb.1952.0012">doi:10.1098/rstb.1952.0012</a></li>
+<li data-izvor="schnakenberg1979">Schnakenberg, J. (1979). Simple chemical reaction systems with limit cycle behaviour. <i>Journal of Theoretical Biology 81(3): 389–400</i>. <a href="https://doi.org/10.1016/0022-5193(79)90042-0">doi:10.1016/0022-5193(79)90042-0</a></li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<footer class="podnozje"><span>Rast · atlas živih oblika</span><span>Simulacija je hipoteza, ne organizam.</span></footer>
+<script src="../../t.js"></script>
+<script src="model.js"></script>
+<script src="../../zajednicko/okvir.js"></script>
+<script>RastOkvir.pokreni(RastModel);</script>
+<script src="../spisak.js"></script>
+<script src="../../jezici.js"></script>
+<script src="../../sajt/sajt.js"></script>
+</body>
+</html>

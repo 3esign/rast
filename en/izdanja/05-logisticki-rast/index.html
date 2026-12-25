@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en" data-koren="../../../" data-strana="izdanja/05-logisticki-rast/index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logistic growth: population before the limit · Rast</title>
+<link rel="stylesheet" href="../../../zajednicko/stil.css">
+<link rel="alternate" hreflang="sr-Latn" href="../../../izdanja/05-logisticki-rast/index.html">
+<link rel="alternate" hreflang="en" href="../../../en/izdanja/05-logisticki-rast/index.html">
+<link rel="stylesheet" href="../../../sajt/sajt.css">
+</head>
+<body>
+<header class="glava"><a href="../../index.html">Rast · atlas of living forms</a><span>Edition 05 · Growth and populations</span></header>
+<main class="izdanje">
+<h1>Logistic growth: population before the limit</h1>
+<p class="uvod">Before you is the logistic curve of abundance over time: it grows more and more slowly and approaches the dashed carrying capacity limit, and the point marks the inflection point. Move the growth rate, carrying capacity, and initial abundance, or switch the view to growth rate versus abundance.</p>
+<div class="radni">
+<div class="pano">
+<section id="prikaz" aria-label="Model view"></section>
+<section id="kontrole" aria-label="Model parameters"></section>
+</div>
+<div class="tekst">
+<section id="objasnjenje">
+<h2>How the model works</h2>
+<p>At the beginning, the population is small compared to the carrying capacity of the environment, so almost nothing slows its growth and the curve looks exponential. As abundance grows, the term (1 − <i>N</i>/<i>K</i>) becomes smaller and growth slows down. <a data-vidi="verhulst1845" href="#izvori">Verhulst (1845)</a> considered population growth that slows as it approaches an upper limit and called that curve logistic. <a data-vidi="pearl1920" href="#izvori">Pearl and Reed (1920)</a> described with a similar curve the growth of the population of the United States from 1790. Carrying capacity <i>K</i> is the limit that abundance approaches, and <i>r</i> is the growth rate. When abundance is at half of carrying capacity, the term (1 − <i>N</i>/<i>K</i>) is 1/2, so the growth speed <i>r</i>·<i>N</i>·(1 − <i>N</i>/<i>K</i>) is greatest; that is why the inflection point is there. When the population starts above <i>K</i>, the term (1 − <i>N</i>/<i>K</i>) is negative and abundance decreases until it returns to <i>K</i>. In the curve over time, next to it is given the thin curve of exponential growth <i>N</i><sub>0</sub>·e<sup><i>rt</i></sup>, which separates from the logistic curve as soon as abundance becomes significant.</p>
+<p class="formula">d<i>N</i>/d<i>t</i> = <i>r</i> · <i>N</i> · (1 − <i>N</i>/<i>K</i>)</p>
+</section>
+<section id="provera">
+<h2>What is checked</h2>
+<p>The computer checks these claims against the model core at every atlas change:</p>
+<ul>
+<li><code>izvod</code> is 0 at 0 and at <i>K</i>, <i>rK</i>/4 at <i>K</i>/2, and −2<i>rK</i> at 2<i>K</i>.</li>
+<li><code>tacno</code> follows the formula: at 0 it gives <i>N</i><sub>0</sub>, and after a long time <i>K</i>.</li>
+<li><code>resi</code> matches an independent fourth-order Runge–Kutta calculation at 10<sup>−9</sup> and the exact solution at 10<sup>−7</sup>, and the error decreases by fourth order (ratio between halved step between 12 and 20).</li>
+<li>Below <i>K</i> abundance grows, above <i>K</i> it decreases and never exceeds <i>K</i>.</li>
+<li><code>prevoj</code> follows the formula, and exactly then is <code>izvod</code> along the solution greatest.</li>
+<li>Dimensions: <i>K</i> and <i>N</i><sub>0</sub> times <i>c</i> give <i>N</i> times <i>c</i>; double <i>r</i> gives the same in half the time.</li>
+</ul>
+</section>
+<section id="granice">
+<h2>Model limits</h2>
+<p class="oznaka">Model, not organism.</p>
+<p><i>K</i> and <i>r</i> are constant here, but in nature they change: the environment is consumed and renewed, and the growth rate depends on food, disease, and time. The model has no delay in response, no age structure, no chance, and no migration, so in it every population grows smoothly and by the same formula. Therefore a fitted curve does not prove that this is the true growth mechanism; it only describes how abundance moved.</p>
+</section>
+<section id="izvori">
+<h2>Sources</h2>
+<ol>
+<li data-izvor="verhulst1845">Verhulst, P.-F. (1845). Recherches mathématiques sur la loi d’accroissement de la population. <i>Nouveaux mémoires de l’Académie royale des sciences et belles-lettres de Bruxelles 18: 1–40</i>. <a href="https://doi.org/10.3406/marb.1845.3438">doi:10.3406/marb.1845.3438</a></li>
+<li data-izvor="pearl1920">Pearl, R., Reed, L. J. (1920). On the Rate of Growth of the Population of the United States since 1790 and Its Mathematical Representation. <i>Proceedings of the National Academy of Sciences 6(6): 275–288</i>. <a href="https://doi.org/10.1073/pnas.6.6.275">doi:10.1073/pnas.6.6.275</a></li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<footer class="podnozje"><span>Rast · atlas of living forms</span><span>Simulation is hypothesis, not organism.</span></footer>
+<script src="../../t.js"></script>
+<script src="prevod.js"></script>
+<script src="../../../izdanja/05-logisticki-rast/model.js"></script>
+<script src="../../../zajednicko/okvir.js"></script>
+<script>RastOkvir.pokreni(RastModel);</script>
+<script src="../spisak.js"></script>
+<script src="../../../jezici.js"></script>
+<script src="../../../sajt/sajt.js"></script>
+</body>
+</html>

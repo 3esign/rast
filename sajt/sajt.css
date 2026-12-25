@@ -1,0 +1,184 @@
+/* sajt/sajt.css — sloj sajta: ulaz, šest soba, traka puta, izbor jezika. Samo promenljive iz zajednicko/stil.css. */
+
+@view-transition { navigation: auto; }
+
+/* ---------- ulaz: slika preko celog ekrana, tekst preko nje ---------- */
+
+body.ulaz main { max-width: none; padding: 0; }
+
+#zivi {
+  position: relative; display: grid; grid-template-columns: minmax(0, 1fr); align-items: end;
+  min-height: 100vh; min-height: 100svh; box-sizing: border-box;
+  padding: 1.25rem clamp(1.25rem, 4vw, 3rem) 1.5rem;
+  background: var(--papir); color: var(--mastilo);
+  border-bottom: 1px solid var(--linija); overflow: hidden;
+}
+
+#zivi canvas[data-scena] {
+  position: absolute; inset: 0; width: 100%; height: 100%; display: block;
+  background: var(--papir); touch-action: pan-y;
+}
+
+.zivi-tekst {
+  position: relative; max-width: 30rem; box-sizing: border-box; pointer-events: none;
+  padding: 0.9rem 1.1rem; color: var(--mastilo);
+  background: var(--papir);
+  background: color-mix(in srgb, var(--papir) 90%, transparent);
+  border: 1px solid var(--linija); border-radius: 3px;
+}
+.zivi-tekst > * { pointer-events: auto; }
+#zivi h1 { margin: 0 0 0.4rem; max-width: 13em; font-size: clamp(1.5rem, 2.4vw, 2rem); }
+#zivi .uvod { color: var(--mastilo); margin: 0 0 0.6rem; max-width: 30em; font-size: 1rem; line-height: 1.45; }
+#zivi .hipoteza { margin: 0.6rem 0 0; font: 0.82rem/1.35 var(--alat); color: var(--mastilo); }
+
+.zivi-red {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.6rem; align-items: center;
+  margin: 0 0 0.6rem; max-width: none; font: 0.9rem/1.3 var(--alat);
+}
+.zivi-red label { color: var(--mastilo); }
+.zivi-red input[type="range"] { width: 100%; min-height: 2.75rem; margin: 0; accent-color: var(--naglasak); }
+
+.ulaz-veze { display: flex; flex-wrap: wrap; gap: 0.5rem 0.7rem; align-items: center; margin: 0; }
+a#kreni, a#nastanak {
+  display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0.5rem 1.1rem;
+  font: 600 0.95rem/1.2 var(--alat); text-decoration: none; border-radius: 3px;
+}
+a#kreni { color: var(--papir); background: var(--naglasak); border: 1px solid var(--naglasak); }
+a#kreni:hover { color: var(--mastilo); background: transparent; }
+a#nastanak { color: var(--mastilo); background: var(--papir); border: 1px solid var(--mastilo); }
+a#nastanak:hover { color: var(--naglasak); border-color: var(--naglasak); }
+
+/* ---------- nošenje svog oblika: link i poster (oba dugmeta bar 44 px za prst) ---------- */
+
+.nosi { display: flex; flex-wrap: wrap; gap: 0.5rem 0.7rem; align-items: center; margin: 0.6rem 0 0; }
+#nosi-javlja:empty { display: none; }
+.nosi button, .nosi a {
+  display: inline-flex; align-items: center; min-height: 2.75rem; box-sizing: border-box; padding: 0.5rem 0.9rem;
+  font: 600 0.95rem/1.2 var(--alat); border-radius: 3px;
+}
+a#nosi-poster { color: var(--naglasak); background: var(--papir); border: 1px solid var(--linija); text-decoration: none; }
+a#nosi-poster:hover { border-color: var(--naglasak); }
+#nosi-javlja { font: 0.9rem/1.3 var(--alat); color: var(--mastilo); }
+
+/* ---------- grane: šest veza, bar 44 px za prst ---------- */
+
+#grane {
+  display: flex; flex-wrap: wrap; gap: 0.4rem 0.6rem; align-items: center;
+  max-width: 76rem; margin: 0 auto; padding: 0.6rem 1.25rem; box-sizing: border-box;
+  font: 0.86rem/1.3 var(--alat);
+}
+#grane a {
+  display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0.3rem 0.6rem;
+  color: var(--tekst); text-decoration: none; border-bottom: 2px solid transparent;
+}
+#grane a:hover { color: var(--naglasak); border-bottom-color: var(--naglasak); }
+
+/* ---------- sobe: platno od ivice do ivice, naslov i rečenica preko njega, kartice ispod ---------- */
+
+.soba { position: relative; scroll-margin-top: 1rem; padding-bottom: 2rem; border-top: 1px solid var(--linija); }
+.soba canvas[data-scena] {
+  display: block; width: 100%; height: 80vh; background: var(--papir); touch-action: pan-y;
+}
+.soba canvas[data-scena][hidden] { display: none; }
+.soba.bez-slike .soba-tekst { position: static; }
+
+.soba-tekst {
+  position: absolute; left: 0; right: 0; top: 0; box-sizing: border-box; pointer-events: none;
+  padding: 0.75rem clamp(1.25rem, 4vw, 3rem); color: var(--mastilo);
+  background: var(--papir);
+  background: color-mix(in srgb, var(--papir) 90%, transparent);
+  border: 1px solid var(--linija); border-radius: 3px;
+}
+.soba-tekst > * { pointer-events: auto; }
+.soba-tekst h2 {
+  display: inline-block; margin: 0 0 0.4rem; padding: 0.15rem 0.5rem;
+  background: var(--papir); color: var(--mastilo); border: 1px solid var(--linija); border-radius: 3px;
+}
+.soba-tekst p {
+  display: inline-block; margin: 0; padding: 0.3rem 0.5rem; max-width: 32em;
+  background: var(--papir); color: var(--mastilo); border: 1px solid var(--linija); border-radius: 3px;
+}
+
+.kartice { max-width: 76rem; margin: 0 auto; padding: 1.25rem 1.25rem 0; box-sizing: border-box; }
+
+/* kartice sa živom sličicom */
+.kartica { grid-template-rows: auto auto auto 1fr; align-content: start; gap: 0.3rem; padding: 0.75rem 0.9rem 1rem; }
+.kartica .slikica {
+  display: grid; place-items: center; aspect-ratio: 1 / 1; margin-bottom: 0.5rem;
+  background: var(--papir); border: 1px solid var(--linija); border-radius: 3px; overflow: hidden;
+}
+.kartica .slikica svg { display: block; width: 100%; height: 100%; }
+
+/* ---------- strane izdanja: traka puta ---------- */
+
+#put {
+  display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; align-items: center; justify-content: space-between;
+  max-width: 76rem; margin: 0 auto; padding: 0.5rem 1.25rem; box-sizing: border-box;
+  border-bottom: 1px solid var(--linija);
+  font: 0.86rem/1.3 var(--alat); color: var(--tih);
+}
+#put a {
+  display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0.3rem 0.4rem;
+  color: var(--naglasak); text-decoration: none;
+}
+#put a:hover { text-decoration: underline; }
+#put [data-mesto] { font-variant-numeric: tabular-nums; letter-spacing: 0.06em; }
+
+@media (min-width: 62rem) {
+  #put { position: sticky; top: 0; z-index: 5; background: var(--podloga); }
+}
+
+/* ---------- izbor jezika ---------- */
+
+#jezici {
+  display: flex; flex-wrap: wrap; gap: 0.2rem 0.5rem; align-items: center; justify-content: flex-end;
+  max-width: 76rem; margin: 0 auto; padding: 0.3rem 1.25rem; box-sizing: border-box;
+  font: 0.86rem/1.3 var(--alat);
+}
+#jezici a {
+  display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0.3rem 0.5rem;
+  color: var(--tekst); text-decoration: none; border-bottom: 2px solid transparent;
+}
+#jezici a:hover { color: var(--naglasak); border-bottom-color: var(--naglasak); }
+#jezici a[aria-current="true"] { color: var(--mastilo); border-bottom-color: var(--naglasak); }
+#jezici [data-masinski] { order: -1; margin-right: auto; padding: 0.3rem 0.5rem; color: var(--tekst); font-style: italic; }
+
+/* ---------- strana „Kako je nastalo“ ---------- */
+
+body.nastanak main { max-width: 44rem; }
+.nastanak-veza { margin: 0 0 1.5rem; }
+.nastanak-veza a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--naglasak); }
+body.nastanak h1 { margin-top: 0.5rem; }
+body.nastanak h2 { margin-top: 2rem; }
+
+/* ---------- fokus ---------- */
+
+a:focus-visible, input:focus-visible { outline: 2px solid var(--oker); outline-offset: 2px; }
+
+/* ---------- telefon ---------- */
+@media (max-width: 40rem) {
+  /* slika i ploča ne leže jedna preko druge: platno ima svoju visinu, ploča stoji ispod njega */
+  #zivi { display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; padding: 0 0 1rem; }
+  #zivi canvas[data-scena] { position: static; width: 100%; height: 86vh; height: 86svh; flex: none; }
+  .zivi-tekst { max-width: none; margin: 0.5rem 0.75rem 0; padding: 0.7rem 0.8rem; }
+  #zivi h1 { margin-bottom: 0.35rem; font-size: clamp(1.4rem, 7vw, 2rem); }
+  #zivi .uvod { margin-bottom: 0.5rem; font-size: 0.94rem; line-height: 1.4; }
+  .zivi-red { margin-bottom: 0.5rem; }
+  .zivi-red input[type="range"] { min-height: 2.5rem; }
+  a#kreni, a#nastanak, .nosi button, .nosi a { min-height: 2.5rem; }
+  .nosi { margin-top: 0.5rem; gap: 0.4rem 0.6rem; }
+  #zivi .hipoteza { margin-top: 0.5rem; }
+  #grane { padding: 0.4rem 0.75rem; gap: 0.2rem 0.4rem; }
+  #grane a { padding: 0.3rem 0.45rem; }
+  .soba canvas[data-scena] { height: 70vh; }
+  .soba-tekst { padding: 0.6rem 0.75rem; }
+  .kartice { padding: 1rem 1rem 0; }
+  #put { padding: 0.3rem 0.75rem; gap: 0.2rem 0.6rem; }
+  #jezici { padding: 0.2rem 0.75rem; justify-content: flex-start; }
+}
+
+/* ---------- smanjeno kretanje ---------- */
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}

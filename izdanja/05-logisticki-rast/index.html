@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="sr-Latn" data-koren="../../" data-strana="izdanja/05-logisticki-rast/index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logistički rast: populacija pred granicom · Rast</title>
+<link rel="stylesheet" href="../../zajednicko/stil.css">
+<link rel="stylesheet" href="../../sajt/sajt.css">
+</head>
+<body>
+<header class="glava"><a href="../../index.html">Rast · atlas živih oblika</a><span>Izdanje 05 · Rast i populacije</span></header>
+<main class="izdanje">
+<h1>Logistički rast: populacija pred granicom</h1>
+<p class="uvod">Pred tobom je logistička kriva brojnosti u vremenu: raste sve sporije i približava se isprekidanoj granici nosivosti, a tačka označava prevoj. Pomeri stopu rasta, nosivost i početnu brojnost, ili prikaz prebaci na brzinu rasta prema brojnosti.</p>
+<div class="radni">
+<div class="pano">
+<section id="prikaz" aria-label="Prikaz modela"></section>
+<section id="kontrole" aria-label="Parametri modela"></section>
+</div>
+<div class="tekst">
+<section id="objasnjenje">
+<h2>Kako model radi</h2>
+<p>Na početku je populacija malena u odnosu na nosivost sredine, pa skoro ništa ne usporava njen rast i kriva izgleda eksponencijalno. Kako brojnost raste, član (1 − <i>N</i>/<i>K</i>) postaje sve manji i rast se usporava. <a data-vidi="verhulst1845" href="#izvori">Verhulst (1845)</a> je razmatrao rast populacije koji usporava kako se približava gornjoj granici i tu krivu nazvao logističkom. <a data-vidi="pearl1920" href="#izvori">Pearl i Reed (1920)</a> su sličnom krivom opisali rast stanovništva Sjedinjenih Država od 1790. Nosivost <i>K</i> je granica kojoj se brojnost približava, a <i>r</i> je stopa rasta. Kada je brojnost na polovini nosivosti, član (1 − <i>N</i>/<i>K</i>) iznosi 1/2, pa je brzina rasta <i>r</i>·<i>N</i>·(1 − <i>N</i>/<i>K</i>) najveća; zato je tu prevoj krive. Kada populacija počne iznad <i>K</i>, član (1 − <i>N</i>/<i>K</i>) je negativan i brojnost opada dok se ne vrati na <i>K</i>. U prikazu krive u vremenu je uz nju data i tanja kriva eksponencijalnog rasta <i>N</i><sub>0</sub>·e<sup><i>rt</i></sup>, koja se od logističke razdvaja čim brojnost postane znatna.</p>
+<p class="formula">d<i>N</i>/d<i>t</i> = <i>r</i> · <i>N</i> · (1 − <i>N</i>/<i>K</i>)</p>
+</section>
+<section id="provera">
+<h2>Šta je provereno</h2>
+<p>Ove tvrdnje računar proverava nad jezgrom modela pri svakoj izmeni atlasa:</p>
+<ul>
+<li><code>izvod</code> je 0 u 0 i u <i>K</i>, <i>rK</i>/4 u <i>K</i>/2, a −2<i>rK</i> u 2<i>K</i>.</li>
+<li><code>tacno</code> sledi formulu: u 0 daje <i>N</i><sub>0</sub>, a posle dugog vremena <i>K</i>.</li>
+<li><code>resi</code> se poklapa sa nezavisnim Runge–Kutta računom četvrtog reda na 10<sup>−9</sup> i sa tačnim rešenjem na 10<sup>−7</sup>, a greška opada četvrtim redom (odnos pri prepolovljenom koraku između 12 i 20).</li>
+<li>Ispod <i>K</i> brojnost raste, iznad <i>K</i> opada i nikad ne prelazi <i>K</i>.</li>
+<li><code>prevoj</code> sledi formulu, i baš tada je <code>izvod</code> duž rešenja najveći.</li>
+<li>Razmere: <i>K</i> i <i>N</i><sub>0</sub> puta <i>c</i> daju <i>N</i> puta <i>c</i>; dvostruko <i>r</i> daje isto za upola kraće vreme.</li>
+</ul>
+</section>
+<section id="granice">
+<h2>Granice modela</h2>
+<p class="oznaka">Model, ne organizam.</p>
+<p><i>K</i> i <i>r</i> su ovde stalni, a u prirodi se menjaju: sredina se troši i obnavlja, a stopa rasta zavisi od hrane, bolesti i vremena. Model nema kašnjenja u odgovoru, starosne strukture, slučaja ni seobe, pa u njemu svaka populacija raste glatko i po istoj formuli. Zato prilagođena kriva ne dokazuje da je ovo pravi mehanizam rasta; ona samo opisuje kako se brojnost kretala.</p>
+</section>
+<section id="izvori">
+<h2>Izvori</h2>
+<ol>
+<li data-izvor="verhulst1845">Verhulst, P.-F. (1845). Recherches mathématiques sur la loi d’accroissement de la population. <i>Nouveaux mémoires de l’Académie royale des sciences et belles-lettres de Bruxelles 18: 1–40</i>. <a href="https://doi.org/10.3406/marb.1845.3438">doi:10.3406/marb.1845.3438</a></li>
+<li data-izvor="pearl1920">Pearl, R., Reed, L. J. (1920). On the Rate of Growth of the Population of the United States since 1790 and Its Mathematical Representation. <i>Proceedings of the National Academy of Sciences 6(6): 275–288</i>. <a href="https://doi.org/10.1073/pnas.6.6.275">doi:10.1073/pnas.6.6.275</a></li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<footer class="podnozje"><span>Rast · atlas živih oblika</span><span>Simulacija je hipoteza, ne organizam.</span></footer>
+<script src="../../t.js"></script>
+<script src="model.js"></script>
+<script src="../../zajednicko/okvir.js"></script>
+<script>RastOkvir.pokreni(RastModel);</script>
+<script src="../spisak.js"></script>
+<script src="../../jezici.js"></script>
+<script src="../../sajt/sajt.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en" data-koren="../../../" data-strana="izdanja/22-metabolizam/index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Body size and metabolism: consumption grows more slowly than mass · Rast</title>
+<link rel="stylesheet" href="../../../zajednicko/stil.css">
+<link rel="alternate" hreflang="sr-Latn" href="../../../izdanja/22-metabolizam/index.html">
+<link rel="alternate" hreflang="en" href="../../../en/izdanja/22-metabolizam/index.html">
+<link rel="stylesheet" href="../../../sajt/sajt.css">
+</head>
+<body>
+<header class="glava"><a href="../../index.html">Rast · atlas of living forms</a><span>Edition 22 · Rast and populations</span></header>
+<main class="izdanje">
+<h1>Body size and metabolism: consumption grows more slowly than mass</h1>
+<p class="uvod">Two double-logarithmic diagrams show consumption versus mass and specific consumption versus mass. Move the exponent, number of points, scatter, and seed, and watch how the estimated direction deviates from the given one.</p>
+<div class="radni">
+<div class="pano">
+<section id="prikaz" aria-label="Model display"></section>
+<section id="kontrole" aria-label="Model parameters"></section>
+</div>
+<div class="tekst">
+<section id="objasnjenje">
+<h2>How the model works</h2>
+<p>The model assumes that energy consumption of a body of mass <i>M</i> equals <i>B</i> = <i>B</i><sub>0</sub>·<i>M</i><sup>b</sup>. In log–log scale this is a straight line: ln <i>B</i> = ln <i>B</i><sub>0</sub> + <i>b</i>·ln <i>M</i>, so the slope of the line is exactly the exponent <i>b</i>. Exponent 1 means consumption proportional to mass, exponent 2/3 proportional to body surface area (mass to 2/3), and exponent around 3/4 is the one that is the subject of this page. <a data-vidi="kleiber1932" href="#izvori">Kleiber (1932)</a> showed by measurements that energy consumption grows with body mass as a power with exponent around 3/4.</p>
+<p>Specific consumption is <i>B</i>/<i>M</i> = <i>B</i><sub>0</sub>·<i>M</i><sup>b−1</sup>. Therefore for <i>b</i> &lt; 1 it decreases with mass, for <i>b</i> = 1 it is constant, and for <i>b</i> &gt; 1 it grows. On the lower diagram this is a line of slope <i>b</i> − 1.</p>
+<p>The exponent is estimated by ordinary linear regression of ln <i>B</i> on ln <i>M</i> over points from the generator. Standard error <code>se</code> says how uncertain the slope is, and <i>R</i>² how closely the points lie to the line. Parameter <code>sum</code> adds scatter around the law, <code>n</code> changes the number of points, and <code>seme</code> another sequence of random numbers. More scatter and fewer points give a less certain estimate, not another law: the given law remains fixed, and the estimated line is rare.</p>
+<p class="formula"><i>B</i> = <i>B</i><sub>0</sub>·<i>M</i><sup>b</sup>, and <i>B</i>/<i>M</i> = <i>B</i><sub>0</sub>·<i>M</i><sup>b−1</sup>.</p>
+</section>
+<section id="provera">
+<h2>What is checked</h2>
+<p>The computer checks these claims against the model core at every atlas change:</p>
+<ul>
+<li><code>potrosnja(16, 2, 3/4)</code> gives 16, and <code>faktor(2, 3/4)</code> gives 1.6818.</li>
+<li>Regression on ln <i>M</i> = 0, 1, 2 and ln <i>B</i> = 1, 3, 2 gives <i>b</i> = 0.5, <i>R</i>² = 0.25 and <code>se</code> = 0.8660.</li>
+<li>On 4000 points the estimate is <i>b</i> = 0.75 ± 0.01, <i>B</i><sub>0</sub> = 3 ± 5 %, and <i>R</i>² &gt; 0.98.</li>
+<li><code>pravac</code> with <i>m</i> = 8 gives 9 points on the law, and regression on them returns <i>b</i> and <i>R</i>² = 1.</li>
+</ul>
+</section>
+<section id="granice">
+<h2>Model limits</h2>
+<p class="oznaka">Model, not organism.</p>
+<p>All points are synthetic: they arise from the law with the given exponent and random scatter, not from animal measurements. Estimating the exponent from them shows only how regression works and how much scatter blurs the slope. The model does not claim which exponent is correct for real species nor why it is so, and masses and consumption are in relative units. Explanation via a branched network supplying the body is not calculated here.</p>
+</section>
+<section id="izvori">
+<h2>Sources</h2>
+<ol>
+<li data-izvor="kleiber1932">Kleiber, M. (1932). Body size and metabolism. <i>Hilgardia 6(11): 315–353</i>. <a href="https://doi.org/10.3733/hilg.v06n11p315">doi:10.3733/hilg.v06n11p315</a></li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<footer class="podnozje"><span>Rast · atlas of living forms</span><span>Simulation is a hypothesis, not an organism.</span></footer>
+<script src="../../t.js"></script>
+<script src="prevod.js"></script>
+<script src="../../../izdanja/22-metabolizam/model.js"></script>
+<script src="../../../zajednicko/okvir.js"></script>
+<script>RastOkvir.pokreni(RastModel);</script>
+<script src="../spisak.js"></script>
+<script src="../../../jezici.js"></script>
+<script src="../../../sajt/sajt.js"></script>
+</body>
+</html>

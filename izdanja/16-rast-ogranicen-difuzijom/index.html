@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="sr-Latn" data-koren="../../" data-strana="izdanja/16-rast-ogranicen-difuzijom/index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rast ograničen difuzijom: grane iz slučaja · Rast</title>
+<link rel="stylesheet" href="../../zajednicko/stil.css">
+<link rel="stylesheet" href="../../sajt/sajt.css">
+</head>
+<body>
+<header class="glava"><a href="../../index.html">Rast · atlas živih oblika</a><span>Izdanje 16 · Kolektivi</span></header>
+<main class="izdanje">
+<h1>Rast ograničen difuzijom: grane iz slučaja</h1>
+<p class="uvod">Vidiš klaster od 800 čestica: seme u sredini, oko njega razgranate i retke grane. Pomeri broj čestica, lepljivost ili seme, ili prebaci prikaz na masu prema poluprečniku.</p>
+<div class="radni">
+<div class="pano">
+<section id="prikaz" aria-label="Prikaz modela"></section>
+<section id="kontrole" aria-label="Parametri modela"></section>
+</div>
+<div class="tekst">
+<section id="objasnjenje">
+<h2>Kako model radi</h2>
+<p>Na kvadratnoj mreži u (0, 0) stoji seme. Jedna po jedna čestica kreće sa kruga oko klastera, luta nasumično i lepi se čim ga dodirne. Tako iz slučaja nastaju grane. Ovaj model su uveli <a data-vidi="witten1981" href="#izvori">Witten i Sander (1981)</a>: čestice lutaju nasumično i lepe se za klaster pri prvom dodiru, pa nastaje fraktalno granje.</p>
+<p>Pravilo je kratko. Čestica se pušta na krug čiji je poluprečnik za 5 veći od najvećeg poluprečnika klastera. U svakom koraku bira jedno od četiri susedna polja i prelazi na njega ako to polje nije već u klasteru. Ako dodiruje klaster, sa verovatnoćom jednakom lepljivosti tu ostaje i postaje deo klastera; inače nastavlja dalje. Kad odluta dvostruko dalje od kruga puštanja, vraća se na krug i kreće iznova. Pošto se čestica lepi čim dodirne klaster, spoljašnji vrhovi je presreću pre unutrašnjih polja, pa grane ostaju retke.</p>
+<p>Slika prikazuje klaster: svaka čestica je jedan kvadrat mreže, seme je u sredini, a boja ide od mastila u središtu do rđe na krajevima, po redosledu lepljenja. Podrazumevano su grane razgranate i retke.</p>
+<p>Kad pomeriš broj čestica, klaster raste i grane se izdužuju. Kad smanjiš lepljivost, čestica koja dodirne klaster ne ostane uvek, nego nastavi da luta, pa u proseku zalazi dublje i klaster postaje kompaktniji, sa manjim dometom. Kad promeniš seme, dobijaš drugi klaster iste veličine: oblik zavisi od semena.</p>
+<p>U prikazu mase vidiš kako masa unutar poluprečnika raste sa poluprečnikom. Na log-log skali to je skoro prava linija, a njen nagib je dimenzija. Nagib 1 daje linija, a nagib 2 pun krug. Za 800 i više čestica nagib je obično između 1,5 i 1,9. Crvena prava na slici ima nagib izračunate dimenzije, a tanke sive prave imaju nagib 1 i 2.</p>
+<p class="formula"><i>m</i>(<i>r</i>) ~ <i>r</i><sup><i>D</i></sup>; ln <i>m</i>(<i>r</i>) = <i>D</i> ln <i>r</i> + <i>c</i></p>
+</section>
+<section id="provera">
+<h2>Šta je provereno</h2>
+<p>Ove tvrdnje računar proverava nad jezgrom modela pri svakoj izmeni atlasa:</p>
+<ul>
+<li>agregat daje tačno isti niz kao nezavisni račun (isti generator i redosled izvlačenja) za četiri trojke (cestica, seme, lepljivost); niz ima cestica + 1 članova, članovi su celi brojevi, polja su različita i svaka čestica dodiruje neku raniju; cestica = 0 daje samo seme.</li>
+<li>domet za tačke (0, 0), (3, 4) i (−6, 8) daje 10, a za samo seme daje 0; masa na iste tri tačke za r = 5 daje 2, za r = 4,99 daje 1, za r = 10 daje 3, a za r = 0 daje 1.</li>
+<li>dimenzija se slaže sa nezavisnim računom (10<sup>−9</sup>) na pravoj liniji tačaka (oko 1 ± 0,15), punom krugu (oko 2 ± 0,05) i klasteru; za domet 5 daje 0.</li>
+</ul>
+</section>
+<section id="granice">
+<h2>Granice modela</h2>
+<p class="oznaka">Model, ne organizam.</p>
+<p>Ishod zavisi od semena: drugi broj daje drugi klaster. Konačan klaster daje samo procenu dimenzije, a ne tačnu vrednost. Kvadratna mreža i puštanje čestica na krugu su izbor modela, a ne svojstva pojave. Model ne tvrdi da neka biljka ili kristal raste baš ovako.</p>
+</section>
+<section id="izvori">
+<h2>Izvori</h2>
+<ol>
+<li data-izvor="witten1981">Witten, T. A., Sander, L. M. (1981). Diffusion-Limited Aggregation, a Kinetic Critical Phenomenon. <i>Physical Review Letters 47(19): 1400–1403</i>. <a href="https://doi.org/10.1103/PhysRevLett.47.1400">doi:10.1103/PhysRevLett.47.1400</a></li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<footer class="podnozje"><span>Rast · atlas živih oblika</span><span>Simulacija je hipoteza, ne organizam.</span></footer>
+<script src="../../t.js"></script>
+<script src="model.js"></script>
+<script src="../../zajednicko/okvir.js"></script>
+<script>RastOkvir.pokreni(RastModel);</script>
+<script src="../spisak.js"></script>
+<script src="../../jezici.js"></script>
+<script src="../../sajt/sajt.js"></script>
+</body>
+</html>

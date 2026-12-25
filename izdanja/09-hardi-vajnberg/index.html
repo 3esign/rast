@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="sr-Latn" data-koren="../../" data-strana="izdanja/09-hardi-vajnberg/index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hardi–Vajnbergova ravnoteža: geni koji se ne gube · Rast</title>
+<link rel="stylesheet" href="../../zajednicko/stil.css">
+<link rel="stylesheet" href="../../sajt/sajt.css">
+</head>
+<body>
+<header class="glava"><a href="../../index.html">Rast · atlas živih oblika</a><span>Izdanje 09 · Kod života</span></header>
+<main class="izdanje">
+<h1>Hardi–Vajnbergova ravnoteža: geni koji se ne gube</h1>
+<p class="uvod">Pred tobom je tok učestalosti alela A kroz 100 generacija: kriva kreće od p₀ = 0,20 i penje se ka tankoj horizontali ravnoteže na 0,67, dok isprekidana prava pokazuje p bez odabira. Pomeri početno p₀, prilagođenosti AA, Aa i aa i broj generacija, ili prebaci prikaz na de Finetijev trougao.</p>
+<div class="radni">
+<div class="pano">
+<section id="prikaz" aria-label="Prikaz modela"></section>
+<section id="kontrole" aria-label="Parametri modela"></section>
+</div>
+<div class="tekst">
+<section id="objasnjenje">
+<h2>Kako model radi</h2>
+<p>Model prati jedan gen sa dva alela, A i a. <a data-vidi="hardy1908" href="#izvori">Hardy (1908)</a> je pokazao da se pri slučajnom ukrštanju udeli genotipova <i>p</i>², 2<i>pq</i> i <i>q</i>² održavaju iz generacije u generaciju, pa dominantna osobina sama od sebe ne potiskuje recesivnu.</p>
+<p>Učestalost alela A je <i>p</i> = (2·AA + Aa) / (2·(AA + Aa + aa)), a <i>q</i> = 1 − <i>p</i>. Iz te dve vrednosti model računa potomke: udeo AA je <i>p</i>², udeo Aa je 2<i>pq</i>, a udeo aa je <i>q</i>². Kada su sve tri prilagođenosti jednake, iz tih udela se u sledećoj generaciji dobijaju isti udeli, pa je jedna generacija dovoljna da se ravnoteža uspostavi. Dominantnost u račun ne ulazi: <i>p</i> zavisi samo od toga koliko kopija alela A ima, a ne od toga kako se osobina ispoljava.</p>
+<p>Prilagođenost <i>w</i> kaže koliki udeo potomaka svakog genotipa dočeka odrasle. Kada je promeniš, udeli potomaka se pomnože sa <i>w</i> i svedu na zbir 1, pa se <i>p</i> menja. Ako su prilagođenosti poređane AA ≥ Aa ≥ aa i nisu sve jednake, kriva raste; ako su poređane aa ≥ Aa ≥ AA i nisu sve jednake, kriva pada. Kada postaviš sve tri prilagođenosti na 1, kriva postane prava linija na <i>p</i>₀ i poklopi se sa isprekidanom linijom bez odabira. Kada povećaš broj generacija, slika iste širine prikazuje duži tok, pa se početni deo krive sabije ulevo.</p>
+<p>Kada je heterozigot Aa prilagođeniji od oba homozigota, alel A je u prednosti dok je redak, jer je tada skoro svaki alel A u heterozigotu, a alel a je u prednosti dok je redak, jer je tada skoro svaki alel a u heterozigotu. Zato odabir gura <i>p</i> ka unutrašnjoj ravnoteži <i>p</i>* = (waa − wAa) / (wAA − 2·wAa + waa), gde se oba alela održavaju. Na slici je to tanka horizontala: ako počneš ispod nje, kriva raste, a ako počneš iznad nje, kriva pada. Kada heterozigot nije najprilagođeniji, horizontale nema.</p>
+<p>U de Finetijevom trouglu svaka tačka je sastav populacije, a temena su čisti genotipovi AA, Aa i aa. Parabola spaja sastave u ravnoteži. Tačke povezane linijom pokazuju sastav potomaka pre odabira, iz generacije u generaciju. Zato sve leže na paraboli: bez odabira stoje u jednoj tački, a sa odabirom klize duž parabole ka ravnoteži ili ka jednom temenu.</p>
+<p class="formula"><i>p</i><sup>2</sup> + 2<i>pq</i> + <i>q</i><sup>2</sup> = 1, &nbsp; <i>p</i>′ = (<i>p</i><sup>2</sup>·<i>w</i><sub>AA</sub> + <i>pq</i>·<i>w</i><sub>Aa</sub>) / <i>w̄</i>, &nbsp; <i>w̄</i> = <i>p</i><sup>2</sup>·<i>w</i><sub>AA</sub> + 2<i>pq</i>·<i>w</i><sub>Aa</sub> + <i>q</i><sup>2</sup>·<i>w</i><sub>aa</sub></p>
+</section>
+<section id="provera">
+<h2>Šta je provereno</h2>
+<p>Ove tvrdnje računar proverava nad jezgrom modela pri svakoj izmeni atlasa:</p>
+<ul>
+<li><i>genotipovi</i> daje udele po formuli, a (2<i>pq</i>)² = 4<i>p</i>²<i>q</i>².</li>
+<li><i>ucestalost</i> daje isto za udele i za brojeve jedinki.</li>
+<li>Iz sastava {AA: 0,5, Aa: 0, aa: 0,5} jedna generacija daje 0,25 / 0,5 / 0,25 i tu ostaje.</li>
+<li><i>generacija</i> sa odabirom i <i>tok</i> slažu se sa nezavisnim računom (10⁻¹²).</li>
+<li>Pri usmerenom odabiru <i>w̄</i> ne opada, a povoljan alel se širi.</li>
+<li>Pri prednosti heterozigota (0,8 / 1 / 0,6) ravnoteža je 2/3 i tok joj teži; za usmeren odabir <i>ravnoteza</i> je <i>null</i>.</li>
+<li><i>hiKvadrat</i> računa sumu po formuli, a za savršenu ravnotežu 250 / 500 / 250 daje 0.</li>
+</ul>
+</section>
+<section id="granice">
+<h2>Granice modela</h2>
+<p class="oznaka">Model, ne organizam.</p>
+<p>Model pretpostavlja beskonačnu populaciju bez slučaja, slučajno ukrštanje, odsustvo mutacija i seobe, generacije koje se ne preklapaju i stalnu prilagođenost genotipova. Zato ne tvrdi kako će se učestalosti alela kretati u stvarnoj populaciji i ne opisuje nijednu konkretnu vrstu. Hi-kvadrat je ovde samo mera odstupanja posmatranih brojeva od očekivanih: model ne koristi tablice i ne izvodi zaključak o značajnosti.</p>
+</section>
+<section id="izvori">
+<h2>Izvori</h2>
+<ol>
+<li data-izvor="hardy1908">Hardy, G. H. (1908). Mendelian Proportions in a Mixed Population. <i>Science 28(706): 49–50</i>. <a href="https://doi.org/10.1126/science.28.706.49">doi:10.1126/science.28.706.49</a></li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<footer class="podnozje"><span>Rast · atlas živih oblika</span><span>Simulacija je hipoteza, ne organizam.</span></footer>
+<script src="../../t.js"></script>
+<script src="model.js"></script>
+<script src="../../zajednicko/okvir.js"></script>
+<script>RastOkvir.pokreni(RastModel);</script>
+<script src="../spisak.js"></script>
+<script src="../../jezici.js"></script>
+<script src="../../sajt/sajt.js"></script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="sr-Latn" data-koren="../../" data-strana="izdanja/20-krosnja/index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Krošnja kolonizacijom prostora: grane koje traže mesto · Rast</title>
+<link rel="stylesheet" href="../../zajednicko/stil.css">
+<link rel="stylesheet" href="../../sajt/sajt.css">
+</head>
+<body>
+<header class="glava"><a href="../../index.html">Rast · atlas živih oblika</a><span>Izdanje 20 · Biljke</span></header>
+<main class="izdanje">
+<h1>Krošnja kolonizacijom prostora: grane koje traže mesto</h1>
+<p class="uvod">Pred tobom je drvo izraslo iz debla prema oblaku tačaka u elipsi: grane se račvaju i traže mesto, deblje pri tlu. Pomeri domet, rastojanje ubijanja, broj tačaka ili seme i gledaj kako se krošnja menja.</p>
+<div class="radni">
+<div class="pano">
+<section id="prikaz" aria-label="Prikaz modela"></section>
+<section id="kontrole" aria-label="Parametri modela"></section>
+</div>
+<div class="tekst">
+<section id="objasnjenje">
+<h2>Kako model radi</h2>
+<p>Oblak tačaka u elipsi zamišlja slobodan prostor koji krošnja treba da zauzme. <a data-vidi="runions2007" href="#izvori">Runions, Lane i Prusinkiewicz (2007)</a> uveli su algoritam kolonizacije prostora: grane drveta rastu prema oblaku tačaka slobodnog prostora, a tačka nestaje kad joj grana priđe.</p>
+<p>Model radi u ravni. Drvo je niz čvorova, a svaki novi čvor pamti roditelja, pa grane nastaju kao lanci. U svakom koraku svaka živa tačka nađe najbliži čvor. Ako je taj čvor na rastojanju manjem od dometa <i>dr</i>, tačka ga privuče. Privlači samo jedan čvor, onaj najbliži, jer bi inače svaka tačka u dometu vukla istu granu na sve strane. Sve tačke koje privuku isti čvor sabiraju se kao jedinični vektori: smer rasta je prosek njihovih smerova, a daleka tačka ne vuče jače od bliske. Ako je zbir kratak, manji od 0,2, privlačenja se poništavaju i čvor ne raste. Inače čvor dobije dete na koraku <i>D</i> u tom smeru, osim ako bi time stao bliže od <i>D</i>/2 nekom postojećem čvoru.</p>
+<p>Tačka nestaje kad joj bilo koji čvor, stari ili novi, priđe na rastojanje manje od <i>dk</i>. Zato grane same prestaju da rastu: kad je prostor popunjen, nema više tačaka koje bi ih privukle.</p>
+<p>Pogledaj šta se vidi kad pomeriš parametre. Promeni <i>dr</i>: u ovom opsegu domet malo menja krošnju, jer su tačke oblaka blizu grana. Visina i širina ostaju gotovo iste, a broj čvorova se menja za nekoliko procenata. Povećaj <i>dk</i>: tačke nestaju ranije, pa se grane ređe granaju. Promeni <i>n</i>: više tačaka daje gušći oblak i puniju krošnju. Promeni seme: isti parametri sa drugim semenom daju drugi raspored tačaka i drugo drvo. U prikazu tačaka vide se i tačke koje su nestale.</p>
+<p>Debljina grana sledi pravilo cevi: list ima prečnik <i>r</i><sub>0</sub>, a grana na račvanju ima prečnik čiji je <i>e</i>-ti stepen jednak zbiru <i>e</i>-tih stepeni prečnika dece. Za <i>e</i> = 2 to znači da je zbir površina preseka dece jednak preseku roditelja. Promena <i>e</i> samo preraspodeljuje debljinu, ne menja oblik.</p>
+<p class="formula"><i>r</i><sup><i>e</i></sup> = Σ <i>r</i><sub><i>i</i></sub><sup><i>e</i></sup> po deci <i>i</i>; novi čvor: <i>v</i> + <i>D</i>·<i>z</i>/|<i>z</i>|</p>
+</section>
+<section id="provera">
+<h2>Šta je provereno</h2>
+<p>Ove tvrdnje računar proverava nad jezgrom modela pri svakoj izmeni atlasa:</p>
+<ul>
+<li>Stablo: stablo(3; 0,5) daje (0, 0), (0; 0,5), (0, 1), (0; 1,5) sa roditeljima −1, 0, 1, 2; stablo(0, 1) daje samo koren; stablo(28; 0,05) ima 29 čvorova.</li>
+<li>Početak: uz deblo (0, 0), (0, 1), (0, 2) i dk = 1 tačke (0,5; 0) i (0,9; 1) nestaju, a tačka (1, 0) na tačno 1 ostaje.</li>
+<li>Korak: uz čvorove (0, 0), (0, 1) i tačku (0,1; 1,4) raste samo čvor 1, za D = 0,5 ka tački; domet je strog: tačka na rastojanju 3 ne privlači za dr = 2,5 i 3, a privlači za 3,5.</li>
+<li>Korak: dve tačke pod ±10° iznad vodoravne rastu naviše, a pod ±3° (|z| ≈ 0,1) ne; tačka na 0,4 od novog čvora nestaje za dk = 0,5, ostaje za 0,35, a na tačno dk ostaje.</li>
+<li>Rast: tačka (0, 5) i dr = 6 daju 6 čvorova za 5 koraka, dr = 2 ne daje rast, a maxKoraka 3 i 0 prekidaju.</li>
+<li>Prečnik: čvor sa dva lista i čvor sa jednim listom pod korenom daju √3 za e = 2, 3 za e = 1 i ∛3 za e = 3.</li>
+<li>Korak se slaže sa nezavisnim računom korak po korak: 14 koraka, tri semena, do 10⁻⁹.</li>
+</ul>
+</section>
+<section id="granice">
+<h2>Granice modela</h2>
+<p class="oznaka">Model, ne organizam.</p>
+<p>Model radi u ravni, a izvorni algoritam je trodimenzionalan. Oblak je jedna elipsa, deblo je zadato, a nema svetlosti, senke, takmičenja pupoljaka ni sezonskog rasta. Uslovi ravnoteže (|z| &lt; 0,2) i zauzetosti (D/2) pravila su ovog modela da se grane ne zaglave, a ne izvornog rada. Pravilo cevi je dodatak ovog modela i ne pripisuje se izvoru. Debljina je crtež pravila, ne merenje. Tačke su slučajne iz jednog generatora, pa ishod zavisi od semena. Model, ne stvarno drvo.</p>
+</section>
+<section id="izvori">
+<h2>Izvori</h2>
+<ol>
+<li data-izvor="runions2007">Runions, A., Lane, B., Prusinkiewicz, P. (2007). Modeling Trees with a Space Colonization Algorithm. <i>Eurographics Workshop on Natural Phenomena 2007: 63–70</i>. <a href="https://doi.org/10.2312/NPH/NPH07/063-070">doi:10.2312/NPH/NPH07/063-070</a></li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<footer class="podnozje"><span>Rast · atlas živih oblika</span><span>Simulacija je hipoteza, ne organizam.</span></footer>
+<script src="../../t.js"></script>
+<script src="model.js"></script>
+<script src="../../zajednicko/okvir.js"></script>
+<script>RastOkvir.pokreni(RastModel);</script>
+<script src="../spisak.js"></script>
+<script src="../../jezici.js"></script>
+<script src="../../sajt/sajt.js"></script>
+</body>
+</html>

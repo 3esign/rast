@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="sr-Latn" data-koren="../../" data-strana="izdanja/23-sluzava-plesan/index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mreža sluzave plesni: cevi debljaju gde teče više · Rast</title>
+<link rel="stylesheet" href="../../zajednicko/stil.css">
+<link rel="stylesheet" href="../../sajt/sajt.css">
+</head>
+<body>
+<header class="glava"><a href="../../index.html">Rast · atlas živih oblika</a><span>Izdanje 23 · Kolektivi</span></header>
+<main class="izdanje">
+<h1>Mreža sluzave plesni: cevi debljaju gde teče više</h1>
+<p class="uvod">Pred tobom je mreža 11 × 11 čvorova. Tanke blede linije su sve cevi, a deblje cevi u boji oker su one kroz koje još teče dovoljno. Crvenkasti krugovi su izvori hrane. Pomeri veličinu mreže, broj izvora hrane, broj koraka i stepen γ, pa gledaj koje cevi ostaju.</p>
+<div class="radni">
+<div class="pano">
+<section id="prikaz" aria-label="Prikaz modela"></section>
+<section id="kontrole" aria-label="Parametri modela"></section>
+</div>
+<div class="tekst">
+<section id="objasnjenje">
+<h2>Kako model radi</h2>
+<p>Mreža sluzave plesni je graf. Čvorovi su tačke, a ivice su cevi između njih. <a data-vidi="tero2010" href="#izvori">Tero i saradnici (2010)</a> opisali su model u kome se cevi plazmodijuma debljaju tamo gde je protok velik, a tanje tamo gde je mali, pa mreža povezuje izvore hrane.</p>
+<p>Svaka cev ima dužinu <i>L</i> i provodnost <i>D</i>. Deblja cev ima veću provodnost. Pritisak <i>p</i> u čvoru određuje protok: kroz cev teče ono što je provodnost puta razlika pritisaka na njenim krajevima, podeljeno dužinom cevi. Struja 1 ulazi u izvor i izlazi iz ponora. U svakom čvoru zbir protoka kroz njegove cevi mora biti nula, osim u izvoru i ponoru. Zato su pritisci rešenje linearnog sistema: svaka jednačina je linearna po nepoznatim pritiscima, a pritisak ponora je 0. Model ga rešava Gausovom eliminacijom.</p>
+<p>Posle svakog koraka provodnost se prilagođava. Cev kroz koju teče mnogo postaje deblja, a cev kroz koju teče malo tanji se do najmanje provodnosti. Tako od početne mreže, u kojoj sve cevi imaju provodnost 1, ostaju cevi koje povezuju izvore hrane. Izvor i ponor se smenjuju: u svakom koraku struja ulazi u jedan izvor hrane, a izlazi iz sledećeg po krugu. Zato se svaki izvor hrane nađe i u ulozi izvora i u ulozi ponora.</p>
+<p>Pomeri parametre i gledaj. Manji stepen γ čuva više cevi, a veći ih briše; iznad oko 1,3 broj živih cevi više ne opada pravilno. Sa više koraka mreža se najpre naglo proredi, i tada izvori hrane mogu privremeno ostati nepovezani, a zatim se delom obnovi i ustali. Sa više izvora hrane obično ostaje više cevi, ali ne uvek: pri većem γ pet izvora može ostaviti manje cevi nego četiri. Kad smanjiš mrežu, ista pravila rade na manjem broju čvorova.</p>
+<p class="formula"><i>Q</i> = <i>D</i> · (<i>p</i><sub>a</sub> − <i>p</i><sub>b</sub>) / <i>L</i>, a zatim <i>D</i>′ = max(1e-6, <i>D</i> + <i>dt</i> · (|<i>Q</i>|<sup>γ</sup> − <i>D</i>))</p>
+</section>
+<section id="provera">
+<h2>Šta je provereno</h2>
+<p>Ove tvrdnje računar proverava nad jezgrom modela pri svakoj izmeni atlasa:</p>
+<ul>
+<li>Jedna cev dužine 2 i provodnosti 3 daje pritiske (2/3, 0) i protok 1, a obrnuto zadata cev protok −1 (u granicama 1e-12).</li>
+<li>Dve paralelne cevi dužina 1 i 2, obe provodnosti 1, daju pritisak izvora 2/3 i protoke 2/3 i 1/3 (u granicama 1e-12).</li>
+<li>Uravnotežen Vitstonov most sa svim provodnostima 1 daje pritiske (1; 0,5; 0,5; 0) i protok 0 kroz most (u granicama 1e-12).</li>
+<li>Na mreži 5 × 5 bez koraka ima 72 ivice sa provodnošću 1, a hrana je [5, 9].</li>
+<li>Za k = 7, m = 3, γ = 1,5 i 200 koraka: živih cevi (prag 0,05) ima bar 2 i manje od petine, i one povezuju svu hranu.</li>
+</ul>
+</section>
+<section id="granice">
+<h2>Granice modela</h2>
+<p class="oznaka">Model, ne organizam.</p>
+<p>Mreža je mala i pravilna: rešetka sa dijagonalama, a ne stvarna mreža plazmodijuma. Izvori hrane stoje na zadatim mestima. Par izvor–ponor se smenjuje po redu, a ne slučajno. Oblik pravila prilagođavanja (|<i>Q</i>|<sup>γ</sup>, jedinična struja, korak 0,25 i najmanja provodnost 1e-6) je dogovor ovog izdanja i uprošćenje, a ne prepisana jednačina rada. Model ne računa rast, hranu ni vreme u stvarnim jedinicama.</p>
+</section>
+<section id="izvori">
+<h2>Izvori</h2>
+<ol>
+<li data-izvor="tero2010">Tero, A., Takagi, S., Saigusa, T., Ito, K., Bebber, D. P., Fricker, M. D., Yumiki, K., Kobayashi, R., Nakagaki, T. (2010). Rules for Biologically Inspired Adaptive Network Design. <i>Science 327(5964): 439–442</i>. <a href="https://doi.org/10.1126/science.1177894">doi:10.1126/science.1177894</a></li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<footer class="podnozje"><span>Rast · atlas živih oblika</span><span>Simulacija je hipoteza, ne organizam.</span></footer>
+<script src="../../t.js"></script>
+<script src="model.js"></script>
+<script src="../../zajednicko/okvir.js"></script>
+<script>RastOkvir.pokreni(RastModel);</script>
+<script src="../spisak.js"></script>
+<script src="../../jezici.js"></script>
+<script src="../../sajt/sajt.js"></script>
+</body>
+</html>

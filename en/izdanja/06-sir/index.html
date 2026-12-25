@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en" data-koren="../../../" data-strana="izdanja/06-sir/index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Epidemic: Kermack and McKendrick SIR model · Rast</title>
+<link rel="stylesheet" href="../../../zajednicko/stil.css">
+<link rel="alternate" hreflang="sr-Latn" href="../../../izdanja/06-sir/index.html">
+<link rel="alternate" hreflang="en" href="../../../en/izdanja/06-sir/index.html">
+<link rel="stylesheet" href="../../../sajt/sajt.css">
+</head>
+<body>
+<header class="glava"><a href="../../index.html">Rast · atlas of living forms</a><span>Issue 06 · Rast and populations</span></header>
+<main class="izdanje">
+<h1>Epidemic: Kermack and McKendrick SIR model</h1>
+<p class="uvod">When you open it, you see the epidemic over time: three curves — susceptible, infected, and recovered — and a thin horizontal line at 1/R<sub>0</sub> across the susceptible curve. Move β, γ, initial infected share, initial resistant share, and display, and watch how the curves and threshold line shift.</p>
+<div class="radni">
+<div class="pano">
+<section id="prikaz" aria-label="Model display"></section>
+<section id="kontrole" aria-label="Model parameters"></section>
+</div>
+<div class="tekst">
+<section id="objasnjenje">
+<h2>How the model works</h2>
+<p>β is the infection rate: it determines how easily, upon meeting of infected and susceptible, the infection is transmitted. γ is the recovery rate: the share of infected who recover per unit of time and move to recovered, so 1/γ is the average duration of illness. Susceptibles disappear at rate β·<i>s</i>·<i>i</i>, that many are added to infected, and γ·<i>i</i> is subtracted from them; recovered grow exactly by as many as infected disappear.</p>
+<p>Infected increase only as long as β·<i>s</i> is greater than γ, because then each infected adds more new ones than recover. Since the basic reproduction number R<sub>0</sub> = β/γ, that condition is the same as <i>s</i> greater than 1/R<sub>0</sub>. At the start <i>s</i> = <i>s</i><sub>0</sub>, so the threshold is R<sub>0</sub>·<i>s</i><sub>0</sub> = 1: above it the epidemic grows, below it infected only decrease. As the disease progresses, there are fewer susceptibles, so β·<i>s</i> drops toward γ.</p>
+<p>The peak comes exactly when <i>s</i> falls to 1/R<sub>0</sub>. Then β·<i>s</i> = γ, so d<i>i</i>/d<i>t</i> = 0 and the infected curve stops growing: before that point each infected infects on average more than one new one, after it less than one. That is why the line at 1/R<sub>0</sub> is a horizontal line across the susceptible curve: as soon as the curve crosses it, infected are at the peak.</p>
+<p>The epidemic fades even though susceptibles still remain because infected then recover faster than they find new susceptibles. Each infected infects on average less than one, so there are fewer and fewer, and the infection dies out on its own. <a data-vidi="kermack1927" href="#izvori">Kermack and McKendrick (1927)</a> set up the mathematical theory of infection spread in a closed population and showed that an epidemic can stop before all susceptibles are infected.</p>
+<p class="formula">d<i>s</i>/d<i>t</i> = −β·<i>s</i>·<i>i</i>, d<i>i</i>/d<i>t</i> = β·<i>s</i>·<i>i</i> − γ·<i>i</i>, d<i>r</i>/d<i>t</i> = γ·<i>i</i>; <i>s</i> + <i>i</i> + <i>r</i> = 1, R<sub>0</sub> = β/γ, and <i>s</i><sup>∞</sup> is the share of susceptibles at the end.</p>
+</section>
+<section id="provera">
+<h2>What is verified</h2>
+<p>The computer checks these claims against the model core at every atlas change:</p>
+<ul>
+<li>The basic reproduction number is 2.5, and the derivative at point (0.9; 0.1) is (−0.045; 0.025; 0.02).</li>
+<li>The solution matches an independent fourth-order Runge–Kutta calculation at 10⁻⁹; s + i + r = 1 at 10⁻¹²; s only decreases, r only increases.</li>
+<li>The quantity s + i − ln(s)/R₀ does not change along the solution (10⁻⁸).</li>
+<li>The peak by formula matches the maximum in the solution (10⁻⁶).</li>
+<li>The final share of susceptibles solves its equation and matches the end of the long solution (10⁻⁵); for R₀ = 2 about 79.7 % of the population gets infected.</li>
+<li>Below the threshold (R₀·s₀ &lt; 1) infected only decrease.</li>
+</ul>
+</section>
+<section id="granice">
+<h2>Model limits</h2>
+<p class="oznaka">Model, not organism.</p>
+<p>In it everyone meets everyone equally, so no one is closer or farther from infection. There are no births, deaths, or loss of resistance: the population is closed, and recovered stay recovered forever. Numbers are shares without chance, so the model does not know about infection dying out in a small group, where chance decides. This is not a forecast of any real disease, but a calculation of what follows from three simple assumptions.</p>
+</section>
+<section id="izvori">
+<h2>Sources</h2>
+<ol>
+<li data-izvor="kermack1927">Kermack, W. O., McKendrick, A. G. (1927). A contribution to the mathematical theory of epidemics. <i>Proceedings of the Royal Society of London. Series A 115(772): 700–721</i>. <a href="https://doi.org/10.1098/rspa.1927.0118">doi:10.1098/rspa.1927.0118</a></li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<footer class="podnozje"><span>Rast · atlas of living forms</span><span>Simulation is a hypothesis, not an organism.</span></footer>
+<script src="../../t.js"></script>
+<script src="prevod.js"></script>
+<script src="../../../izdanja/06-sir/model.js"></script>
+<script src="../../../zajednicko/okvir.js"></script>
+<script>RastOkvir.pokreni(RastModel);</script>
+<script src="../spisak.js"></script>
+<script src="../../../jezici.js"></script>
+<script src="../../../sajt/sajt.js"></script>
+</body>
+</html>

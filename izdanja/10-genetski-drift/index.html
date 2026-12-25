@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="sr-Latn" data-koren="../../" data-strana="izdanja/10-genetski-drift/index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Genetski drift: slučaj u maloj populaciji · Rast</title>
+<link rel="stylesheet" href="../../zajednicko/stil.css">
+<link rel="stylesheet" href="../../sajt/sajt.css">
+</head>
+<body>
+<header class="glava"><a href="../../index.html">Rast · atlas živih oblika</a><span>Izdanje 10 · Kod života</span></header>
+<main class="izdanje">
+<h1>Genetski drift: slučaj u maloj populaciji</h1>
+<p class="uvod">Pred sobom vidiš osam tankih putanja učestalosti alela A kroz 100 generacija u populaciji od 20 kopija gena. Svaka putanja je jedan niz slučajnih izvlačenja: neke završe na 0, neke na 1. Iza njih je pojas p₀ ± σₜ, isprekidana horizontala na p₀ i deblja kriva Hₜ/H₀. Pomeri n, p₀, broj generacija, broj putanja i seme, ili prebaci prikaz na raspodelu kroz vreme.</p>
+<div class="radni">
+<div class="pano">
+<section id="prikaz" aria-label="Prikaz modela"></section>
+<section id="kontrole" aria-label="Parametri modela"></section>
+</div>
+<div class="tekst">
+<section id="objasnjenje">
+<h2>Kako model radi</h2>
+<p>U modelu je u populaciji <i>n</i> kopija gena. Sledeća generacija nastaje izvlačenjem <i>n</i> kopija sa vraćanjem iz prethodne: ako je u prethodnoj bilo <i>i</i> kopija alela A, svako izvlačenje daje A sa verovatnoćom <i>i</i>/<i>n</i>, pa broj <i>j</i> u sledećoj generaciji ima binomnu raspodelu. <a data-vidi="wright1931" href="#izvori">Wright (1931)</a> je analizirao kako slučajno uzorkovanje gena u maloj populaciji menja njihovu učestalost i vremenom smanjuje raznovrsnost.</p>
+<p>Učestalost se menja i bez odabira zato što je svaka generacija konačan uzorak: izvučeni broj kopija gotovo nikad nije tačno <i>i</i>, nego <i>i</i> plus ili minus nekoliko. Ta odstupanja se ne poništavaju sama, jer sledeća generacija kreće od novog broja. Zato očekivana učestalost ostaje p₀, drift nema smer, a pojedinačna putanja ipak luta i na kraju stigne do 0 ili do 1, gde više nema izvlačenja koje bi je vratilo. Kada smanjiš n, putanje brže stižu do ivica, a pojas p₀ ± σₜ se brže širi.</p>
+<p>Raznovrsnost opada jer slučajno lutanje razdvaja putanje: što duže traju, to je veća verovatnoća da je alel A izgubljen ili ustaljen, a u oba slučaja u populaciji ostaje samo jedan alel. Zato očekivana heterozigotnost opada po zakonu Hₜ/H₀ = (1 − 1/n)ᵗ, a polovina vremena opadanja iznosi ln 2 / −ln(1 − 1/n). U manjoj populaciji je svaka generacija manji uzorak, pa je odstupanje veće i raznovrsnost se gubi brže: kriva Hₜ/H₀ u slici pada strmije kada smanjiš n.</p>
+<p>Verovatnoća ustaljenja alela A jednaka početnoj učestalosti znači da je sam slučaj pravičan prema alelu: alel koji je na početku redak ima onoliko šanse da na kraju ostane sam koliki je njegov udeo na početku. U prikazu raspodele vidiš kako se stubići verovatnoće vremenom skupljaju na ivicama, a u sredini ih ostaje sve manje.</p>
+<p class="formula"><i>j</i> ~ Bin(<i>n</i>, <i>i</i>/<i>n</i>): &nbsp; P(<i>j</i> | <i>i</i>) = C(<i>n</i>, <i>j</i>) · (<i>i</i>/<i>n</i>)<sup><i>j</i></sup> · (1 − <i>i</i>/<i>n</i>)<sup><i>n</i>−<i>j</i></sup>; &nbsp; H<sub><i>t</i></sub>/H<sub>0</sub> = (1 − 1/<i>n</i>)<sup><i>t</i></sup></p>
+</section>
+<section id="provera">
+<h2>Šta je provereno</h2>
+<p>Ove tvrdnje računar proverava nad jezgrom modela pri svakoj izmeni atlasa:</p>
+<ul>
+<li>Svaki red <code>prelaz(10)</code> je Bin(10, <i>i</i>/10) i sabira se u 1; 0 i <i>n</i> su upijajuća stanja.</li>
+<li><code>raspodela</code> se slaže sa nezavisnim množenjem (10⁻¹²).</li>
+<li>Očekivana učestalost se ne menja: drift nema smer.</li>
+<li>Očekivana heterozigotnost opada tačno kao H₀·(1 − 1/<i>n</i>)ᵗ.</li>
+<li>Posle dovoljno generacija alel je ustaljen sa verovatnoćom jednakom početnoj učestalosti; u generaciji 0 obe verovatnoće su 0.</li>
+<li><code>putanja</code> se tačno poklapa sa nezavisnim računom istim generatorom, i posle gubitka ili ustaljenja nema povratka.</li>
+</ul>
+</section>
+<section id="granice">
+<h2>Granice modela</h2>
+<p class="oznaka">Model, ne organizam.</p>
+<p>Populacija je stalne veličine, generacije se ne preklapaju, a model nema odabira, mutacija ni seoba. <i>n</i> je broj kopija gena, ne broj jedinki. Putanje su ilustracija jednog generatora slučajnih brojeva, ne merenje. Model ne tvrdi ništa o stvarnim populacijama, njihovoj veličini, istoriji ni brzini promena.</p>
+</section>
+<section id="izvori">
+<h2>Izvori</h2>
+<ol>
+<li data-izvor="wright1931">Wright, S. (1931). Evolution in Mendelian Populations. <i>Genetics 16(2): 97–159</i>. <a href="https://doi.org/10.1093/genetics/16.2.97">doi:10.1093/genetics/16.2.97</a></li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<footer class="podnozje"><span>Rast · atlas živih oblika</span><span>Simulacija je hipoteza, ne organizam.</span></footer>
+<script src="../../t.js"></script>
+<script src="model.js"></script>
+<script src="../../zajednicko/okvir.js"></script>
+<script>RastOkvir.pokreni(RastModel);</script>
+<script src="../spisak.js"></script>
+<script src="../../jezici.js"></script>
+<script src="../../sajt/sajt.js"></script>
+</body>
+</html>

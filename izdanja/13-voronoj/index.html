@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="sr-Latn" data-koren="../../" data-strana="izdanja/13-voronoj/index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voronojeve ćelije: prostor podeljen po blizini · Rast</title>
+<link rel="stylesheet" href="../../zajednicko/stil.css">
+<link rel="stylesheet" href="../../sajt/sajt.css">
+</head>
+<body>
+<header class="glava"><a href="../../index.html">Rast · atlas živih oblika</a><span>Izdanje 13 · Oblici</span></header>
+<main class="izdanje">
+<h1>Voronojeve ćelije: prostor podeljen po blizini</h1>
+<p class="uvod">Pravougaonik 16 × 10 isečen je na 24 ćelije: svaka tačka pripada onom mestu kojem je najbliža, a boja ćelije prati broj njenih strana. Pomeri broj mesta, seme ili broj Lojdovih koraka, ili izaberi prikaz putanja.</p>
+<div class="radni">
+<div class="pano">
+<section id="prikaz" aria-label="Prikaz modela"></section>
+<section id="kontrole" aria-label="Parametri modela"></section>
+</div>
+<div class="tekst">
+<section id="objasnjenje">
+<h2>Kako model radi</h2>
+<p>Svako mesto <i>s</i><sub>i</sub> dobija svoju ćeliju: sve tačke <i>q</i> koje su mu bliže nego bilo kom drugom mestu. <a data-vidi="honda1978" href="#izvori">Honda (1978)</a> je dvodimenzionalne ćelijske šare opisao Dirihleovim domenima, to jest Voronojevom podelom ravni, i uporedio ih sa tkivom.</p>
+<p>Pravilo je najbliža tačka. Uslov „bliže mestu <i>i</i> nego mestu <i>j</i>“ je poluravan, pa je ćelija presek poluravni i pravougaonika. Zato je svaka ćelija konveksna. Ćelije se dodiruju samo po ivicama i ne preklapaju se, a svaka tačka pravougaonika pripada tačno jednoj ćeliji, pa zbir površina daje <i>w</i>·<i>h</i>.</p>
+<p>Lojdov korak pomera svako mesto u težište svoje ćelije. Energija je zbir integrala kvadrata rastojanja po ćelijama, a težište je tačka koja taj integral na svojoj ćeliji čini najmanjim. Zato energija pri koraku ne raste, a ćelije postaju ravnomernije. Korak ne obećava šestostrane ćelije.</p>
+<p>Broj mesta <i>n</i> menja gustinu ćelija: srednja površina je <i>w</i>·<i>h</i>/<i>n</i>. Seme menja početni raspored mesta. Sa svakim Lojdovim korakom mesta idu ka sredinama svojih ćelija i energija pada, a prikaz putanja pokazuje odakle je svako mesto krenulo i gde je stalo.</p>
+<p class="formula">(<i>s</i><sub>j</sub> − <i>s</i><sub>i</sub>)·<i>q</i> ≤ (|<i>s</i><sub>j</sub>|<sup>2</sup> − |<i>s</i><sub>i</sub>|<sup>2</sup>)/2; &nbsp; <i>E</i> = Σ<sub>i</sub> ∫ |<i>q</i> − <i>s</i><sub>i</sub>|<sup>2</sup> d<i>A</i></p>
+</section>
+<section id="provera">
+<h2>Šta je provereno</h2>
+<p>Ove tvrdnje računar proverava nad jezgrom modela pri svakoj izmeni atlasa:</p>
+<ul>
+<li>Za <i>w</i> = 16, <i>h</i> = 10 i <i>n</i> = 1, 2, 7, 25, 40 zbir površina ćelija jednak je <i>w</i>·<i>h</i> (1e-9); ćelije su suprotno kazaljci i konveksne, svaka sadrži svoje mesto, temena su u pravougaoniku, a nijedno teme nije bliže tuđem mestu (1e-9).</li>
+<li>Za <i>n</i> = 1, 2, 9, 18 temena ćelija su ista kao nezavisno nabrajanje preseka simetrala (1e-6).</li>
+<li>Jedno mesto u sredini daje energiju <i>w</i>·<i>h</i>·(<i>w</i><sup>2</sup> + <i>h</i><sup>2</sup>)/12 = 4746,67, van sredine dodaje <i>w</i>·<i>h</i>·(razmak do sredine)<sup>2</sup>, a mesta (4, 5) i (12, 5) daju 2186,67 (1e-9).</li>
+<li>U šest Lojdovih koraka energija ne raste, prvi korak je strogo smanjuje, a mesta ostaju u pravougaoniku; mesta u središtima četiri jednaka kvadranta miruju (1e-9).</li>
+</ul>
+</section>
+<section id="granice">
+<h2>Granice modela</h2>
+<p class="oznaka">Model, ne organizam.</p>
+<p>Mesta su slučajna, ali samo iz jednog generatora: drugog izvora slučajnosti nema. Podela je po običnom rastojanju u pravougaoniku 16 × 10, pa oblik okvira utiče na ćelije uz ivice. Lojdov korak ne obećava šestostrane ćelije: broj strana zavisi od rasporeda mesta. Tkivo raste i deli se, a ovaj model je mirna podela: ćelije se ne dele, ne rastu i ne umiru.</p>
+</section>
+<section id="izvori">
+<h2>Izvori</h2>
+<ol>
+<li data-izvor="honda1978">Honda, H. (1978). Description of cellular patterns by Dirichlet domains: The two-dimensional case. <i>Journal of Theoretical Biology 72(3): 523–543</i>. <a href="https://doi.org/10.1016/0022-5193(78)90315-6">doi:10.1016/0022-5193(78)90315-6</a></li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<footer class="podnozje"><span>Rast · atlas živih oblika</span><span>Simulacija je hipoteza, ne organizam.</span></footer>
+<script src="../../t.js"></script>
+<script src="model.js"></script>
+<script src="../../zajednicko/okvir.js"></script>
+<script>RastOkvir.pokreni(RastModel);</script>
+<script src="../spisak.js"></script>
+<script src="../../jezici.js"></script>
+<script src="../../sajt/sajt.js"></script>
+</body>
+</html>

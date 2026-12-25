@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="sr-Latn" data-koren="../../" data-strana="izdanja/17-genetski-kod/index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Genetski kod: tri slova za jednu aminokiselinu · Rast</title>
+<link rel="stylesheet" href="../../zajednicko/stil.css">
+<link rel="stylesheet" href="../../sajt/sajt.css">
+</head>
+<body>
+<header class="glava"><a href="../../index.html">Rast · atlas živih oblika</a><span>Izdanje 17 · Kod života</span></header>
+<main class="izdanje">
+<h1>Genetski kod: tri slova za jednu aminokiselinu</h1>
+<p class="uvod">Pred tobom je tabela genetskog koda: 16 stubaca i 4 reda, polja obojena po grupama aminokiselina. Tamna linija prati kodone polaznog niza, crvena linija kodone niza posle izmene. Pomeri mesto izmene, promeni okvir čitanja ili izaberi drugu izmenu i gledaj kako se putanja menja.</p>
+<div class="radni">
+<div class="pano">
+<section id="prikaz" aria-label="Prikaz modela"></section>
+<section id="kontrole" aria-label="Parametri modela"></section>
+</div>
+<div class="tekst">
+<section id="objasnjenje">
+<h2>Kako model radi</h2>
+<p>Niz mRNK je niz slova U, C, A i G. Čita se u trojkama, bez preklapanja, od zadatog mesta. Svaka trojka je kodon i nosi jednu aminokiselinu ili stop. <a data-vidi="crick1961" href="#izvori">Crick i saradnici (1961)</a> su pokazali da se genetski kod čita u grupama od tri baze ili umnošku tri, bez preklapanja, od stalne početne tačke. <a data-vidi="nirenberg1961" href="#izvori">Nirenberg i Matthaei (1961)</a> su u bezćelijskom sistemu pokazali da sintetički poliribonukleotidi određuju niz aminokiselina, početak dešifrovanja kodona. Zato je u modelu 64 kodona: četiri slova na tri mesta daju 4 · 4 · 4 = 64. Oni daju 20 aminokiselina i stop, jer više kodona nosi istu aminokiselinu: leucin, serin i arginin imaju po šest kodona, metionin i triptofan po jedan, a stop ima tri.</p>
+<p class="formula">Kodon <i>abc</i> = 16·<i>a</i> + 4·<i>b</i> + <i>c</i>, sa U = 0, C = 1, A = 2, G = 3</p>
+<p>Zamena jedne baze menja samo jedan kodon, pa menja najviše jednu aminokiselinu. Ako novi kodon nosi stop, čitanje se prekida. Umetanje ili brisanje jedne baze pomera okvir: svi kasniji kodoni se čitaju u drugim trojkama. Tri umetnute baze zaredom dodaju ceo kodon, pa se okvir posle njih vraća na staro. U tabeli to vidiš kao putanju kroz polja: tamna linija je polazni niz, crvena linija je niz posle izmene. Kad izabereš čitanje, vidiš red baza i ispod njega trake trojki po aminokiselini, prvo za polazni, pa za izmenjeni niz. Okvir čitanja pomera početak trojki za jednu ili dve baze.</p>
+</section>
+<section id="provera">
+<h2>Šta je provereno</h2>
+<p>Ove tvrdnje računar proverava nad jezgrom modela pri svakoj izmeni atlasa:</p>
+<ul>
+<li>Degeneracija ima 21 ključ, zbir kodona je 64, Leu, Ser i Arg imaju po 6, Met i Trp po 1, Ile 3, a stop 3.</li>
+<li>Zbir zamena kroz svih 64 kodona: tiha 138, zamena 392, besmislena 23, gubitakStopa 23.</li>
+<li>Tri umetanja po jedna baza (U ispred mesta 6, G ispred 12, C ispred 18) daju 13 aminokiselina bez stopa, poslednjih šest kao u polaznom nizu.</li>
+</ul>
+</section>
+<section id="granice">
+<h2>Granice modela</h2>
+<p class="oznaka">Model, ne organizam.</p>
+<p>Model koristi samo standardni kod i ne tvrdi da ga svi organizmi čitaju isto. Niz je jedan i stalan, pa svaka izmena kreće od istog polaznog niza. Novi stop prekida niz, i kod tri umetnute baze. Model prati samo niz aminokiselina, ne njegovo dejstvo.</p>
+</section>
+<section id="izvori">
+<h2>Izvori</h2>
+<ol>
+<li data-izvor="crick1961">Crick, F. H. C., Barnett, L., Brenner, S., Watts-Tobin, R. J. (1961). General Nature of the Genetic Code for Proteins. <i>Nature 192(4809): 1227–1232</i>. <a href="https://doi.org/10.1038/1921227a0">doi:10.1038/1921227a0</a></li>
+<li data-izvor="nirenberg1961">Nirenberg, M. W., Matthaei, J. H. (1961). The dependence of cell-free protein synthesis in E. coli upon naturally occurring or synthetic polyribonucleotides. <i>Proceedings of the National Academy of Sciences 47(10): 1588–1602</i>. <a href="https://doi.org/10.1073/pnas.47.10.1588">doi:10.1073/pnas.47.10.1588</a></li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<footer class="podnozje"><span>Rast · atlas živih oblika</span><span>Simulacija je hipoteza, ne organizam.</span></footer>
+<script src="../../t.js"></script>
+<script src="model.js"></script>
+<script src="../../zajednicko/okvir.js"></script>
+<script>RastOkvir.pokreni(RastModel);</script>
+<script src="../spisak.js"></script>
+<script src="../../jezici.js"></script>
+<script src="../../sajt/sajt.js"></script>
+</body>
+</html>

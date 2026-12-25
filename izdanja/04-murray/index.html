@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="sr-Latn" data-koren="../../" data-strana="izdanja/04-murray/index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marijev zakon: kako se grana krvni sud · Rast</title>
+<link rel="stylesheet" href="../../zajednicko/stil.css">
+<link rel="stylesheet" href="../../sajt/sajt.css">
+</head>
+<body>
+<header class="glava"><a href="../../index.html">Rast · atlas živih oblika</a><span>Izdanje 04 · Oblici</span></header>
+<main class="izdanje">
+<h1>Marijev zakon: kako se grana krvni sud</h1>
+<p class="uvod">Krvni sud se grana u dve grane, a poluprečnici i uglovi nisu proizvoljni: određuje ih jedan zakon. Pomeraj odnos tanje i deblje grane, dubinu i dužinu, pa gledaj kako se stablo menja.</p>
+<div class="radni">
+<div class="pano">
+<section id="prikaz" aria-label="Prikaz modela"></section>
+<section id="kontrole" aria-label="Parametri modela"></section>
+</div>
+<div class="tekst">
+<section id="objasnjenje">
+<h2>Kako model radi</h2>
+<p>Krvni sud koji se grana ne deli se nasumice. <a data-vidi="murray1926a" href="#izvori">Murray (1926)</a> je iz načela najmanjeg rada, koje sabira rad potreban da se krv protera kroz sud i cenu održavanja same krvi, izveo da je protok srazmeran kubu poluprečnika. Odande sledi zakon grananja: kub poluprečnika suda pre grananja jednak je zbiru kubova poluprečnika dveju grana. <a data-vidi="murray1926b" href="#izvori">Murray (1926)</a> je isto načelo primenio na ugao grananja arterija.</p>
+<p>Sud ne može da bude ni preširok ni preuzak. Preširok sud traži mnogo krvi za svoje održavanje, a preuzak troši mnogo rada na proterivanje krvi. Ta dva troška vuku na suprotne strane, pa je sud koji je ni preširok ni preuzak onaj koji zadovoljava zakon.</p>
+<p>U modelu je odnos tanje i deblje grane <i>odnos</i> = <i>r</i><sub>2</sub>/<i>r</i><sub>1</sub>. Deblja grana ima poluprečnik <i>r</i><sub>1</sub> = <i>r</i><sub>0</sub> / (1 + <i>odnos</i><sup>3</sup>)<sup>1/3</sup>, a tanja <i>r</i><sub>2</sub> = <i>odnos</i> · <i>r</i><sub>1</sub>. Uglovi skretanja od pravca roditelja računaju se iz četvrtih stepena poluprečnika: cos θ<sub>1</sub> = (<i>r</i><sub>0</sub><sup>4</sup> + <i>r</i><sub>1</sub><sup>4</sup> − <i>r</i><sub>2</sub><sup>4</sup>) / (2 · <i>r</i><sub>0</sub><sup>2</sup> · <i>r</i><sub>1</sub><sup>2</sup>), a za θ<sub>2</sub> uloge dveju grana se zamene. Svaki odsečak je dug <i>dužina</i> · <i>r</i>; deblja grana skreće na jednu stranu, a tanja na drugu, a strana deblje grane menja se naizmenično po nivou.</p>
+<p>Kad je jedna grana mnogo tanja, u nju odlazi malo krvi, pa debela grana gotovo nastavlja pravac roditelja, a tanka odlazi skoro pod pravim uglom: kod odnosa 0,02 tanja grana odlazi pod uglom između 85° i 90°, a deblja skreće manje od 1°. Kad odnos pomeriš prema 1, stablo postaje simetrično i obe grane skreću za oko 37,47°. Svaki sledeći nivo ima dvostruko više odsečaka, a zbir kubova poluprečnika na svakom nivou ostaje 1. Prikaz „Jedno grananje uvećano“ pokazuje samo jedan čvor, sa isprekidanom linijom pravca roditelja i lukovima oba ugla.</p>
+<p class="formula"><i>r</i><sub>0</sub><sup>3</sup> = <i>r</i><sub>1</sub><sup>3</sup> + <i>r</i><sub>2</sub><sup>3</sup></p>
+</section>
+<section id="provera">
+<h2>Šta je provereno</h2>
+<p>Ove tvrdnje računar proverava nad jezgrom modela pri svakoj izmeni atlasa:</p>
+<ul>
+<li>Za odnose 1, 0,8, 0,5, 0,2 i 0,05 važi <i>r</i><sub>1</sub><sup>3</sup> + <i>r</i><sub>2</sub><sup>3</sup> = <i>r</i><sub>0</sub><sup>3</sup> i <i>r</i><sub>2</sub>/<i>r</i><sub>1</sub> = odnos.</li>
+<li>Pri odnosu 1 svaka grana skreće za arccos(2<sup>−1/3</sup>) ≈ 37,47°.</li>
+<li>Ravnoteža u svakom čvoru (na primer za odnos 0,7): <i>r</i><sub>1</sub><sup>2</sup> · cos θ<sub>1</sub> + <i>r</i><sub>2</sub><sup>2</sup> · cos θ<sub>2</sub> = <i>r</i><sub>0</sub><sup>2</sup> i <i>r</i><sub>1</sub><sup>2</sup> · sin θ<sub>1</sub> = <i>r</i><sub>2</sub><sup>2</sup> · sin θ<sub>2</sub>.</li>
+<li>Za odnos 0,02 tanja grana odlazi pod uglom između 85° i 90°, a deblja skreće manje od 1°.</li>
+<li>Stablo sa odnosom 0,7 i dubinom 5 ima 63 odsečka; zbir kubova poluprečnika na svakom nivou je 1, a svaki čvor ima tačno dvoje dece koja počinju u kraju roditelja.</li>
+</ul>
+</section>
+<section id="granice">
+<h2>Granice modela</h2>
+<p class="oznaka">Model, ne organizam.</p>
+<p>Zakon pretpostavlja miran, slojevit tok kroz krute cevi. Stvarni sudovi od toga odstupaju, pa se njihovi poluprečnici i uglovi razlikuju od izračunatih. Dužina odsečka srazmerna poluprečniku, isti odnos u svakom čvoru i crtež u ravni izbori su ovog prikaza, a ne Marijevi. Grane nacrtanog stabla mogu da se preklope. Model ne opisuje rast, već samo geometriju jednog grananja, i ne određuje oblik nijednog stvarnog organa.</p>
+</section>
+<section id="izvori">
+<h2>Izvori</h2>
+<ol>
+<li data-izvor="murray1926a">Murray, C. D. (1926). The Physiological Principle of Minimum Work. <i>Proceedings of the National Academy of Sciences 12(3): 207–214</i>. <a href="https://doi.org/10.1073/pnas.12.3.207">doi:10.1073/pnas.12.3.207</a></li>
+<li data-izvor="murray1926b">Murray, C. D. (1926). The Physiological Principle of Minimum Work Applied to the Angle of Branching of Arteries. <i>Journal of General Physiology 9(6): 835–841</i>. <a href="https://doi.org/10.1085/jgp.9.6.835">doi:10.1085/jgp.9.6.835</a></li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<footer class="podnozje"><span>Rast · atlas živih oblika</span><span>Simulacija je hipoteza, ne organizam.</span></footer>
+<script src="../../t.js"></script>
+<script src="model.js"></script>
+<script src="../../zajednicko/okvir.js"></script>
+<script>RastOkvir.pokreni(RastModel);</script>
+<script src="../spisak.js"></script>
+<script src="../../jezici.js"></script>
+<script src="../../sajt/sajt.js"></script>
+</body>
+</html>

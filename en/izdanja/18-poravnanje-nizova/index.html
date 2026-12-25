@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en" data-koren="../../../" data-strana="izdanja/18-poravnanje-nizova/index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sequence alignment: how similar are two records · Rast</title>
+<link rel="stylesheet" href="../../../zajednicko/stil.css">
+<link rel="alternate" hreflang="sr-Latn" href="../../../izdanja/18-poravnanje-nizova/index.html">
+<link rel="alternate" hreflang="en" href="../../../en/izdanja/18-poravnanje-nizova/index.html">
+<link rel="stylesheet" href="../../../sajt/sajt.css">
+</head>
+<body>
+<header class="glava"><a href="../../index.html">Rast · atlas of living forms</a><span>Edition 18 · Code of life</span></header>
+<main class="izdanje">
+<h1>Sequence alignment: how similar are two records</h1>
+<p class="uvod">You see a score matrix for sequences GCATGCG and GATTACA: letters are on the top and left edge, and the traceback path goes from the bottom right field to the top left field. Choose a pair of sequences, move m, x and g or switch to the alignment view.</p>
+<div class="radni">
+<div class="pano">
+<section id="prikaz" aria-label="Model view"></section>
+<section id="kontrole" aria-label="Model parameters"></section>
+</div>
+<div class="tekst">
+<section id="objasnjenje">
+<h2>How the model works</h2>
+<p>Alignment writes two sequences one below the other, in columns. In each column there is a letter of sequence a above a letter of sequence b, or a letter above a gap. A gap is written as a dash. Two gaps are never one above the other. Each column carries points: match m, mismatch x, column with a gap g. The alignment score is the sum of points of all columns.</p>
+<p>The score is built over prefixes. <a data-vidi="needleman1970" href="#izvori">Needleman and Wunsch (1970)</a> introduced alignment of two sequences with dynamic programming with a reward for match and a penalty for gap. Field F[i][j] stores the best score of the first i letters of sequence a and the first j letters of sequence b. Every alignment of these prefixes ends with one of three last columns: a letter above a letter, a letter of sequence a above a gap, or a gap above a letter of sequence b. Therefore it is enough to know the best scores of three smaller prefixes and take the largest of three sums. The first row and first column have only gaps, so F[i][0] = i·g, and F[0][j] = j·g.</p>
+<p>A path through the matrix is an alignment. Traceback starts from field (|a|, |b|) and returns to (0, 0). A diagonal step connects letter a<sub>i</sub> with letter b<sub>j</sub>. An upward step places a<sub>i</sub> above a gap. A leftward step places a gap above b<sub>j</sub>. Each step is one column, so a sequence of steps is the whole alignment record. The sum of points of those columns equals the value in the last field.</p>
+<p>Parameters m, x and g change the shape of the best alignment. Larger m rewards every match more. x penalizes mismatch, and g every column with a gap. One mismatch can always be replaced by two columns with a gap. Therefore when <i>x</i> is less than 2·<i>g</i>, the best alignment has no mismatch, and when <i>x</i> is greater than 2·<i>g</i>, mismatch is cheaper than such replacement. In the matrix view you see this as a change of field shades and a different path.</p>
+<p>The same best score can be given by more than one alignment. The traceback rule therefore chooses one: in field (i, j) it first checks the diagonal, then letter a<sub>i</sub> above a gap, then a gap above b<sub>j</sub>. The number of equally good alignments is printed below the image. If m = 0, x = −1 and g = −1, the score is the negative value of Levenshtein distance.</p>
+<p class="formula"><i>F</i><sub><i>i</i>,<i>j</i></sub> = largest of <i>F</i><sub><i>i</i>−1,<i>j</i>−1</sub> + <i>s</i>, <i>F</i><sub><i>i</i>−1,<i>j</i></sub> + <i>g</i>, <i>F</i><sub><i>i</i>,<i>j</i>−1</sub> + <i>g</i>, where <i>s</i> = <i>m</i> for identical letters, otherwise <i>x</i>.</p>
+</section>
+<section id="provera">
+<h2>What is verified</h2>
+<p>The computer verifies these claims against the model core at every atlas change:</p>
+<ul>
+<li>Sequences GCATGCG and GATTACA with m = 1, x = −1, g = −1 give score 0.</li>
+<li>The same sequence of 4 letters with m = 2 gives score 8, and with an empty sequence the score is |sequence|·g.</li>
+<li>For sequences AC and AGC with m = 1, x = −1, g = −1 alignment is A-C above AGC, and AAA and AA give AAA above -AA.</li>
+<li>For (m, x, g) = (0, 0, 0) the number of optimal alignments is 25 for lengths 3 and 2, and 13 for lengths 2 and 2.</li>
+<li>For m = 0, x = −1, g = −1 negative score is Levenshtein distance.</li>
+<li>Identity of alignment AC-T above ACGT is 0.75, and AC above AG is 0.5.</li>
+</ul>
+</section>
+<section id="granice">
+<h2>Model limits</h2>
+<p class="oznaka">Model, not organism.</p>
+<p>Whole sequences are aligned, from first to last letter, not their parts. Gap penalty is the same in every column, so a long gap sequence is not more expensive than a short one. Points m, x and g are a choice of whoever calculates, not a measurement of molecule similarity. Identity depends on the alignment chosen by the traceback rule: another equally good alignment can have a different share of matches.</p>
+</section>
+<section id="izvori">
+<h2>Sources</h2>
+<ol>
+<li data-izvor="needleman1970">Needleman, S. B., Wunsch, C. D. (1970). A general method applicable to the search for similarities in the amino acid sequence of two proteins. <i>Journal of Molecular Biology 48(3): 443–453</i>. <a href="https://doi.org/10.1016/0022-2836(70)90057-4">doi:10.1016/0022-2836(70)90057-4</a></li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<footer class="podnozje"><span>Rast · atlas of living forms</span><span>Simulation is a hypothesis, not an organism.</span></footer>
+<script src="../../t.js"></script>
+<script src="prevod.js"></script>
+<script src="../../../izdanja/18-poravnanje-nizova/model.js"></script>
+<script src="../../../zajednicko/okvir.js"></script>
+<script>RastOkvir.pokreni(RastModel);</script>
+<script src="../spisak.js"></script>
+<script src="../../../jezici.js"></script>
+<script src="../../../sajt/sajt.js"></script>
+</body>
+</html>

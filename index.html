@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="sr-Latn" data-strana="index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-t="ulaz.naslov-strane">Rast · atlas živih oblika</title>
+<meta name="description" content="Rast je atlas živih oblika: 23 matematička modela biološkog rasta, svaki sa slikom koju pomeraš i proverenim tvrdnjama." data-t-content="ulaz.opis">
+<link rel="stylesheet" href="zajednicko/stil.css">
+<link rel="stylesheet" href="sajt/sajt.css">
+</head>
+<body class="ulaz">
+<main>
+<section id="zivi" aria-labelledby="ulaz-naslov">
+<canvas data-scena="ulaz" role="img" aria-label="Živa slika: glavica raste iz jednog semena" data-t-aria-label="ulaz.slika"></canvas>
+<div class="zivi-tekst">
+<h1 id="ulaz-naslov" data-t="ulaz.naslov">Rast · atlas živih oblika</h1>
+<p class="uvod" data-t="ulaz.recenica">Oblici koje život ponavlja, i jednačine iza njih. Pomeri sliku: glavica raste iz jednog semena.</p>
+<p class="zivi-red"><label for="zivi-klizac" data-t="ulaz.klizac">Pomeraj</label><input id="zivi-klizac" type="range" min="0" max="1" step="0.001" value="0.5"></p>
+<p class="ulaz-veze"><a id="kreni" class="glavno" href="izdanja/01-filotaksija/index.html" data-t="ulaz.kreni">Uđi u atlas</a><a id="nastanak" href="nastanak.html" data-t="ulaz.nastanak">Kako je nastalo</a></p>
+<p class="nosi"><button id="nosi-link" type="button" data-t="ulaz.link">Kopiraj link do ovog oblika</button><a id="nosi-poster" href="#" download="rast-oblik.svg" data-t="ulaz.poster">Sačuvaj poster</a><span id="nosi-javlja" role="status" aria-live="polite"></span></p>
+<p class="hipoteza" data-t="ulaz.hipoteza">Simulacija je hipoteza, ne organizam.</p>
+</div>
+</section>
+<nav id="grane" aria-label="Grane atlasa" data-t-aria-label="grane.aria">
+<a data-grana="biljke" href="#grana-biljke" data-t="grane.biljke">Biljke</a>
+<a data-grana="sare" href="#grana-sare" data-t="grane.sare">Šare</a>
+<a data-grana="oblici" href="#grana-oblici" data-t="grane.oblici">Oblici</a>
+<a data-grana="populacije" href="#grana-populacije" data-t="grane.populacije">Rast i populacije</a>
+<a data-grana="kolektivi" href="#grana-kolektivi" data-t="grane.kolektivi">Kolektivi</a>
+<a data-grana="kod" href="#grana-kod" data-t="grane.kod">Kod života</a>
+</nav>
+<section id="grana-biljke" class="soba" aria-labelledby="soba-biljke-naslov">
+<canvas data-scena="biljke" role="img" aria-label="Živa slika: krošnja raste ka tačkama privlačenja" data-t-aria-label="soba.biljke.slika"></canvas>
+<div class="soba-tekst">
+<h2 id="soba-biljke-naslov" data-t="soba.biljke.naslov">Biljke</h2>
+<p data-t="soba.biljke.recenica">Krošnja raste ka tačkama privlačenja. Dodir dodaje tačke, a grane krenu tamo.</p>
+</div>
+<div class="kartice" data-kartice></div>
+</section>
+<section id="grana-sare" class="soba" aria-labelledby="soba-sare-naslov">
+<canvas data-scena="sare" role="img" aria-label="Živa slika: pege koje se dele" data-t-aria-label="soba.sare.slika"></canvas>
+<div class="soba-tekst">
+<h2 id="soba-sare-naslov" data-t="soba.sare.naslov">Šare</h2>
+<p data-t="soba.sare.recenica">Pege koje se dele. Prst seje supstancu iz koje niču nove pege.</p>
+</div>
+<div class="kartice" data-kartice></div>
+</section>
+<section id="grana-oblici" class="soba" aria-labelledby="soba-oblici-naslov">
+<canvas data-scena="oblici" role="img" aria-label="Živa slika: ćelije se poravnavaju ka saću" data-t-aria-label="soba.oblici.slika"></canvas>
+<div class="soba-tekst">
+<h2 id="soba-oblici-naslov" data-t="soba.oblici.naslov">Oblici</h2>
+<p data-t="soba.oblici.recenica">Ćelije se poravnavaju ka saću. Dodir dodaje ćeliju, a povlačenje je pomera.</p>
+</div>
+<div class="kartice" data-kartice></div>
+</section>
+<section id="grana-populacije" class="soba" aria-labelledby="soba-populacije-naslov">
+<canvas data-scena="populacije" role="img" aria-label="Živa slika: populacije kruže oko ravnoteže" data-t-aria-label="soba.populacije.slika"></canvas>
+<div class="soba-tekst">
+<h2 id="soba-populacije-naslov" data-t="soba.populacije.naslov">Rast i populacije</h2>
+<p data-t="soba.populacije.recenica">Populacije kruže oko ravnoteže plena i grabljivca. Dodir spušta novu populaciju.</p>
+</div>
+<div class="kartice" data-kartice></div>
+</section>
+<section id="grana-kolektivi" class="soba" aria-labelledby="soba-kolektivi-naslov">
+<canvas data-scena="kolektivi" role="img" aria-label="Živa slika: jato" data-t-aria-label="soba.kolektivi.slika"></canvas>
+<div class="soba-tekst">
+<h2 id="soba-kolektivi-naslov" data-t="soba.kolektivi.naslov">Kolektivi</h2>
+<p data-t="soba.kolektivi.recenica">Jato. Ptice prate prst, a na pritisak se razbeže.</p>
+</div>
+<div class="kartice" data-kartice></div>
+</section>
+<section id="grana-kod" class="soba" aria-labelledby="soba-kod-naslov">
+<canvas data-scena="kod" role="img" aria-label="Živa slika: iRNK se čita u lanac aminokiselina" data-t-aria-label="soba.kod.slika"></canvas>
+<div class="soba-tekst">
+<h2 id="soba-kod-naslov" data-t="soba.kod.naslov">Kod života</h2>
+<p data-t="soba.kod.recenica">iRNK se čita u lanac aminokiselina i povremeno mutira. Dodir menja jednu bazu.</p>
+</div>
+<div class="kartice" data-kartice></div>
+</section>
+</main>
+<script src="t.js"></script>
+<script src="jezici.js"></script>
+<script src="izdanja/spisak.js"></script>
+<script src="sajt/scene/spisak.js"></script>
+<script src="sajt/sajt.js"></script>
+</body>
+</html>

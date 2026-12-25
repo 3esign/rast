@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en" data-koren="../../../" data-strana="izdanja/20-krosnja/index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crown colonizing space: branches seeking room · Rast</title>
+<link rel="stylesheet" href="../../../zajednicko/stil.css">
+<link rel="alternate" hreflang="sr-Latn" href="../../../izdanja/20-krosnja/index.html">
+<link rel="alternate" hreflang="en" href="../../../en/izdanja/20-krosnja/index.html">
+<link rel="stylesheet" href="../../../sajt/sajt.css">
+</head>
+<body>
+<header class="glava"><a href="../../index.html">Rast · atlas of living forms</a><span>Edition 20 · Plants</span></header>
+<main class="izdanje">
+<h1>Crown colonizing space: branches seeking room</h1>
+<p class="uvod">Before you is a tree grown from a trunk toward a cloud of points in an ellipse: branches fork and seek room, trunk at the ground. Move reach, killing distance, number of points or seed and watch how the crown changes.</p>
+<div class="radni">
+<div class="pano">
+<section id="prikaz" aria-label="Model display"></section>
+<section id="kontrole" aria-label="Model parameters"></section>
+</div>
+<div class="tekst">
+<section id="objasnjenje">
+<h2>How the model works</h2>
+<p>The cloud of points in an ellipse imagines free space that the crown should occupy. <a data-vidi="runions2007" href="#izvori">Runions, Lane and Prusinkiewicz (2007)</a> introduced the space colonization algorithm: tree branches grow toward a cloud of points of free space, and a point disappears when a branch approaches it.</p>
+<p>The model works in the plane. The tree is a series of nodes, and each new node remembers its parent, so branches form as chains. At each step every living point finds the nearest node. If that node is at a distance smaller than reach <i>dr</i>, the point attracts it. It attracts only one node, the nearest one, because otherwise every point in reach would pull the same branch in all directions. All points that attract the same node sum up as unit vectors: growth direction is the average of their directions, and a distant point does not pull harder than a close one. If the sum is short, smaller than 0.2, attractions cancel and the node does not grow. Otherwise the node gets a child at step <i>D</i> in that direction, unless this would place it closer than <i>D</i>/2 to some existing node.</p>
+<p>A point disappears when any node, old or new, approaches at a distance smaller than <i>dk</i>. That is why branches stop growing by themselves: when space is filled, there are no more points that would attract them.</p>
+<p>See what happens when you move the parameters. Change <i>dr</i>: in this range reach changes the crown little, because cloud points are close to branches. Height and width remain almost the same, and the number of nodes changes by a few percent. Increase <i>dk</i>: points disappear earlier, so branches branch less often. Change <i>n</i>: more points give a denser cloud and a fuller crown. Change seed: the same parameters with another seed give another point arrangement and another tree. In the point display you also see points that have disappeared.</p>
+<p>Branch thickness follows the pipe rule: a leaf has diameter <i>r</i><sub>0</sub>, and a branch at forking has a diameter whose <i>e</i>-th power equals the sum of <i>e</i>-th powers of child diameters. For <i>e</i> = 2 this means that the sum of child cross-sectional areas equals the parent cross-section. Changing <i>e</i> only redistributes thickness, it does not change shape.</p>
+<p class="formula"><i>r</i><sup><i>e</i></sup> = Σ <i>r</i><sub><i>i</i></sub><sup><i>e</i></sup> over children <i>i</i>; new node: <i>v</i> + <i>D</i>·<i>z</i>/|<i>z</i>|</p>
+</section>
+<section id="provera">
+<h2>What is verified</h2>
+<p>The computer verifies these claims against the model core at every atlas change:</p>
+<ul>
+<li>Tree: tree(3; 0,5) gives (0, 0), (0; 0,5), (0, 1), (0; 1,5) with parents −1, 0, 1, 2; tree(0, 1) gives only root; tree(28; 0,05) has 29 nodes.</li>
+<li>Start: with trunk (0, 0), (0, 1), (0, 2) and dk = 1 points (0,5; 0) and (0,9; 1) disappear, and point (1, 0) at exactly 1 remains.</li>
+<li>Step: with nodes (0, 0), (0, 1) and point (0,1; 1,4) only node 1 grows, for D = 0.5 toward the point; reach is strict: a point at distance 3 does not attract for dr = 2.5 and 3, and attracts for 3.5.</li>
+<li>Step: two points under ±10° above horizontal grow upward, and under ±3° (|z| ≈ 0.1) do not; a point at 0.4 from the new node disappears for dk = 0.5, remains for 0.35, and at exactly dk remains.</li>
+<li>Growth: point (0, 5) and dr = 6 give 6 nodes for 5 steps, dr = 2 gives no growth, and maxKoraka 3 and 0 interrupt.</li>
+<li>Diameter: a node with two leaves and a node with one leaf under root give √3 for e = 2, 3 for e = 1 and ∛3 for e = 3.</li>
+<li>Step agrees with an independent step-by-step calculation: 14 steps, three seeds, up to 10⁻⁹.</li>
+</ul>
+</section>
+<section id="granice">
+<h2>Model limits</h2>
+<p class="oznaka">Model, not organism.</p>
+<p>The model works in the plane, and the original algorithm is three-dimensional. The cloud is one ellipse, trunk is given, and there is no light, shade, bud competition or seasonal growth. Equilibrium conditions (|z| &lt; 0.2) and occupancy (D/2) rules are of this model so that branches do not tangle, not of the original work. The pipe rule is an addition of this model and is not attributed to the source. Thickness is a drawing of the rule, not a measurement. Points are random from one generator, so outcome depends on seed. Model, not real tree.</p>
+</section>
+<section id="izvori">
+<h2>Sources</h2>
+<ol>
+<li data-izvor="runions2007">Runions, A., Lane, B., Prusinkiewicz, P. (2007). Modeling Trees with a Space Colonization Algorithm. <i>Eurographics Workshop on Natural Phenomena 2007: 63–70</i>. <a href="https://doi.org/10.2312/NPH/NPH07/063-070">doi:10.2312/NPH/NPH07/063-070</a></li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<footer class="podnozje"><span>Rast · atlas of living forms</span><span>Simulation is hypothesis, not organism.</span></footer>
+<script src="../../t.js"></script>
+<script src="prevod.js"></script>
+<script src="../../../izdanja/20-krosnja/model.js"></script>
+<script src="../../../zajednicko/okvir.js"></script>
+<script>RastOkvir.pokreni(RastModel);</script>
+<script src="../spisak.js"></script>
+<script src="../../../jezici.js"></script>
+<script src="../../../sajt/sajt.js"></script>
+</body>
+</html>

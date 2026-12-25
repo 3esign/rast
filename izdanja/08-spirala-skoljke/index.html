@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="sr-Latn" data-koren="../../" data-strana="izdanja/08-spirala-skoljke/index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spirala školjke: rast bez promene oblika · Rast</title>
+<link rel="stylesheet" href="../../zajednicko/stil.css">
+<link rel="stylesheet" href="../../sajt/sajt.css">
+</head>
+<body>
+<header class="glava"><a href="../../index.html">Rast · atlas živih oblika</a><span>Izdanje 08 · Oblici</span></header>
+<main class="izdanje">
+<h1>Spirala školjke: rast bez promene oblika</h1>
+<p class="uvod">Pred tobom je bočni pogled ljušture sa pet navoja: krugovi preseka slažu se od vrha ka ušću, a spoljni obris ih opasuje. Pomeri W, D, T i broj navoja, ili prebaci prikaz na pogled odozgo duž ose.</p>
+<div class="radni">
+<div class="pano">
+<section id="prikaz" aria-label="Prikaz modela"></section>
+<section id="kontrole" aria-label="Parametri modela"></section>
+</div>
+<div class="tekst">
+<section id="objasnjenje">
+<h2>Kako model radi</h2>
+<p>Ljuštura puža raste, a oblik joj ostaje isti: odrasla ljuštura je uvećana kopija mlade. <a data-vidi="raup1962" href="#izvori">Raup (1962)</a> je pomoću računara crtao oblike ljuštura puževa iz malog broja geometrijskih parametara.</p>
+<p>Model kreće od kruga koji raste. Krug se okreće oko ose i pomera duž nje, a poluprečnik mu se množi sa W na svaki pun krug. Zato je svaki navoj W puta veći od prethodnog, a uvećana ljuštura ima isti oblik kao manja. To je samosličnost.</p>
+<p>Parametar W određuje koliko puta navoj naraste za jedan krug. Kada ga povećaš, ušće se brže širi, a spirala se slabije navija. Parametar D je odnos rastojanja unutrašnje i spoljne ivice kruga od ose. Kada ga povećaš, krug se odmiče od ose u odnosu na svoju veličinu, pa se susedni navoji manje preklapaju; kada je D = 0, unutrašnja ivica dodiruje osu. Parametar T određuje pomak duž ose. Kada ga povećaš, ljuštura postaje viša.</p>
+<p>U ravnoj ljušturi navoji naležu jedan na drugi kada je W·D manje od 1. Tada spoljna ivica manjeg navoja prelazi unutrašnju ivicu većeg, pa se krugovi preseka preklapaju. Kada je W·D veće od 1, između navoja ostaje razmak. Isti model daje i ravnu i visoku ljušturu: za T = 0 krug se ne pomera duž ose i ljuštura je ravna, a za T veće od nule penje se i ljuštura je visoka.</p>
+<p class="formula"><i>ρ</i>(<i>θ</i>) = <i>r</i><sub>0</sub>·<i>W</i><sup><i>θ</i>/2π</sup>, &nbsp; <i>R</i>(<i>θ</i>) = <i>ρ</i>(<i>θ</i>)·(1 + <i>D</i>)/(1 − <i>D</i>), &nbsp; <i>y</i> = <i>T</i>·<i>R</i>(<i>θ</i>)</p>
+</section>
+<section id="provera">
+<h2>Šta je provereno</h2>
+<p>Ove tvrdnje računar proverava nad jezgrom modela pri svakoj izmeni atlasa:</p>
+<ul>
+<li>Poluprečnik je <i>r</i><sub>0</sub> u uglu 0, <i>W</i>·<i>r</i><sub>0</sub> posle jednog navoja i <i>W</i><sup>2</sup>·<i>r</i><sub>0</sub> posle dva.</li>
+<li>Samosličnost: tačka posle punog kruga, <i>tacka</i>(<i>θ</i> + 2π, <i>φ</i>), tačno je <i>W</i> puta <i>tacka</i>(<i>θ</i>, <i>φ</i>).</li>
+<li>Centar je na rastojanju <i>R</i> od ose i na visini <i>T</i>·<i>R</i>, a tačke kruga su na rastojanju <i>ρ</i> od centra, u ravni koja sadrži osu; <i>D</i> je odnos unutrašnje i spoljne ivice.</li>
+<li><i>T</i> = 0 daje ravnu ljušturu.</li>
+<li>Preklapanje se slaže sa merenjem ivica susednih navoja za mrežu vrednosti <i>W</i> i <i>D</i>.</li>
+<li>Ugao spirale se slaže sa numerički izmerenim uglom, a <i>W</i> = e<sup>2π</sup> daje 45°.</li>
+</ul>
+</section>
+<section id="granice">
+<h2>Granice modela</h2>
+<p class="oznaka">Model, ne organizam.</p>
+<p>Krug je pojednostavljen presek, a stvarni presek ljušture ima svoj oblik. Ovaj model ga ne računa. Parametri W, D i T su u ovom modelu stalni tokom celog rasta. Model opisuje geometriju, a ne kako životinja zaista luči ljušturu. Tačne formule i oznake W, D i T su izbor ovog prikaza.</p>
+</section>
+<section id="izvori">
+<h2>Izvori</h2>
+<ol>
+<li data-izvor="raup1962">Raup, D. M. (1962). Computer as Aid in Describing Form in Gastropod Shells. <i>Science 138(3537): 150–152</i>. <a href="https://doi.org/10.1126/science.138.3537.150">doi:10.1126/science.138.3537.150</a></li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<footer class="podnozje"><span>Rast · atlas živih oblika</span><span>Simulacija je hipoteza, ne organizam.</span></footer>
+<script src="../../t.js"></script>
+<script src="model.js"></script>
+<script src="../../zajednicko/okvir.js"></script>
+<script>RastOkvir.pokreni(RastModel);</script>
+<script src="../spisak.js"></script>
+<script src="../../jezici.js"></script>
+<script src="../../sajt/sajt.js"></script>
+</body>
+</html>

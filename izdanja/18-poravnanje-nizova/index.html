@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="sr-Latn" data-koren="../../" data-strana="izdanja/18-poravnanje-nizova/index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poravnanje nizova: koliko su dva zapisa slična · Rast</title>
+<link rel="stylesheet" href="../../zajednicko/stil.css">
+<link rel="stylesheet" href="../../sajt/sajt.css">
+</head>
+<body>
+<header class="glava"><a href="../../index.html">Rast · atlas živih oblika</a><span>Izdanje 18 · Kod života</span></header>
+<main class="izdanje">
+<h1>Poravnanje nizova: koliko su dva zapisa slična</h1>
+<p class="uvod">Vidiš matricu ocena za nizove GCATGCG i GATTACA: slova su uz gornju i levu ivicu, a put povratka ide od donjeg desnog do gornjeg levog polja. Izaberi par nizova, pomeri m, x i g ili pređi na prikaz poravnanja.</p>
+<div class="radni">
+<div class="pano">
+<section id="prikaz" aria-label="Prikaz modela"></section>
+<section id="kontrole" aria-label="Parametri modela"></section>
+</div>
+<div class="tekst">
+<section id="objasnjenje">
+<h2>Kako model radi</h2>
+<p>Poravnanje ispisuje dva niza jedan ispod drugog, u kolone. U svakoj koloni stoji slovo niza a nad slovom niza b, ili slovo nad prazninom. Praznina se piše crticom. Dve praznine nikad nisu jedna nad drugom. Svaka kolona nosi bodove: poklapanje m, neslaganje x, kolona sa prazninom g. Ocena poravnanja je zbir bodova svih kolona.</p>
+<p>Ocena se gradi po prefiksima. <a data-vidi="needleman1970" href="#izvori">Needleman i Wunsch (1970)</a> uveli su poravnanje dva niza dinamičkim programiranjem sa nagradom za poklapanje i kaznom za prazninu. Polje F[i][j] čuva najbolju ocenu prvih i slova niza a i prvih j slova niza b. Svako poravnanje tih prefiksa završava se jednom od tri poslednje kolone: slovom nad slovom, slovom niza a nad prazninom ili prazninom nad slovom niza b. Zato je dovoljno znati najbolje ocene tri manja prefiksa i uzeti najveću od tri sume. Prvi red i prva kolona imaju samo praznine, pa je F[i][0] = i·g, a F[0][j] = j·g.</p>
+<p>Put kroz matricu je poravnanje. Povratak kreće iz polja (|a|, |b|) i vraća se do (0, 0). Dijagonalni korak spaja slovo a<sub>i</sub> sa slovom b<sub>j</sub>. Korak nagore stavlja a<sub>i</sub> nad prazninu. Korak ulevo stavlja prazninu nad b<sub>j</sub>. Svaki korak je jedna kolona, pa je niz koraka ceo zapis poravnanja. Zbir bodova tih kolona jednak je vrednosti u poslednjem polju.</p>
+<p>Parametri m, x i g menjaju oblik najboljeg poravnanja. Veće m više nagrađuje svako poklapanje. x kažnjava neslaganje, a g svaku kolonu sa prazninom. Jedno neslaganje uvek može da se zameni dvema kolonama sa prazninom. Zato kad je <i>x</i> manje od 2·<i>g</i>, najbolje poravnanje nema nijedno neslaganje, a kad je <i>x</i> veće od 2·<i>g</i>, neslaganje je jeftinije od takve zamene. U prikazu matrice to vidiš kao promenu nijansi polja i drugačiji put.</p>
+<p>Istu najbolju ocenu može da da više poravnanja. Pravilo povratka zato bira jedno: u polju (i, j) prvo proverava dijagonalu, zatim slovo a<sub>i</sub> nad prazninom, pa prazninu nad b<sub>j</sub>. Broj jednako dobrih poravnanja ispisan je ispod slike. Ako je m = 0, x = −1 i g = −1, ocena je negativna vrednost Levenštajnovog rastojanja.</p>
+<p class="formula"><i>F</i><sub><i>i</i>,<i>j</i></sub> = najveće od <i>F</i><sub><i>i</i>−1,<i>j</i>−1</sub> + <i>s</i>, <i>F</i><sub><i>i</i>−1,<i>j</i></sub> + <i>g</i>, <i>F</i><sub><i>i</i>,<i>j</i>−1</sub> + <i>g</i>, gde je <i>s</i> = <i>m</i> za ista slova, inače <i>x</i>.</p>
+</section>
+<section id="provera">
+<h2>Šta je provereno</h2>
+<p>Ove tvrdnje računar proverava nad jezgrom modela pri svakoj izmeni atlasa:</p>
+<ul>
+<li>Nizovi GCATGCG i GATTACA sa m = 1, x = −1, g = −1 daju ocenu 0.</li>
+<li>Isti niz od 4 slova sa m = 2 daje ocenu 8, a sa praznim nizom ocena je |niz|·g.</li>
+<li>Za nizove AC i AGC sa m = 1, x = −1, g = −1 poravnanje je A-C nad AGC, a AAA i AA daju AAA nad -AA.</li>
+<li>Za (m, x, g) = (0, 0, 0) broj optimalnih poravnanja je 25 za dužine 3 i 2, a 13 za dužine 2 i 2.</li>
+<li>Za m = 0, x = −1, g = −1 negativna ocena je Levenštajnovo rastojanje.</li>
+<li>Istovetnost poravnanja AC-T nad ACGT je 0,75, a AC nad AG je 0,5.</li>
+</ul>
+</section>
+<section id="granice">
+<h2>Granice modela</h2>
+<p class="oznaka">Model, ne organizam.</p>
+<p>Poravnavaju se celi nizovi, od prvog do poslednjeg slova, a ne njihovi delovi. Kazna za prazninu je ista u svakoj koloni, pa dug niz praznina nije skuplji od kratkog. Bodovi m, x i g su izbor onoga ko računa, a ne merenje sličnosti molekula. Istovetnost zavisi od poravnanja koje je pravilo povratka izabralo: drugo jednako dobro poravnanje može da ima drugačiji udeo poklapanja.</p>
+</section>
+<section id="izvori">
+<h2>Izvori</h2>
+<ol>
+<li data-izvor="needleman1970">Needleman, S. B., Wunsch, C. D. (1970). A general method applicable to the search for similarities in the amino acid sequence of two proteins. <i>Journal of Molecular Biology 48(3): 443–453</i>. <a href="https://doi.org/10.1016/0022-2836(70)90057-4">doi:10.1016/0022-2836(70)90057-4</a></li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<footer class="podnozje"><span>Rast · atlas živih oblika</span><span>Simulacija je hipoteza, ne organizam.</span></footer>
+<script src="../../t.js"></script>
+<script src="model.js"></script>
+<script src="../../zajednicko/okvir.js"></script>
+<script>RastOkvir.pokreni(RastModel);</script>
+<script src="../spisak.js"></script>
+<script src="../../jezici.js"></script>
+<script src="../../sajt/sajt.js"></script>
+</body>
+</html>

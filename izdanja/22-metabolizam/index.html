@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="sr-Latn" data-koren="../../" data-strana="izdanja/22-metabolizam/index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Veličina tela i metabolizam: potrošnja raste sporije od mase · Rast</title>
+<link rel="stylesheet" href="../../zajednicko/stil.css">
+<link rel="stylesheet" href="../../sajt/sajt.css">
+</head>
+<body>
+<header class="glava"><a href="../../index.html">Rast · atlas živih oblika</a><span>Izdanje 22 · Rast i populacije</span></header>
+<main class="izdanje">
+<h1>Veličina tela i metabolizam: potrošnja raste sporije od mase</h1>
+<p class="uvod">Dva dvostruko logaritamska dijagrama pokazuju potrošnju prema masi i specifičnu potrošnju prema masi. Pomerite izložilac, broj tačaka, rasipanje i seme, pa gledajte kako se procenjeni pravac odmiče od zadatog.</p>
+<div class="radni">
+<div class="pano">
+<section id="prikaz" aria-label="Prikaz modela"></section>
+<section id="kontrole" aria-label="Parametri modela"></section>
+</div>
+<div class="tekst">
+<section id="objasnjenje">
+<h2>Kako model radi</h2>
+<p>Model uzima da je potrošnja energije tela mase <i>M</i> jednaka <i>B</i> = <i>B</i><sub>0</sub>·<i>M</i><sup>b</sup>. U log–log razmeri to je prava: ln <i>B</i> = ln <i>B</i><sub>0</sub> + <i>b</i>·ln <i>M</i>, pa je nagib prave upravo izložilac <i>b</i>. Izložilac 1 znači potrošnju srazmernu masi, izložilac 2/3 srazmernu površini tela (masa na 2/3), a izložilac oko 3/4 je onaj koji je predmet ove strane. <a data-vidi="kleiber1932" href="#izvori">Kleiber (1932)</a> je merenjima pokazao da potrošnja energije raste sa masom tela kao stepen sa izložiocem oko 3/4.</p>
+<p>Specifična potrošnja je <i>B</i>/<i>M</i> = <i>B</i><sub>0</sub>·<i>M</i><sup>b−1</sup>. Zato za <i>b</i> &lt; 1 opada sa masom, za <i>b</i> = 1 je stalna, a za <i>b</i> &gt; 1 raste. Na donjem dijagramu to je prava nagiba <i>b</i> − 1.</p>
+<p>Izložilac se procenjuje običnom linearnom regresijom ln <i>B</i> na ln <i>M</i> nad tačkama iz generatora. Standardna greška <code>se</code> kaže koliko je nagib nesiguran, a <i>R</i>² koliko tačke leže uz pravac. Parametar <code>sum</code> dodaje rasipanje oko zakona, <code>n</code> menja broj tačaka, a <code>seme</code> drugi niz slučajnih brojeva. Više rasipanja i manje tačaka daju nesigurniju procenu, a ne drugi zakon: zadati zakon ostaje oker, a procenjeni pravac rdja.</p>
+<p class="formula"><i>B</i> = <i>B</i><sub>0</sub>·<i>M</i><sup>b</sup>, a <i>B</i>/<i>M</i> = <i>B</i><sub>0</sub>·<i>M</i><sup>b−1</sup>.</p>
+</section>
+<section id="provera">
+<h2>Šta je provereno</h2>
+<p>Ove tvrdnje računar proverava nad jezgrom modela pri svakoj izmeni atlasa:</p>
+<ul>
+<li><code>potrosnja(16, 2, 3/4)</code> daje 16, a <code>faktor(2, 3/4)</code> daje 1,6818.</li>
+<li>Regresija na ln <i>M</i> = 0, 1, 2 i ln <i>B</i> = 1, 3, 2 daje <i>b</i> = 0,5, <i>R</i>² = 0,25 i <code>se</code> = 0,8660.</li>
+<li>Na 4000 tačaka procena je <i>b</i> = 0,75 ± 0,01, <i>B</i><sub>0</sub> = 3 ± 5 %, a <i>R</i>² &gt; 0,98.</li>
+<li><code>pravac</code> sa <i>m</i> = 8 daje 9 tačaka na zakonu, a regresija na njima vraća <i>b</i> i <i>R</i>² = 1.</li>
+</ul>
+</section>
+<section id="granice">
+<h2>Granice modela</h2>
+<p class="oznaka">Model, ne organizam.</p>
+<p>Sve tačke su sintetičke: nastaju iz zakona sa zadatim izložiocem i slučajnim rasipanjem, a ne iz merenja životinja. Procena izložioca iz njih pokazuje samo kako regresija radi i koliko rasipanje zamagljuje nagib. Model ne tvrdi koji je izložilac tačan za stvarne vrste niti zašto je takav, a mase i potrošnja su u relativnim jedinicama. Objašnjenje preko razgranate mreže koja snabdeva telo ovde se ne računa.</p>
+</section>
+<section id="izvori">
+<h2>Izvori</h2>
+<ol>
+<li data-izvor="kleiber1932">Kleiber, M. (1932). Body size and metabolism. <i>Hilgardia 6(11): 315–353</i>. <a href="https://doi.org/10.3733/hilg.v06n11p315">doi:10.3733/hilg.v06n11p315</a></li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<footer class="podnozje"><span>Rast · atlas živih oblika</span><span>Simulacija je hipoteza, ne organizam.</span></footer>
+<script src="../../t.js"></script>
+<script src="model.js"></script>
+<script src="../../zajednicko/okvir.js"></script>
+<script>RastOkvir.pokreni(RastModel);</script>
+<script src="../spisak.js"></script>
+<script src="../../jezici.js"></script>
+<script src="../../sajt/sajt.js"></script>
+</body>
+</html>

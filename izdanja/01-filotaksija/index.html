@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="sr-Latn" data-koren="../../" data-strana="izdanja/01-filotaksija/index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Filotaksija: glavica suncokreta · Rast</title>
+<link rel="stylesheet" href="../../zajednicko/stil.css">
+<link rel="stylesheet" href="../../sajt/sajt.css">
+</head>
+<body>
+<header class="glava"><a href="../../index.html">Rast · atlas živih oblika</a><span>Izdanje 01 · Biljke</span></header>
+<main class="izdanje">
+<h1>Filotaksija: glavica suncokreta</h1>
+<p class="uvod">Jedno pravilo o uglu i jedno o rastojanju dovoljni su da iz tačaka nastane glavica suncokreta. Pomeri ugao za petinu stepena i spirale se raspadaju.</p>
+<div class="radni">
+<div class="pano">
+<section id="prikaz" aria-label="Prikaz modela"></section>
+<section id="kontrole" aria-label="Parametri modela"></section>
+</div>
+<div class="tekst">
+<section id="objasnjenje">
+<h2>Kako model radi</h2>
+<p>Filotaksija je raspored listova, cvetova ili semena oko ose rasta. U glavici suncokreta stotine sitnih cvetova, iz kojih nastaju semena, stoje tako da je svaki zaokrenut u odnosu na prethodni po redu za približno isti ugao.</p>
+<p><a data-vidi="vogel1979" href="#izvori">Vogel (1979)</a> je pokazao da se takva glavica može nacrtati sa samo dva pravila. Ako semena brojimo od središta, <i>k</i>-to seme stoji pod uglom <i>k</i>·α, na rastojanju <i>c</i>·√<i>k</i> od središta:</p>
+<p class="formula">θ<sub><i>k</i></sub> = <i>k</i> · α &nbsp;&nbsp;&nbsp; <i>r</i><sub><i>k</i></sub> = <i>c</i> · √<i>k</i></p>
+<p>Koren nije ukras. Zbog njega u krug poluprečnika <i>R</i> stane broj semena srazmeran sa <i>R</i>², pa svako seme dobija jednaku površinu, bilo da je blizu središta ili na obodu.</p>
+<p>Sve ostalo određuje ugao α. Kada je α zlatni ugao, 360°·(1 − 1/φ) ≈ 137,508°, gde je φ = (1 + √5)/2 zlatni presek, semena su raspoređena ravnomerno, a oko ih povezuje u dve porodice spirala koje se uvijaju u suprotnim smerovima. Uključi prikaz „Semena i spirale“: svako seme je spojeno sa najbližim susedom, a boja pokazuje za koliko mesta se njihovi redni brojevi razlikuju. Na zlatnom uglu te razlike su Fibonačijevi brojevi (… 13, 21, 34, 55 …), i to su upravo brojevi spirala koje se u glavici mogu prebrojati.</p>
+<p>Pomeri ugao na 137,3° i između spirala se otvaraju praznine. Izaberi ugao koji je racionalan deo punog kruga, na primer 5/13, i semena se slažu u 13 pravih zraka sa praznim poljima između. Zlatni presek je broj koji se razlomcima najteže približno izražava, pa na zlatnom uglu do slaganja u zrake ne dolazi ni za jedan broj semena.</p>
+<p>Zašto bi biljka pogodila baš taj ugao? <a data-vidi="douady1992" href="#izvori">Douady i Couder (1992)</a> dobili su iste šare van biljke, u laboratorijskom ogledu i u računarskoj simulaciji. Elementi tamo nastaju jedan po jedan i međusobno se odbijaju, a koji će se raspored ustaliti zavisi od jednog parametra, koji opisuje ritam nastajanja novih elemenata, i od početnih uslova. Zlatni ugao u tom ogledu nije zadat; on proizlazi iz dinamike.</p>
+</section>
+<section id="provera">
+<h2>Šta je provereno</h2>
+<p>Ove tvrdnje računar proverava nad jezgrom modela pri svakoj izmeni atlasa:</p>
+<ul>
+<li>Zlatni ugao u jezgru jednak je 360°·(1 − 1/φ), sa tačnošću od devet decimala.</li>
+<li>Za 600 semena, <i>k</i>-to seme je na rastojanju <i>c</i>·√<i>k</i> i pod uglom <i>k</i>·α.</li>
+<li>U krugu poluprečnika <i>R</i> (za <i>c</i> = 1) ima tačno <i>R</i>² semena, za <i>R</i> = 5, 10 i 20.</li>
+<li>Na zlatnom uglu, za svako seme od 151. do 450, redni broj najbližeg suseda razlikuje se za Fibonačijev broj: 178 puta za 34 i 122 puta za 55.</li>
+<li>Ugao od 90° daje četiri zraka, a ugao 360° − α sliku u ogledalu.</li>
+<li>Najmanji razmak među semenima od 151. do 600. veći je na zlatnom uglu (1,68 za <i>c</i> = 1) nego pola stepena ispod (1,02) ili iznad njega (1,27).</li>
+</ul>
+</section>
+<section id="granice">
+<h2>Granice modela</h2>
+<p class="oznaka">Model, ne organizam.</p>
+<p>Ovo je geometrijski opis gotovog rasporeda, a ne objašnjenje kako on nastaje. Model ne sadrži tkivo, hormone ni rast, a ugao mu se zadaje spolja. Sva semena su jednaka i savršeno pravilno postavljena, što u prirodi nije slučaj.</p>
+<p>U građanskom naučnom ogledu <a data-vidi="swinton2016" href="#izvori">Swintona i saradnika (2016)</a> prikupljeni su podaci o 657 suncokreta. U najpouzdanijem delu tih podataka, od 768 brojeva spirala 565 su bili Fibonačijevi brojevi, a još 67 je imalo srodnu Fibonačijevu strukturu; ostali nisu. Model zato ne tvrdi da je svaka glavica Fibonačijeva, niti da biljka „računa“ zlatni presek.</p>
+</section>
+<section id="izvori">
+<h2>Izvori</h2>
+<ol>
+<li data-izvor="vogel1979">Vogel, H. (1979). A better way to construct the sunflower head. <i>Mathematical Biosciences</i> 44(3–4): 179–189. <a href="https://doi.org/10.1016/0025-5564(79)90080-4">doi:10.1016/0025-5564(79)90080-4</a></li>
+<li data-izvor="douady1992">Douady, S., Couder, Y. (1992). Phyllotaxis as a physical self-organized growth process. <i>Physical Review Letters</i> 68(13): 2098–2101. <a href="https://doi.org/10.1103/PhysRevLett.68.2098">doi:10.1103/PhysRevLett.68.2098</a></li>
+<li data-izvor="swinton2016">Swinton, J., Ochu, E. i sar. (2016). Novel Fibonacci and non-Fibonacci structure in the sunflower: results of a citizen science experiment. <i>Royal Society Open Science</i> 3(5): 160091. <a href="https://doi.org/10.1098/rsos.160091">doi:10.1098/rsos.160091</a></li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<footer class="podnozje"><span>Rast · atlas živih oblika</span><span>Simulacija je hipoteza, ne organizam.</span></footer>
+<script src="../../t.js"></script>
+<script src="model.js"></script>
+<script src="../../zajednicko/okvir.js"></script>
+<script>RastOkvir.pokreni(RastModel);</script>
+<script src="../spisak.js"></script>
+<script src="../../jezici.js"></script>
+<script src="../../sajt/sajt.js"></script>
+</body>
+</html>

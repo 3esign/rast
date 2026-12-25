@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="sr-Latn" data-koren="../../" data-strana="izdanja/14-sace/index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saće: najkraći zid za istu površinu · Rast</title>
+<link rel="stylesheet" href="../../zajednicko/stil.css">
+<link rel="stylesheet" href="../../sajt/sajt.css">
+</head>
+<body>
+<header class="glava"><a href="../../index.html">Rast · atlas živih oblika</a><span>Izdanje 14 · Oblici</span></header>
+<main class="izdanje">
+<h1>Saće: najkraći zid za istu površinu</h1>
+<p class="uvod">Vidiš tri mreže ćelija površine 1, jednu pored druge: trouglove, kvadrate i šestougle. Pomeri k da promeniš veličinu pločice, ili izaberi prikaz jedne ćelije i njenog obima.</p>
+<div class="radni">
+<div class="pano">
+<section id="prikaz" aria-label="Prikaz modela"></section>
+<section id="kontrole" aria-label="Parametri modela"></section>
+</div>
+<div class="tekst">
+<section id="objasnjenje">
+<h2>Kako model radi</h2>
+<p>Sve ćelije u ovoj mreži imaju površinu 1. Pravilni n-tougao površine A ima stranicu s = √(4·A·tg(π/n)/n) i obim n·s = 2·√(A·n·tg(π/n)). Kako n raste, n·tg(π/n) opada ka π, pa obim ćelije iste površine opada i ostaje iznad obima kruga 2·√(π·A). Krug ima najkraći obim za zadatu površinu, ali ne popunjava ravan bez praznina. <a data-vidi="hales2001" href="#izvori">Hales (2001)</a> je dokazao da šestougaona mreža deli ravan na ćelije jednake površine sa najmanjim ukupnim obimom. U mreži svaki unutrašnji zid dele dve susedne ćelije, pa na jednu ćeliju otpada pola njenog obima; zid po jedinici površine je zato obim/(2·A) = √(n·tg(π/n)/A). Ravan popunjavaju samo tri pravilne mreže, jer oko svakog temena mora stati ceo broj ćelija, a to se dešava samo za n = 3, 4 i 6. Za A = 1 zid po površini iznosi ≈ 1,8612 kod šestougla, 2 kod kvadrata i ≈ 2,2795 kod trougla: šestougao troši ≈ 0,9306 zida kvadrata i √(2/3) ≈ 0,8165 zida trougla. Kada povećaš k, pločica ima više ćelija, a udeo rubnih zidova koji se broje u celosti opada, pa se ukupni zid po površini približava graničnoj vrednosti. U prikazu jedne ćelije vidiš trougao, kvadrat, šestougao i krug površine 1, a ispod svakog njegov obim razvijen u duž; k taj prikaz ne menja.</p>
+<p class="formula">s = √(4·<i>A</i>·tg(π/<i>n</i>)/<i>n</i>), a zid po jedinici površine = √(<i>n</i>·tg(π/<i>n</i>)/<i>A</i>).</p>
+</section>
+<section id="provera">
+<h2>Šta je provereno</h2>
+<p>Ove tvrdnje računar proverava nad jezgrom modela pri svakoj izmeni atlasa:</p>
+<ul>
+<li>Za A = 2,5 obim trougla je √(12·√3·A), kvadrata 4·√A, a šestougla √(8·√3·A); kvadrat površine 9 ima stranicu 3, a šestougao površine 6·√3 stranicu 2.</li>
+<li>Višak obima prema krugu iste površine je ≈ 0,0501 za šestougao i ≈ 0,1284 za kvadrat (1e-12).</li>
+<li>Zid po jedinici površine za A = 1 iznosi 12^(1/4) ≈ 1,8612 kod šestougla, 2 kod kvadrata i ≈ 2,2795 kod trougla; odnos šestougao/kvadrat je 12^(1/4)/2 ≈ 0,9306.</li>
+<li>Za pločicu k × k broj zidova je 3·k² + 2·k kod trouglova, 2·k·(k + 1) kod kvadrata i 3·k² + 4·k − 1 kod šestouglova, a ukupna dužina je broj zidova · s (1e-9).</li>
+</ul>
+</section>
+<section id="granice">
+<h2>Granice modela</h2>
+<p class="oznaka">Model, ne organizam.</p>
+<p>Halesova teorema važi za svaku podelu ravni na ćelije jednake površine, a ovaj model poredi samo tri pravilne mreže: trouglove, kvadrate i šestougle. Krug ne popunjava ravan, pa je njegov obim samo donja granica obima ćelije, a ne mreža. Rubni zidovi pločice računaju se u celosti, pa je zid po površini u maloj pločici veći od granične vrednosti. Model ne tvrdi kako ćelije nastaju ni zašto ih priroda bira.</p>
+</section>
+<section id="izvori">
+<h2>Izvori</h2>
+<ol>
+<li data-izvor="hales2001">Hales, T. C. (2001). The Honeycomb Conjecture. <i>Discrete & Computational Geometry 25(1): 1–22</i>. <a href="https://doi.org/10.1007/s004540010071">doi:10.1007/s004540010071</a></li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<footer class="podnozje"><span>Rast · atlas živih oblika</span><span>Simulacija je hipoteza, ne organizam.</span></footer>
+<script src="../../t.js"></script>
+<script src="model.js"></script>
+<script src="../../zajednicko/okvir.js"></script>
+<script>RastOkvir.pokreni(RastModel);</script>
+<script src="../spisak.js"></script>
+<script src="../../jezici.js"></script>
+<script src="../../sajt/sajt.js"></script>
+</body>
+</html>

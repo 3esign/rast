@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en" data-koren="../../../" data-strana="izdanja/03-lotka-volterra/index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Predator and prey: Lotka–Volterra equations · Rast</title>
+<link rel="stylesheet" href="../../../zajednicko/stil.css">
+<link rel="alternate" hreflang="sr-Latn" href="../../../izdanja/03-lotka-volterra/index.html">
+<link rel="alternate" hreflang="en" href="../../../en/izdanja/03-lotka-volterra/index.html">
+<link rel="stylesheet" href="../../../sajt/sajt.css">
+</head>
+<body>
+<header class="glava"><a href="../../index.html">Rast · atlas of living forms</a><span>Edition 03 · Rast and populations</span></header>
+<main class="izdanje">
+<h1>Predator and prey: Lotka–Volterra equations</h1>
+<p class="uvod">On the image is a circle that prey and predator trace together: prey is read horizontally, predator vertically. Change growth and encounter rates and watch how the circle expands or shrinks. The “Flow in time” view shows the same abundances as two curves.</p>
+<div class="radni">
+<div class="pano">
+<section id="prikaz" aria-label="Model view"></section>
+<section id="kontrole" aria-label="Model parameters"></section>
+</div>
+<div class="tekst">
+<section id="objasnjenje">
+<h2>How the model works</h2>
+<p>When one species feeds on another, the abundance of both can rise and fall in rhythm, and the predator lags behind the prey. <a data-vidi="lotka1920" href="#izvori">Lotka (1920)</a> analyzed such rhythmic, oscillatory relationships in a system where one species feeds on another, and <a data-vidi="volterra1926" href="#izvori">Volterra (1926)</a> mathematically described fluctuations in the abundances of species living together. The equations bear both names.</p>
+<p>The model has four terms. Prey <i>x</i> without predators grows at rate α. The term β·<i>x</i>·<i>y</i> is prey loss in encounters: encounters are proportional to both the number of prey and the number of predators. Predator <i>y</i> gains δ·<i>x</i>·<i>y</i> from the same encounters, and without prey declines at rate γ.</p>
+<p>The predator lags because it grows only when there is plenty of prey. When prey increases, the predator gets food and multiplies; intensified hunting decimates prey; the predator then starves and declines, and prey grows again. Equilibrium is the point (γ/δ, α/β) where both derivatives are zero: whoever starts from it stays there.</p>
+<p>Every other path is a closed curve around equilibrium. The reason is the quantity V = δ·<i>x</i> − γ·ln <i>x</i> + β·<i>y</i> − α·ln <i>y</i>, which does not change along the solution: the path remains on one “isoline” of that quantity and returns to the starting point. That is why the size of the circle forever depends on the initial state. Near equilibrium one circle lasts 2π/√(αγ).</p>
+<p>When you change parameters: larger α raises the equilibrium predator number α/β, and larger δ lowers the equilibrium prey number γ/δ. A start closer to equilibrium gives a smaller circle, whose rhythm is closer to 2π/√(αγ). A start far from it gives an elongated circle, with a sharp prey jump and a long decline. The calculation on the image is the classical fourth-order Runge–Kutta.</p>
+<p class="formula">d<i>x</i>/d<i>t</i> = α<i>x</i> − β<i>x</i><i>y</i> &nbsp;·&nbsp; d<i>y</i>/d<i>t</i> = δ<i>x</i><i>y</i> − γ<i>y</i></p>
+</section>
+<section id="provera">
+<h2>What is verified</h2>
+<p>The computer verifies these claims against the model core at every atlas change (α = 2/3, β = 4/3, γ = δ = 1):</p>
+<ul>
+<li>Equilibrium is (γ/δ, α/β) = (1; 0.5), the derivative there is zero, and a solution starting there stays there.</li>
+<li>The solution from (1,2; 1,1) matches an independent fourth-order Runge–Kutta calculation to 10⁻⁹, and the error with halved step drops 12 to 20 times.</li>
+<li>The quantity V changes along that solution, through 20 time units, by less than 10⁻⁹.</li>
+<li>The period of small oscillations around equilibrium is 2π/√(αγ), to 0.5 %.</li>
+<li>Without encounters (β = δ = 0) prey grows as e^(αt), and predator declines as e^(−γt).</li>
+</ul>
+</section>
+<section id="granice">
+<h2>Model limits</h2>
+<p class="oznaka">Model, not organism.</p>
+<p>The model does not claim that the abundance of any real species is determined only by encounters. It has no space nor age: all individuals are the same and each meets every other equally, so the encounter rate β·x·y is only the simplest assumption. There is no chance either: the same initial numbers always give the same path, without years of luck and misfortune. There are no seasons, diseases, aging, migration, limited food for prey, or predator satiation, so the circle never passes into a calm equilibrium or chaos. Real populations rarely behave so regularly, and when they oscillate, the reason is often not only the predator–prey relationship. The model is a computational exercise on the feedback mechanism, not a description of any specific ecosystem.</p>
+</section>
+<section id="izvori">
+<h2>Sources</h2>
+<ol>
+<li data-izvor="lotka1920">Lotka, A. J. (1920). Analytical Note on Certain Rhythmic Relations in Organic Systems. <i>Proceedings of the National Academy of Sciences 6(7): 410–415</i>. <a href="https://doi.org/10.1073/pnas.6.7.410">doi:10.1073/pnas.6.7.410</a></li>
+<li data-izvor="volterra1926">Volterra, V. (1926). Fluctuations in the Abundance of a Species considered Mathematically. <i>Nature 118(2972): 558–560</i>. <a href="https://doi.org/10.1038/118558a0">doi:10.1038/118558a0</a></li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<footer class="podnozje"><span>Rast · atlas of living forms</span><span>Simulation is a hypothesis, not an organism.</span></footer>
+<script src="../../t.js"></script>
+<script src="prevod.js"></script>
+<script src="../../../izdanja/03-lotka-volterra/model.js"></script>
+<script src="../../../zajednicko/okvir.js"></script>
+<script>RastOkvir.pokreni(RastModel);</script>
+<script src="../spisak.js"></script>
+<script src="../../../jezici.js"></script>
+<script src="../../../sajt/sajt.js"></script>
+</body>
+</html>

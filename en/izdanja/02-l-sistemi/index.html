@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en" data-koren="../../../" data-strana="izdanja/02-l-sistemi/index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L-systems: plant as rewriting · Rast</title>
+<link rel="stylesheet" href="../../../zajednicko/stil.css">
+<link rel="alternate" hreflang="sr-Latn" href="../../../izdanja/02-l-sistemi/index.html">
+<link rel="alternate" hreflang="en" href="../../../en/izdanja/02-l-sistemi/index.html">
+<link rel="stylesheet" href="../../../sajt/sajt.css">
+</head>
+<body>
+<header class="glava"><a href="../../index.html">Rast · atlas of living forms</a><span>Edition 02 · Plants</span></header>
+<main class="izdanje">
+<h1>L-systems: plant as rewriting</h1>
+<p class="uvod">Before you is a plant created from a single letter and a few rewriting rules. Choose a system, number of steps, and turning angle — the turtle reads the rewritten string and draws the shape.</p>
+<div class="radni">
+<div class="pano">
+<section id="prikaz" aria-label="Model display"></section>
+<section id="kontrole" aria-label="Model parameters"></section>
+</div>
+<div class="tekst">
+<section id="objasnjenje">
+<h2>How the model works</h2>
+<p>The plant in the image was not drawn stroke by stroke. It arose from a single letter and a few rules that repeat, so the entire drawing can be described by one line of text. Such a description is called an L-system.</p>
+<p>The model works in two steps. First rewriting: from the axiom and rules of the form “symbol → replacement”, each step replaces all symbols of the string simultaneously, and a symbol without a rule remains as it is. After <i>n</i> steps a new string is obtained. Second drawing: the turtle reads that string letter by letter. Letters F and G mean a step forward while drawing a segment, lowercase f a step without drawing, plus turns left, minus right, and square brackets remember position and direction and return the turtle to the remembered place. Direction 90° is upward, and 0° to the right.</p>
+<p><a data-vidi="lindenmayer1968a" href="#izvori">Lindenmayer (1968)</a> introduced such systems as a mathematical model of the development of multicellular filaments, in which all cells are rewritten simultaneously. <a data-vidi="prusinkiewicz1990" href="#izvori">Prusinkiewicz and Lindenmayer (1990)</a> in the book “The Algorithmic Beauty of Plants” interpret the string as turtle movement and thus draw plants.</p>
+<p>Add a step and the string becomes longer, and the drawing more complex: for the Koch curve the number of letters F grows as 5<sup><i>n</i></sup>, so already the third step gives 125 segments. Change the turning angle and the same rules give a different picture: at 90° the curve breaks into quadrilateral shapes, and at a small angle the branches separate. Choose another system and only the rule changes, and in the same way an ear of grain, a bush, or a tree is created.</p>
+<p class="formula"><i>ω</i><sub><i>n</i>+1</sub> = <i>P</i>(<i>ω</i><sub><i>n</i></sub>)</p>
+</section>
+<section id="provera">
+<h2>What is verified</h2>
+<p>The computer verifies these claims against the model core at every atlas change:</p>
+<ul>
+<li>Alga A→AB, B→A: string lengths for n = 0..12 are 1, 2, 3, 5, 8, …, 377, and the fourth step is ABAABABA.</li>
+<li>prepisi('F+X', {X:'XX'}, 2) gives F+XXXX, and prepisi('AB', {A:'B', B:'A'}, 1) gives BA.</li>
+<li>Koch curve F→F+F-F-F+F: after n steps there are 5<sup><i>n</i></sup> letters F; after three steps, at an angle of 90° and with initial direction 0, the drawing has 125 segments and ends at (27, 0).</li>
+</ul>
+</section>
+<section id="granice">
+<h2>Model limits</h2>
+<p class="oznaka">Model, not organism.</p>
+<p>This model does not describe any specific plant and does not claim that plants grow exactly like this. It has no cells, tissues, light, water, or neighbors: a string of symbols rewrites itself, and the turtle only draws it. There is neither chance nor environment: the same string always gives the same plant, and no two real plants of the same species are identical. Numbers of steps and angles are chosen so that the image is readable, not measured on living material. The shape you see is a hypothesis about how a small rule can create a complex image — nothing more than that.</p>
+</section>
+<section id="izvori">
+<h2>Sources</h2>
+<ol>
+<li data-izvor="lindenmayer1968a">Lindenmayer, A. (1968). Mathematical models for cellular interactions in development I. Filaments with one-sided inputs. <i>Journal of Theoretical Biology 18(3): 280–299</i>. <a href="https://doi.org/10.1016/0022-5193(68)90079-9">doi:10.1016/0022-5193(68)90079-9</a></li>
+<li data-izvor="prusinkiewicz1990">Prusinkiewicz, P., Lindenmayer, A. (1990). The Algorithmic Beauty of Plants. <i>Springer, New York</i>. <a href="https://doi.org/10.1007/978-1-4613-8476-2">doi:10.1007/978-1-4613-8476-2</a></li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<footer class="podnozje"><span>Rast · atlas of living forms</span><span>Simulation is a hypothesis, not an organism.</span></footer>
+<script src="../../t.js"></script>
+<script src="prevod.js"></script>
+<script src="../../../izdanja/02-l-sistemi/model.js"></script>
+<script src="../../../zajednicko/okvir.js"></script>
+<script>RastOkvir.pokreni(RastModel);</script>
+<script src="../spisak.js"></script>
+<script src="../../../jezici.js"></script>
+<script src="../../../sajt/sajt.js"></script>
+</body>
+</html>

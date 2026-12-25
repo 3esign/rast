@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en" data-koren="../../../" data-strana="izdanja/17-genetski-kod/index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Genetic code: three letters for one amino acid · Rast</title>
+<link rel="stylesheet" href="../../../zajednicko/stil.css">
+<link rel="alternate" hreflang="sr-Latn" href="../../../izdanja/17-genetski-kod/index.html">
+<link rel="alternate" hreflang="en" href="../../../en/izdanja/17-genetski-kod/index.html">
+<link rel="stylesheet" href="../../../sajt/sajt.css">
+</head>
+<body>
+<header class="glava"><a href="../../index.html">Rast · atlas of living forms</a><span>Edition 17 · Code of life</span></header>
+<main class="izdanje">
+<h1>Genetic code: three letters for one amino acid</h1>
+<p class="uvod">Before you is a table of the genetic code: 16 columns and 4 rows, fields colored by groups of amino acids. The dark line follows the codons of the starting sequence, the red line the codons of the sequence after the change. Move the site of change, change the reading frame, or choose another change and watch how the path changes.</p>
+<div class="radni">
+<div class="pano">
+<section id="prikaz" aria-label="Model display"></section>
+<section id="kontrole" aria-label="Model parameters"></section>
+</div>
+<div class="tekst">
+<section id="objasnjenje">
+<h2>How the model works</h2>
+<p>The mRNA sequence is a sequence of letters U, C, A and G. It is read in triplets, without overlap, from a given site. Each triplet is a codon and carries one amino acid or stop. <a data-vidi="crick1961" href="#izvori">Crick and colleagues (1961)</a> showed that the genetic code is read in groups of three bases or a multiple of three, without overlap, from a fixed starting point. <a data-vidi="nirenberg1961" href="#izvori">Nirenberg and Matthaei (1961)</a> showed in a cell-free system that synthetic polynucleotides determine the sequence of amino acids, the beginning of codon decoding. That is why the model has 64 codons: four letters at three positions give 4 · 4 · 4 = 64. They give 20 amino acids and stop, because more codons carry the same amino acid: leucine, serine and arginine have six codons each, methionine and tryptophan one each, and stop has three.</p>
+<p class="formula">Codon <i>abc</i> = 16·<i>a</i> + 4·<i>b</i> + <i>c</i>, with U = 0, C = 1, A = 2, G = 3</p>
+<p>Replacement of one base changes only one codon, so it changes at most one amino acid. If the new codon carries stop, reading stops. Insertion or deletion of one base shifts the frame: all later codons are read in different triplets. Three inserted bases in a row add a whole codon, so the frame after them returns to the old one. In the table you see this as a path through fields: the dark line is the starting sequence, the red line is the sequence after the change. When you choose reading, you see the sequence of bases and below it strips of triplets by amino acid, first for the starting, then for the changed sequence. The reading frame shifts the start of triplets by one or two bases.</p>
+</section>
+<section id="provera">
+<h2>What is verified</h2>
+<p>The computer verifies these claims against the model core at every atlas change:</p>
+<ul>
+<li>Degeneracy has 21 keys, sum of codons is 64, Leu, Ser and Arg have 6 each, Met and Trp 1 each, Ile 3, and stop 3.</li>
+<li>Sum of replacements through all 64 codons: silent 138, replacement 392, nonsense 23, lossOfStop 23.</li>
+<li>Three insertions of one base (U before site 6, G before 12, C before 18) give 13 amino acids without stop, the last six as in the starting sequence.</li>
+</ul>
+</section>
+<section id="granice">
+<h2>Model limits</h2>
+<p class="oznaka">Model, not organism.</p>
+<p>The model uses only the standard code and does not claim that all organisms read it the same. The sequence is one and fixed, so every change starts from the same starting sequence. A new stop interrupts the sequence, and with three inserted bases. The model follows only the amino acid sequence, not its effect.</p>
+</section>
+<section id="izvori">
+<h2>Sources</h2>
+<ol>
+<li data-izvor="crick1961">Crick, F. H. C., Barnett, L., Brenner, S., Watts-Tobin, R. J. (1961). General Nature of the Genetic Code for Proteins. <i>Nature 192(4809): 1227–1232</i>. <a href="https://doi.org/10.1038/1921227a0">doi:10.1038/1921227a0</a></li>
+<li data-izvor="nirenberg1961">Nirenberg, M. W., Matthaei, J. H. (1961). The dependence of cell-free protein synthesis in E. coli upon naturally occurring or synthetic polyribonucleotides. <i>Proceedings of the National Academy of Sciences 47(10): 1588–1602</i>. <a href="https://doi.org/10.1073/pnas.47.10.1588">doi:10.1073/pnas.47.10.1588</a></li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<footer class="podnozje"><span>Rast · atlas of living forms</span><span>Simulation is a hypothesis, not an organism.</span></footer>
+<script src="../../t.js"></script>
+<script src="prevod.js"></script>
+<script src="../../../izdanja/17-genetski-kod/model.js"></script>
+<script src="../../../zajednicko/okvir.js"></script>
+<script>RastOkvir.pokreni(RastModel);</script>
+<script src="../spisak.js"></script>
+<script src="../../../jezici.js"></script>
+<script src="../../../sajt/sajt.js"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="sr-Latn" data-koren="../../" data-strana="izdanja/19-nervatura-lista/index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nervatura lista: žile koje traže hormon · Rast</title>
+<link rel="stylesheet" href="../../zajednicko/stil.css">
+<link rel="stylesheet" href="../../sajt/sajt.css">
+</head>
+<body>
+<header class="glava"><a href="../../index.html">Rast · atlas živih oblika</a><span>Izdanje 19 · Biljke</span></header>
+<main class="izdanje">
+<h1>Nervatura lista: žile koje traže hormon</h1>
+<p class="uvod">List je elipsa, a u njoj izvori auksina. Žile rastu od osnove lista ka izvorima, pa se mreža grana, a u zatvorenoj nervaturi spaja u petlje. Pomeri broj izvora, prsten nestanka, najviše koraka, seme i vrstu nervature.</p>
+<div class="radni">
+<div class="pano">
+<section id="prikaz" aria-label="Prikaz modela"></section>
+<section id="kontrole" aria-label="Parametri modela"></section>
+</div>
+<div class="tekst">
+<section id="objasnjenje">
+<h2>Kako model radi</h2>
+<p>List je elipsa x²/a² + y²/b² ≤ 1, a koren žila je njegova osnova. U listu su zadate tačke — izvori hormona (auksina). Svaki izvor privlači žile: čvor koji mu je najbliži raste ka njemu za korak D, a izvor nestaje kad mu žila priđe na manje od dk. Tako žile traže hormon, a mreža nastaje bez unapred zadatog plana. <a data-vidi="runions2005" href="#izvori">Runions i saradnici (2005)</a> uveli su algoritam u kome izvori auksina privlače najbliže vrhove žila, pa se mreža žila grana i zatvara u petlje dok list raste.</p>
+<p>U otvorenoj nervaturi izvor privlači samo najbliži čvor, pa se mreža samo grana. U zatvorenoj ga privlači više čvorova — to su relativni susedi: čvor i je sused izvora s ako nijedan drugi čvor j nije istovremeno bliži izvoru i bliži čvoru i. Zato jedan izvor može povući dva ili tri vrha odjednom. Kada takav izvor nestane, novi čvorovi koje su njegovi susedi izveli u tom koraku spajaju se dodatnim žilama — to su crvene poprečne veze koje zatvaraju petlje.</p>
+<p>Čvor ne raste u dva slučaja. Ako ga više izvora vuče na različite strane, pa se privlačenja poništavaju (zbir jediničnih vektora ima dužinu manju od 0,2), čvor miruje. Ako bi novi položaj pao bliže od D/2 nekom starom čvoru, položaj je zauzet i čvor ne raste. Oba pravila čuvaju mrežu od preklapanja.</p>
+<p>Parametar dk određuje prsten nestanka: veći dk znači da izvor nestaje ranije, pa je čvorova i vrhova manje. Ukupna dužina žila u proseku opada, ali kod zatvorene nervature pojedina mreža može da bude i duža. Više izvora daje gušću mrežu. Debljina žile prati broj čvorova koje nosi (koren nosi sve), a to je brojanje u modelu, ne merenje toka hormona.</p>
+<p class="formula">Novi položaj: <i>v</i>′ = <i>v</i> + <i>D</i>·<i>z</i>/|<i>z</i>|, gde je <i>z</i> = Σ<sub><i>s</i> ∈ <i>A</i>(<i>v</i>)</sub> (<i>s</i> − <i>v</i>)/|<i>s</i> − <i>v</i>|, a čvor raste samo ako je |<i>z</i>| ≥ 0,2. List: <i>x</i>²/<i>a</i>² + <i>y</i>²/<i>b</i>² ≤ 1.</p>
+</section>
+<section id="provera">
+<h2>Šta je provereno</h2>
+<p>Ove tvrdnje računar proverava nad jezgrom modela pri svakoj izmeni atlasa:</p>
+<ul>
+<li>Izvor na (0, 5) i čvor (0, 0) daju u jednom koraku čvor (0, 1).</li>
+<li>Čvorovi (0, 0) i (2, 0) uz izvor (1; 1,2): otvorena nervatura daje jedan nov čvor, zatvorena dva i petlju [2, 3].</li>
+<li>Izvor (0, 5) daje lanac od 6 čvorova za 5 koraka, a maxKoraka 3 i 0 prekidaju rast.</li>
+<li>Za ručni primer [5, 3, 1, 1, 1] protok se slaže sa računom kroz roditelje, a dužina je 12 sa petljom i 7 bez nje.</li>
+<li>Na podrazumevanim vrednostima mreža ima 291 čvor, 59 petlji i dužinu 33,13.</li>
+</ul>
+</section>
+<section id="granice">
+<h2>Granice modela</h2>
+<p class="oznaka">Model, ne organizam.</p>
+<p>List ne raste: elipsa je ista od početka i svi izvori postoje odmah, dok izvorni algoritam izvore dodaje u listu koji raste. Izvori su slučajni iz jednog generatora. Pravilo petlji (relativni susedi i spajanje novih čvorova) je uprošćeno i ne tvrdi se da je isto kao u izvornom radu. Uslovi ravnoteže (|z| &lt; 0,2) i zauzetosti (D/2) su pravila ovog modela, ne izvornog. Nema toka hormona ni proteina nosača, oblik je ravna elipsa, a ishod zavisi od semena.</p>
+</section>
+<section id="izvori">
+<h2>Izvori</h2>
+<ol>
+<li data-izvor="runions2005">Runions, A., Fuhrer, M., Lane, B., Federl, P., Rolland-Lagan, A.-G., Prusinkiewicz, P. (2005). Modeling and visualization of leaf venation patterns. <i>ACM Transactions on Graphics 24(3): 702–711</i>. <a href="https://doi.org/10.1145/1073204.1073251">doi:10.1145/1073204.1073251</a></li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<footer class="podnozje"><span>Rast · atlas živih oblika</span><span>Simulacija je hipoteza, ne organizam.</span></footer>
+<script src="../../t.js"></script>
+<script src="model.js"></script>
+<script src="../../zajednicko/okvir.js"></script>
+<script>RastOkvir.pokreni(RastModel);</script>
+<script src="../spisak.js"></script>
+<script src="../../jezici.js"></script>
+<script src="../../sajt/sajt.js"></script>
+</body>
+</html>

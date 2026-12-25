@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en" data-koren="../../../" data-strana="izdanja/21-preobrazaji-oblika/index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shape transformations: when the grid curves, the shape curves · Rast</title>
+<link rel="stylesheet" href="../../../zajednicko/stil.css">
+<link rel="alternate" hreflang="sr-Latn" href="../../../izdanja/21-preobrazaji-oblika/index.html">
+<link rel="alternate" hreflang="en" href="../../../en/izdanja/21-preobrazaji-oblika/index.html">
+<link rel="stylesheet" href="../../../sajt/sajt.css">
+</head>
+<body>
+<header class="glava"><a href="../../index.html">Rast · atlas of living shapes</a><span>Edition 21 · Shapes</span></header>
+<main class="izdanje">
+<h1>Shape transformations: when the grid curves, the shape curves</h1>
+<p class="uvod">You see a rectangular grid and an outline, thinly drawn, and over them the same grid and the same outline after a quadratic transformation of strength 0.6: horizontal lines have bent, and the outline has curved. Choose the type of transformation, move the strength and grid density, or show only the transformed shape.</p>
+<div class="radni">
+<div class="pano">
+<section id="prikaz" aria-label="Model view"></section>
+<section id="kontrole" aria-label="Model parameters"></section>
+</div>
+<div class="tekst">
+<section id="objasnjenje">
+<h2>How the model works</h2>
+<p>The outline of one species and the outline of a related species are connected by a transformation of the whole plane. <a data-vidi="thompson1917" href="#izvori">Thompson (1917)</a> introduced the comparison of shapes of related species by transformation of a coordinate grid. In this model the grid and the outline pass through the same function: every point (<i>x</i>, <i>y</i>) goes to <i>T</i>(<i>x</i>, <i>y</i>), so the grid and the outline move together. If the grid curves, the shape curves.</p>
+<p>Shearing and stretching are affine transformations. Shearing adds 2·<i>t</i>·<i>y</i> to <i>x</i>, and stretching multiplies <i>x</i> by 1 + <i>t</i> and divides <i>y</i> by 1 + <i>t</i>. An affine transformation maps a straight line to a straight line, so grid lines remain straight: shearing skews them, and stretching elongates the cells. Quadratic and polar are nonlinear. Quadratic leaves <i>x</i> unchanged and adds 0.25·<i>t</i>·<i>x</i><sup>2</sup> to <i>y</i>, so vertical lines remain vertical, and horizontal lines bend into parabolas. Polar rotates every point around the coordinate origin by an angle 0.5·<i>t</i>·<i>r</i>, where <i>r</i> is its distance from the origin: points farther from the origin rotate more, so the grid winds up.</p>
+<p>Strength <i>t</i> = 0 is identity: the grid and the outline do not move. As <i>t</i> grows, deviation from the original shape grows. The type of transformation determines whether the grid remains straight or curves. Density changes only the number of grid cells, not the shape.</p>
+<p>All four transformations preserve area. Shearing and stretching have determinant 1: 1·1 and (1 + <i>t</i>)/(1 + <i>t</i>). For quadratic transformation the displacement depends only on <i>x</i>, so every vertical line only shifts in height. The strip between two such lines retains width, and thus area. Polar transformation is rotation, and rotation preserves distance from the origin, and thus area. That is why reading shows the same area before and after, while the ratio of width and height changes.</p>
+<p>The inverse transformation, inverse, returns the original shape. Shearing subtracts 2·<i>t</i>·<i>y</i>, stretching divides <i>x</i> by 1 + <i>t</i> and multiplies <i>y</i> by 1 + <i>t</i>, and quadratic subtracts 0.25·<i>t</i>·<i>x</i><sup>2</sup>. Polar rotates by −0.5·<i>t</i>·<i>r</i>: distance <i>r</i> is the same before and after transformation, so the angle is exactly opposite. When the inverse is applied to the transformed outline, the original outline is obtained.</p>
+<p class="formula">Outline: θ = 2π·<i>k</i>/<i>n</i>, <i>x</i> = 1.5·(cos θ − sin<sup>2</sup>θ/√2), <i>y</i> = 1.5·cos θ·sin θ, <i>k</i> = 0 … <i>n</i> − 1.</p>
+</section>
+<section id="provera">
+<h2>What is verified</h2>
+<p>The computer verifies these claims against the model core at every atlas change:</p>
+<ul>
+<li>Outline with 8 points: points <i>k</i> = 0, 1, 2 and 4 are (1.5; 0), (0.5303; 0.75), (−1.0607; 0) and (−1.5; 0).</li>
+<li>Area of outline with 720 points is 2.25·π·√2/4 = 2.4991, relative 2e-4.</li>
+<li>Shearing with <i>t</i> = 0.5 maps (1, 1) to (2, 1), and with <i>t</i> = 0.25 maps (2, −3) to (0.5; −3). Stretching with <i>t</i> = 1 maps (2, 3) to (4; 1.5).</li>
+<li>Inverse and transformation cancel each other for all four types, at <i>t</i> = 0.3 and <i>t</i> = 1, with accuracy 1e-12.</li>
+<li>All four transformations preserve area: area of transformed outline with <i>n</i> = 720 and <i>t</i> = 1 equals area of original outline, relative 1e-9, and for polar 5e-4.</li>
+<li>Grid with <i>t</i> = 0 has <i>nx</i> + 1 = 6 vertical and <i>ny</i> + 1 = 4 horizontal lines with 8 points each. Quadratic transformation leaves vertical lines vertical, and bends horizontal ones by more than 0.05. Polar curves at least one line by more than 0.2.</li>
+</ul>
+</section>
+<section id="granice">
+<h2>Model limits</h2>
+<p class="oznaka">Model, not organism.</p>
+<p>The outline is an invented curve given by a formula, not a drawing of a real species. Transformations are four simple formulas with given coefficients and are not fitted to measurement. The model does not estimate transformation from two real shapes. The grid is small and regular, and real species differ also by parts that one smooth transformation does not explain.</p>
+</section>
+<section id="izvori">
+<h2>Sources</h2>
+<ol>
+<li data-izvor="thompson1917">Thompson, D. W. (1917). On growth and form. <i>Cambridge University Press, Cambridge</i>. <a href="https://doi.org/10.5962/bhl.title.11332">doi:10.5962/bhl.title.11332</a></li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<footer class="podnozje"><span>Rast · atlas of living shapes</span><span>Simulation is hypothesis, not organism.</span></footer>
+<script src="../../t.js"></script>
+<script src="prevod.js"></script>
+<script src="../../../izdanja/21-preobrazaji-oblika/model.js"></script>
+<script src="../../../zajednicko/okvir.js"></script>
+<script>RastOkvir.pokreni(RastModel);</script>
+<script src="../spisak.js"></script>
+<script src="../../../jezici.js"></script>
+<script src="../../../sajt/sajt.js"></script>
+</body>
+</html>

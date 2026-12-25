@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="sr-Latn" data-koren="../../" data-strana="izdanja/12-sare-na-skoljkama/index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Šare na školjkama: zapis rasta u vremenu · Rast</title>
+<link rel="stylesheet" href="../../zajednicko/stil.css">
+<link rel="stylesheet" href="../../sajt/sajt.css">
+</head>
+<body>
+<header class="glava"><a href="../../index.html">Rast · atlas živih oblika</a><span>Izdanje 12 · Šare</span></header>
+<main class="izdanje">
+<h1>Šare na školjkama: zapis rasta u vremenu</h1>
+<p class="uvod">Pred tobom je zapis rasta: svaki red je rub školjke u jednom trenutku, a vreme teče nadole. Uspravne pruge su šara, vodoravne trake su sezona. Pomeri difuziju inhibitora, sezonu ili veličinu prstena i gledaj kako se slika menja.</p>
+<div class="radni">
+<div class="pano">
+<section id="prikaz" aria-label="Prikaz modela"></section>
+<section id="kontrole" aria-label="Parametri modela"></section>
+</div>
+<div class="tekst">
+<section id="objasnjenje">
+<h2>Kako model radi</h2>
+<p>Školjka raste dodajući materijal na svom rubu. Stariji deo ruba više se ne menja, pa redosled šara na ljušturi čuva redosled događaja. <a data-vidi="meinhardt1987" href="#izvori">Meinhardt i Klingler (1987)</a> uveli su sistem aktivator–inhibitor na rastućem rubu školjke, čiji trag kroz vreme daje šaru, uz trouglove i pruge.</p>
+<p>Model ovde radi na prstenu od <i>m</i> ćelija. U svakoj ćeliji aktivator <i>a</i> podstiče i sebe i inhibitor <i>h</i>, a inhibitor ga koči. Oba se kreću kroz prsten, ali inhibitor se kreće brže. Jedan red slike je stanje prstena u jednom trenutku, a cela slika je zapis: vreme teče nadole, pa je vrh slike početak, a dno kasniji rub.</p>
+<p>Difuzija inhibitora <i>Dh</i> je glavni parametar. Kada je <i>Dh</i> mnogo veće od difuzije aktivatora, inhibitor iz ćelije koja je narasla brzo stiže do suseda i gasi ih, pa u prstenu ostaju uspravne pruge. Prag je mesto gde rast(<i>q</i>) prelazi nulu: ispod praga svaki poremećaj se gasi i zapis je ravnomeran, iznad praga se pruge javljaju. Kratke talase gasi difuzija aktivatora, a ravnomeran poremećaj se gasi sam, jer je rast(0) manji od nule. Zato kriva rasta ima maksimum između njih, na talasnom broju <i>q</i>max, a talasna dužina 2π/<i>q</i>max je razmak između pruga. Veće <i>Dh</i> podiže taj maksimum i pomera ga ka manjem <i>q</i>, pa su pruge ređe.</p>
+<p>Sezona menja raspad aktivatora u toku vremena. Zato se u zapisu javljaju vodoravne trake: u jednom delu perioda aktivator brže nestaje i ceo red je svetliji, u drugom sporije i red je tamniji. Period određuje razmak traka.</p>
+<p>Pomeri <i>Dh</i> i gledaj kako pruge nastaju i nestaju. Uključi sezonu i videćeš trake. Povećaj veličinu prstena i pruge postaju brojnije, a sa više redova zapis postaje duži. U prikazu krive rasta vidiš rast(<i>q</i>) za <i>q</i> od 0 do 3: deo iznad nule je naglašen, a tačka najvećeg rasta je označena.</p>
+<p class="formula">∂<i>a</i>/∂<i>t</i> = <i>a</i>²/<i>h</i> − μ<sub>a</sub>·<i>a</i> + σ + <i>D</i><sub>a</sub>∇²<i>a</i> &nbsp;·&nbsp; ∂<i>h</i>/∂<i>t</i> = <i>a</i>² − μ<sub>h</sub>·<i>h</i> + <i>D</i><sub>h</sub>∇²<i>h</i></p>
+</section>
+<section id="provera">
+<h2>Šta je provereno</h2>
+<p>Ove tvrdnje računar proverava nad jezgrom modela pri svakoj izmeni atlasa:</p>
+<ul>
+<li>Ravnoteža i jakobijan se slažu sa formulom na 10⁻¹², a jakobijan i sa numeričkim izvodom na 10⁻⁶.</li>
+<li>Za μa = 0,2, μh = 0,3, σ = 0,01 i Da = 0,1: Dh = 4 daje rast(0) &lt; 0 i rast(q) &gt; 0 za neko q ≤ 3, a Dh = 0,5 daje rast(q) &lt; 0 za svako q.</li>
+<li>Poremećaj h + 0,4 u ćeliji 0 (m = 7, dx = 2, dt = 0,5, Dh = 3): ćelije 1 i m − 1 dobijaju h* + 0,15, a ostale osim 0 ostaju u ravnoteži.</li>
+<li>Linearizacija: amplituda 10⁻⁷, talas 2 na prstenu m = 16, dx = 1, dt = 0,1, Da = 0,1, Dh = 4; posle 300 koraka korak se slaže sa linearnom mapom na 10⁻¹⁰.</li>
+<li>Zapis se slaže sa nezavisnim računom za sezonu 0 i 0,5: koraka = 23 i svakih = 5 daju 5 redova.</li>
+</ul>
+</section>
+<section id="granice">
+<h2>Granice modela</h2>
+<p class="oznaka">Model, ne organizam.</p>
+<p>Model je jednodimenzionalni prsten, a ne cela školjka. Jednostavniji je od modela iz izvora i nema njegove trouglove. Za Dh ≤ 1 prostorna šara se ne vidi: tik iznad praga rast je prespor, pa sezona tada pravi samo ravnomerne trake. Šara zavisi od početnog poremećaja. Sličnost sa ljušturom ne dokazuje da školjka raste ovako.</p>
+</section>
+<section id="izvori">
+<h2>Izvori</h2>
+<ol>
+<li data-izvor="meinhardt1987">Meinhardt, H., Klingler, M. (1987). A model for pattern formation on the shells of molluscs. <i>Journal of Theoretical Biology 126(1): 63–89</i>. <a href="https://doi.org/10.1016/s0022-5193(87)80101-7">doi:10.1016/s0022-5193(87)80101-7</a></li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<footer class="podnozje"><span>Rast · atlas živih oblika</span><span>Simulacija je hipoteza, ne organizam.</span></footer>
+<script src="../../t.js"></script>
+<script src="model.js"></script>
+<script src="../../zajednicko/okvir.js"></script>
+<script>RastOkvir.pokreni(RastModel);</script>
+<script src="../spisak.js"></script>
+<script src="../../jezici.js"></script>
+<script src="../../sajt/sajt.js"></script>
+</body>
+</html>

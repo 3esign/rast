@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en" data-koren="../../../" data-strana="izdanja/07-tjuring/index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turing's stripes: reaction and diffusion · Rast</title>
+<link rel="stylesheet" href="../../../zajednicko/stil.css">
+<link rel="alternate" hreflang="sr-Latn" href="../../../izdanja/07-tjuring/index.html">
+<link rel="alternate" hreflang="en" href="../../../en/izdanja/07-tjuring/index.html">
+<link rel="stylesheet" href="../../../sajt/sajt.css">
+</head>
+<body>
+<header class="glava"><a href="../../index.html">Rast · atlas of living forms</a><span>Edition 07 · Stripes</span></header>
+<main class="izdanje">
+<h1>Turing's stripes: reaction and diffusion</h1>
+<p class="uvod">When you open it, you see a stripe of field <i>u</i> on a 40 × 40 grid: light and dark fields arranged in bands. Move a, b, diffusion ratio d, grid size and display, and watch how the stripe narrows, becomes wider or disappears.</p>
+<div class="radni">
+<div class="pano">
+<section id="prikaz" aria-label="Model display"></section>
+<section id="kontrole" aria-label="Model parameters"></section>
+</div>
+<div class="tekst">
+<section id="objasnjenje">
+<h2>How the model works</h2>
+<p>On the plane live two substances, <i>u</i> and <i>v</i>. Reaction creates and consumes them, and diffusion spreads them: substance <i>v</i> spreads <i>d</i> times faster than <i>u</i>. <a data-vidi="turing1952" href="#izvori">Turing (1952)</a> showed that two substances that react and spread at different speeds can themselves create a regular stripe from an almost uniform state, and proposed this as the basis for pattern formation in development. <a data-vidi="schnakenberg1979" href="#izvori">Schnakenberg (1979)</a> studied simple chemical reactions with two substances, and the reaction of this model bears his name.</p>
+<p>Why does diffusion, which otherwise evens everything out, create a stripe here? Because it does not even out the two substances equally. Where <i>u</i> is slightly more, reaction creates even more of it and at the same time consumes <i>v</i>. Without diffusion this amplification, at default <i>a</i> and <i>b</i>, simply dies out: <i>v</i> is consumed at that spot and the field returns to equilibrium. When <i>v</i> spreads much faster than <i>u</i>, new <i>v</i> constantly arrives from the surroundings, so the peak of <i>u</i> continues to grow, while the surroundings remain without <i>v</i> and in them <i>u</i> decreases. Thus a peak and a valley around it are formed.</p>
+<p>The threshold is <i>d</i><sub>c</sub>: the smallest diffusion ratio for which any wave grows at all. Below the threshold every wave fades and the field remains almost uniform; above the threshold waves grow, until the nonlinearity of the reaction stops them. The stripe has its own wavelength because growth rate depends on the wave number <i>k</i>: the wave around <i>k</i><sub>max</sub> grows fastest, so its length 2π/<i>k</i><sub>max</sub> is imposed on everything else. The larger <i>d</i> is, the smaller <i>k</i><sub>max</sub> is, so the stripe is wider. When you move <i>d</i> below the threshold, the stripe disappears and the field returns to equilibrium; when you return it above the threshold, the same stripe grows again, because the initial disturbance always starts from the same place.</p>
+<p class="formula">∂<i>u</i>/∂<i>t</i> = <i>a</i> − <i>u</i> + <i>u</i>²·<i>v</i> + ∇²<i>u</i>, ∂<i>v</i>/∂<i>t</i> = <i>b</i> − <i>u</i>²·<i>v</i> + <i>d</i>·∇²<i>v</i>; equilibrium <i>u</i>* = <i>a</i> + <i>b</i>, <i>v</i>* = <i>b</i>/(<i>a</i> + <i>b</i>)².</p>
+</section>
+<section id="provera">
+<h2>What is verified</h2>
+<p>The computer verifies these claims against the model core at every atlas change:</p>
+<ul>
+<li>Equilibrium is (1; 0.9) and in it reactions are at rest; the Jacobian agrees with the numerical derivative.</li>
+<li>growth by definition for several k and d; without diffusion equilibrium is stable; d = 1 does not create a stripe, d = 10 creates one; threshold is d_c ≈ 8.57.</li>
+<li>step and simulate agree with an independent calculation to 10⁻¹²; uniform equilibrium remains uniform; shifted start gives equally shifted stripe.</li>
+<li>In the linear phase the wave amplitude grows at the rate given by growth (to 2 %).</li>
+</ul>
+</section>
+<section id="granice">
+<h2>Model limits</h2>
+<p class="oznaka">Model, not organism.</p>
+<p>This is a dimensionless toy chemistry, not the known chemistry of any animal. The grid is small and edges are periodic, so the stripe continues into itself. The final stripe depends on the initial disturbance: another start would give another arrangement of bands. That the stripe resembles fur does not prove that fur forms this way. Threshold <i>d</i><sub>c</sub> and statements about waves that fade apply only as long as equilibrium without diffusion is stable. When <i>b</i> − <i>a</i> is greater than (<i>a</i> + <i>b</i>)³, for example for <i>a</i> = 0.02 and <i>b</i> = 0.5, equilibrium is unstable even without diffusion: then the field does not rest even at <i>d</i> = 1, but oscillates entirely together, and the apparent threshold does not describe what is seen.</p>
+</section>
+<section id="izvori">
+<h2>Sources</h2>
+<ol>
+<li data-izvor="turing1952">Turing, A. M. (1952). The chemical basis of morphogenesis. <i>Philosophical Transactions of the Royal Society of London. Series B 237(641): 37–72</i>. <a href="https://doi.org/10.1098/rstb.1952.0012">doi:10.1098/rstb.1952.0012</a></li>
+<li data-izvor="schnakenberg1979">Schnakenberg, J. (1979). Simple chemical reaction systems with limit cycle behaviour. <i>Journal of Theoretical Biology 81(3): 389–400</i>. <a href="https://doi.org/10.1016/0022-5193(79)90042-0">doi:10.1016/0022-5193(79)90042-0</a></li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<footer class="podnozje"><span>Rast · atlas of living forms</span><span>Simulation is a hypothesis, not an organism.</span></footer>
+<script src="../../t.js"></script>
+<script src="prevod.js"></script>
+<script src="../../../izdanja/07-tjuring/model.js"></script>
+<script src="../../../zajednicko/okvir.js"></script>
+<script>RastOkvir.pokreni(RastModel);</script>
+<script src="../spisak.js"></script>
+<script src="../../../jezici.js"></script>
+<script src="../../../sajt/sajt.js"></script>
+</body>
+</html>

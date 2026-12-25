@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="sr-Latn" data-koren="../../" data-strana="izdanja/15-jato/index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jato: red bez vođe · Rast</title>
+<link rel="stylesheet" href="../../zajednicko/stil.css">
+<link rel="stylesheet" href="../../sajt/sajt.css">
+</head>
+<body>
+<header class="glava"><a href="../../index.html">Rast · atlas živih oblika</a><span>Izdanje 15 · Kolektivi</span></header>
+<main class="izdanje">
+<h1>Jato: red bez vođe</h1>
+<p class="uvod">Vidiš jato od 60 jedinki posle 400 koraka: zeleni trouglovi okrenuti ka brzini, sivi tragovi poslednjih 25 stanja i crvena tačka težišta. Pomeri domet viđenja ili težine pravila i gledaj kako se red gradi bez vođe.</p>
+<div class="radni">
+<div class="pano">
+<section id="prikaz" aria-label="Prikaz modela"></section>
+<section id="kontrole" aria-label="Parametri modela"></section>
+</div>
+<div class="tekst">
+<section id="objasnjenje">
+<h2>Kako model radi</h2>
+<p>Jato izgleda kao da ga neko vodi, ali u modelu nema vođe. Svaka jedinka ima položaj i brzinu u ravni i vidi samo susede na rastojanju manjem od r. <a data-vidi="reynolds1987" href="#izvori">Reynolds (1987)</a> je uveo model jata sa tri lokalna pravila po jedinki: razdvajanje, poravnanje i okupljanje. Razdvajanje odbija jedinku od suseda bližih od rs. Poravnanje vuče njenu brzinu ka srednjoj brzini suseda. Okupljanje vuče njen položaj ka srednjem položaju suseda. Kad jedinka nema suseda, poravnanje i okupljanje daju (0, 0).</p>
+<p>Sva tela se pomeraju istovremeno, iz starog stanja, pa redosled jedinki ne menja ishod. Nova brzina je stara plus dt puta zbir tri pravila sa svojim težinama. Ako je nova brzina veća od vmax, skraćuje se na vmax. Novi položaj je stari plus dt puta nova brzina. Poredak se meri kao |Σv| podeljeno sa Σ|v|: 1 kada sve jedinke idu u istom smeru, 0 kada se smerovi poništavaju.</p>
+<p>Pri podrazumevanim vrednostima poredak raste od oko 0,1 do oko 0,8. Kad spustiš wa na 0, poredak se ne podiže: jedinke se i dalje razdvajaju i okupljaju, ali se ne usklađuju. Veći r daje svakoj jedinki više suseda, pa poredak u početku raste brže, a sa malim r jedinke jedva i vide jedna drugu. Krajnji poredak ipak ne raste uvek sa r: pri r = 6 je posle 400 koraka manji nego pri r = 4. Kad isključiš okupljanje (wc = 0), jato se rasipa i poredak na kraju ostaje znatno manji. Seme i broj koraka menjaju ishod, pa svaki put vidiš drugi tok, a ni krajnji poredak nije isti. U prikazu „Poredak kroz vreme“ ista simulacija se crta kao linija: poredak posle svakog koraka.</p>
+<p class="formula"><i>v</i>′ = <i>v</i> + <i>dt</i>·(<i>w</i><sub>s</sub>·razdvajanje + <i>w</i><sub>a</sub>·poravnanje + <i>w</i><sub>c</sub>·okupljanje), &nbsp; |<i>v</i>′| ≤ <i>v</i><sub>max</sub>, &nbsp; <i>p</i>′ = <i>p</i> + <i>dt</i>·<i>v</i>′</p>
+</section>
+<section id="provera">
+<h2>Šta je provereno</h2>
+<p>Ove tvrdnje računar proverava nad jezgrom modela pri svakoj izmeni atlasa:</p>
+<ul>
+<li>Ručni raspored od sedam tela (r = 2,5; rs = 2): razdvajanje daje (−2, −1), poravnanje (1,6; 2,4), okupljanje (−0,1; −0,3), a bez suseda (0, 0).</li>
+<li>Početak se slaže sa nezavisnim računom (10⁻¹²): položaji su u [0, L)², a brzine imaju intenzitet v0.</li>
+<li>Korak se slaže sa nezavisnim računom (10⁻¹²), ne menja ulaz i ograničava brzinu na vmax.</li>
+<li>Poredak: isti smer daje 1, suprotni 0, pod pravim uglom √2/2, a (1,0), (0,2), (−1,0) daje 0,5.</li>
+<li>Simulacija je koraka puta korak (10⁻⁹).</li>
+</ul>
+</section>
+<section id="granice">
+<h2>Granice modela</h2>
+<p class="oznaka">Model, ne organizam.</p>
+<p>Ishod zavisi od semena i od trajanja simulacije, pa poredak nije zajemčen. Kad je wa = 0, poredak se ne podiže. U modelu nema šuma, pa se ne vidi fazni prelaz. Ravan je bez zidova, pa se jato slobodno širi. Model ne opisuje stvarne ptice: ne meri njihovu brzinu, vidno polje ni zamor.</p>
+</section>
+<section id="izvori">
+<h2>Izvori</h2>
+<ol>
+<li data-izvor="reynolds1987">Reynolds, C. W. (1987). Flocks, herds and schools: A distributed behavioral model. <i>SIGGRAPH '87, Computer Graphics 21(4): 25–34</i>. <a href="https://doi.org/10.1145/37401.37406">doi:10.1145/37401.37406</a></li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<footer class="podnozje"><span>Rast · atlas živih oblika</span><span>Simulacija je hipoteza, ne organizam.</span></footer>
+<script src="../../t.js"></script>
+<script src="model.js"></script>
+<script src="../../zajednicko/okvir.js"></script>
+<script>RastOkvir.pokreni(RastModel);</script>
+<script src="../spisak.js"></script>
+<script src="../../jezici.js"></script>
+<script src="../../sajt/sajt.js"></script>
+</body>
+</html>

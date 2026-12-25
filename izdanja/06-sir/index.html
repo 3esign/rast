@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="sr-Latn" data-koren="../../" data-strana="izdanja/06-sir/index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Epidemija: model SIR Kermaka i Makendrika · Rast</title>
+<link rel="stylesheet" href="../../zajednicko/stil.css">
+<link rel="stylesheet" href="../../sajt/sajt.css">
+</head>
+<body>
+<header class="glava"><a href="../../index.html">Rast · atlas živih oblika</a><span>Izdanje 06 · Rast i populacije</span></header>
+<main class="izdanje">
+<h1>Epidemija: model SIR Kermaka i Makendrika</h1>
+<p class="uvod">Pri otvaranju gledaš tok epidemije u vremenu: tri krive — osetljivi, zaraženi i oporavljeni — i tanku vodoravnu liniju na 1/R<sub>0</sub> preko krive osetljivih. Pomeri β, γ, početni udeo zaraženih, početni udeo otpornih i prikaz, pa gledaj kako se krive i linija praga pomeraju.</p>
+<div class="radni">
+<div class="pano">
+<section id="prikaz" aria-label="Prikaz modela"></section>
+<section id="kontrole" aria-label="Parametri modela"></section>
+</div>
+<div class="tekst">
+<section id="objasnjenje">
+<h2>Kako model radi</h2>
+<p>β je stopa zaražavanja: ona određuje koliko se lako, pri susretu zaraženog i osetljivog, zaraza prenese. γ je stopa oporavka: udeo zaraženih koji u jedinici vremena ozdrave i pređu u oporavljene, pa je 1/γ prosečno trajanje bolesti. Osetljivih nestaje brzinom β·<i>s</i>·<i>i</i>, zaraženima se toliko doda, a oduzima im se γ·<i>i</i>; oporavljenih raste upravo onoliko koliko zaraženih nestane.</p>
+<p>Zaraženih ima sve više samo dok je β·<i>s</i> veće od γ, jer se tada svakom zaraženom doda više novih nego što ih se oporavi. Pošto je osnovni reproduktivni broj R<sub>0</sub> = β/γ, taj uslov je isto što i <i>s</i> veće od 1/R<sub>0</sub>. Na početku je <i>s</i> = <i>s</i><sub>0</sub>, pa je prag R<sub>0</sub>·<i>s</i><sub>0</sub> = 1: iznad njega epidemija raste, a ispod njega zaraženih samo ima sve manje. Kako bolest napreduje, osetljivih je sve manje, pa se β·<i>s</i> spušta ka γ.</p>
+<p>Vrhunac dolazi baš kad <i>s</i> padne na 1/R<sub>0</sub>. Tada je β·<i>s</i> = γ, pa je d<i>i</i>/d<i>t</i> = 0 i kriva zaraženih prestaje da raste: pre te tačke svaki zaraženi u proseku zaražava više od jednog novog, a posle nje manje od jednog. Zato je linija na 1/R<sub>0</sub> vodoravna crta preko krive osetljivih: čim ih kriva preseče, zaraženi su na vrhuncu.</p>
+<p>Epidemija utihne iako osetljivih još ima zato što se zaraženi tada oporavljaju brže nego što nalaze nove osetljive. Svaki zaraženi u proseku zaražava manje od jednog, pa ih je sve manje, a zaraza se gasi sama od sebe. <a data-vidi="kermack1927" href="#izvori">Kermack i McKendrick (1927)</a> su postavili matematičku teoriju širenja zaraze u zatvorenoj populaciji i pokazali da epidemija može da stane pre nego što se zaraze svi osetljivi.</p>
+<p class="formula">d<i>s</i>/d<i>t</i> = −β·<i>s</i>·<i>i</i>, d<i>i</i>/d<i>t</i> = β·<i>s</i>·<i>i</i> − γ·<i>i</i>, d<i>r</i>/d<i>t</i> = γ·<i>i</i>; <i>s</i> + <i>i</i> + <i>r</i> = 1, R<sub>0</sub> = β/γ, a <i>s</i><sup>∞</sup> je udeo osetljivih na kraju.</p>
+</section>
+<section id="provera">
+<h2>Šta je provereno</h2>
+<p>Ove tvrdnje računar proverava nad jezgrom modela pri svakoj izmeni atlasa:</p>
+<ul>
+<li>Osnovni reproduktivni broj je 2,5, a izvod u tački (0,9; 0,1) je (−0,045; 0,025; 0,02).</li>
+<li>Rešenje se poklapa sa nezavisnim računom Runge–Kutta četvrtog reda na 10⁻⁹; s + i + r = 1 na 10⁻¹²; s samo opada, r samo raste.</li>
+<li>Veličina s + i − ln(s)/R₀ se duž rešenja ne menja (10⁻⁸).</li>
+<li>Vrhunac po formuli poklapa se sa najvećim i u rešenju (10⁻⁶).</li>
+<li>Konačni udeo osetljivih rešava svoju jednačinu i poklapa se sa krajem dugog rešenja (10⁻⁵); za R₀ = 2 zarazi se oko 79,7 % populacije.</li>
+<li>Ispod praga (R₀·s₀ &lt; 1) zaraženih samo ima sve manje.</li>
+</ul>
+</section>
+<section id="granice">
+<h2>Granice modela</h2>
+<p class="oznaka">Model, ne organizam.</p>
+<p>U njemu se svi sreću sa svima podjednako, pa niko nije bliži ni dalji od zaraze. Nema rađanja, umiranja ni gubitka otpornosti: populacija je zatvorena, a oporavljeni ostaju oporavljeni zauvek. Brojevi su udeli bez slučaja, pa model ne zna za izumiranje zaraze u maloj grupi, gde slučajnost odlučuje. Ovo nije prognoza nijedne stvarne bolesti, nego račun o tome šta proizlazi iz tri jednostavne pretpostavke.</p>
+</section>
+<section id="izvori">
+<h2>Izvori</h2>
+<ol>
+<li data-izvor="kermack1927">Kermack, W. O., McKendrick, A. G. (1927). A contribution to the mathematical theory of epidemics. <i>Proceedings of the Royal Society of London. Series A 115(772): 700–721</i>. <a href="https://doi.org/10.1098/rspa.1927.0118">doi:10.1098/rspa.1927.0118</a></li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<footer class="podnozje"><span>Rast · atlas živih oblika</span><span>Simulacija je hipoteza, ne organizam.</span></footer>
+<script src="../../t.js"></script>
+<script src="model.js"></script>
+<script src="../../zajednicko/okvir.js"></script>
+<script>RastOkvir.pokreni(RastModel);</script>
+<script src="../spisak.js"></script>
+<script src="../../jezici.js"></script>
+<script src="../../sajt/sajt.js"></script>
+</body>
+</html>

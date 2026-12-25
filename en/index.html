@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en" data-koren="../" data-strana="index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-t="ulaz.naslov-strane">Rast · atlas of living forms</title>
+<meta name="description" content="Rast is an atlas of living forms: 23 mathematical models of biological growth, each with an image you move and verified claims." data-t-content="ulaz.opis">
+<link rel="stylesheet" href="../zajednicko/stil.css">
+<link rel="stylesheet" href="../sajt/sajt.css">
+<link rel="alternate" hreflang="sr-Latn" href="../index.html">
+<link rel="alternate" hreflang="en" href="../en/index.html">
+</head>
+<body class="ulaz">
+<main>
+<section id="zivi" aria-labelledby="ulaz-naslov">
+<canvas data-scena="ulaz" role="img" aria-label="Living image: a flower head grows from a single seed" data-t-aria-label="ulaz.slika"></canvas>
+<div class="zivi-tekst">
+<h1 id="ulaz-naslov" data-t="ulaz.naslov">Rast · atlas of living forms</h1>
+<p class="uvod" data-t="ulaz.recenica">Shapes that life repeats, and the equations behind them. Move the image: a flower head grows from a single seed.</p>
+<p class="zivi-red"><label for="zivi-klizac" data-t="ulaz.klizac">Move</label><input id="zivi-klizac" type="range" min="0" max="1" step="0.001" value="0.5"></p>
+<p class="ulaz-veze"><a id="kreni" class="glavno" href="izdanja/01-filotaksija/index.html" data-t="ulaz.kreni">Enter the atlas</a><a id="nastanak" href="nastanak.html" data-t="ulaz.nastanak">How it came to be</a></p>
+<p class="nosi"><button id="nosi-link" type="button" data-t="ulaz.link">Copy link to this shape</button><a id="nosi-poster" href="#" download="rast-oblik.svg" data-t="ulaz.poster">Save poster</a><span id="nosi-javlja" role="status" aria-live="polite"></span></p>
+<p class="hipoteza" data-t="ulaz.hipoteza">Simulation is a hypothesis, not an organism.</p>
+</div>
+</section>
+<nav id="grane" aria-label="Atlas branches" data-t-aria-label="grane.aria">
+<a data-grana="biljke" href="#grana-biljke" data-t="grane.biljke">Plants</a>
+<a data-grana="sare" href="#grana-sare" data-t="grane.sare">Patterns</a>
+<a data-grana="oblici" href="#grana-oblici" data-t="grane.oblici">Shapes</a>
+<a data-grana="populacije" href="#grana-populacije" data-t="grane.populacije">Growth and populations</a>
+<a data-grana="kolektivi" href="#grana-kolektivi" data-t="grane.kolektivi">Collectives</a>
+<a data-grana="kod" href="#grana-kod" data-t="grane.kod">Code of life</a>
+</nav>
+<section id="grana-biljke" class="soba" aria-labelledby="soba-biljke-naslov">
+<canvas data-scena="biljke" role="img" aria-label="Living image: canopy grows toward attraction points" data-t-aria-label="soba.biljke.slika"></canvas>
+<div class="soba-tekst">
+<h2 id="soba-biljke-naslov" data-t="soba.biljke.naslov">Plants</h2>
+<p data-t="soba.biljke.recenica">Canopy grows toward attraction points. Touch adds points, and branches go there.</p>
+</div>
+<div class="kartice" data-kartice></div>
+</section>
+<section id="grana-sare" class="soba" aria-labelledby="soba-sare-naslov">
+<canvas data-scena="sare" role="img" aria-label="Living image: spots that divide" data-t-aria-label="soba.sare.slika"></canvas>
+<div class="soba-tekst">
+<h2 id="soba-sare-naslov" data-t="soba.sare.naslov">Patterns</h2>
+<p data-t="soba.sare.recenica">Spots that divide. Your finger sows the substance from which new spots sprout.</p>
+</div>
+<div class="kartice" data-kartice></div>
+</section>
+<section id="grana-oblici" class="soba" aria-labelledby="soba-oblici-naslov">
+<canvas data-scena="oblici" role="img" aria-label="Living image: cells settle into a honeycomb" data-t-aria-label="soba.oblici.slika"></canvas>
+<div class="soba-tekst">
+<h2 id="soba-oblici-naslov" data-t="soba.oblici.naslov">Shapes</h2>
+<p data-t="soba.oblici.recenica">Cells settle into a honeycomb. Touch adds a cell, and dragging moves it.</p>
+</div>
+<div class="kartice" data-kartice></div>
+</section>
+<section id="grana-populacije" class="soba" aria-labelledby="soba-populacije-naslov">
+<canvas data-scena="populacije" role="img" aria-label="Living image: populations circle around equilibrium" data-t-aria-label="soba.populacije.slika"></canvas>
+<div class="soba-tekst">
+<h2 id="soba-populacije-naslov" data-t="soba.populacije.naslov">Growth and populations</h2>
+<p data-t="soba.populacije.recenica">Populations circle around equilibrium of prey and predator. Touch drops a new population.</p>
+</div>
+<div class="kartice" data-kartice></div>
+</section>
+<section id="grana-kolektivi" class="soba" aria-labelledby="soba-kolektivi-naslov">
+<canvas data-scena="kolektivi" role="img" aria-label="Living image: flock" data-t-aria-label="soba.kolektivi.slika"></canvas>
+<div class="soba-tekst">
+<h2 id="soba-kolektivi-naslov" data-t="soba.kolektivi.naslov">Collectives</h2>
+<p data-t="soba.kolektivi.recenica">Flock. Birds follow the finger, and on pressure they scatter.</p>
+</div>
+<div class="kartice" data-kartice></div>
+</section>
+<section id="grana-kod" class="soba" aria-labelledby="soba-kod-naslov">
+<canvas data-scena="kod" role="img" aria-label="Living image: mRNA is read into a chain of amino acids" data-t-aria-label="soba.kod.slika"></canvas>
+<div class="soba-tekst">
+<h2 id="soba-kod-naslov" data-t="soba.kod.naslov">Code of life</h2>
+<p data-t="soba.kod.recenica">mRNA is read into a chain of amino acids and occasionally mutates. Touch changes one base.</p>
+</div>
+<div class="kartice" data-kartice></div>
+</section>
+</main>
+<script src="t.js"></script>
+<script src="../jezici.js"></script>
+<script src="izdanja/spisak.js"></script>
+<script src="../sajt/scene/spisak.js"></script>
+<script src="../sajt/sajt.js"></script>
+</body>
+</html>

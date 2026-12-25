@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="sr-Latn" data-koren="../../" data-strana="izdanja/02-l-sistemi/index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L-sistemi: biljka kao prepisivanje · Rast</title>
+<link rel="stylesheet" href="../../zajednicko/stil.css">
+<link rel="stylesheet" href="../../sajt/sajt.css">
+</head>
+<body>
+<header class="glava"><a href="../../index.html">Rast · atlas živih oblika</a><span>Izdanje 02 · Biljke</span></header>
+<main class="izdanje">
+<h1>L-sistemi: biljka kao prepisivanje</h1>
+<p class="uvod">Pred sobom je biljka nastala iz jednog slova i nekoliko pravila prepisivanja. Izaberi sistem, broj koraka i ugao skretanja — kornjača čita prepisani niz i crta oblik.</p>
+<div class="radni">
+<div class="pano">
+<section id="prikaz" aria-label="Prikaz modela"></section>
+<section id="kontrole" aria-label="Parametri modela"></section>
+</div>
+<div class="tekst">
+<section id="objasnjenje">
+<h2>Kako model radi</h2>
+<p>Biljka na slici nije nacrtana potez po potez. Nastala je iz jednog slova i nekoliko pravila koja se ponavljaju, pa se ceo crtež može opisati jednim redom teksta. Takav opis zove se L-sistem.</p>
+<p>Model radi u dva koraka. Prvo prepisivanje: od aksioma i pravila oblika „simbol → zamena“ svaki korak zamenjuje sve simbole niza istovremeno, a simbol bez pravila ostaje kakav jeste. Posle <i>n</i> koraka dobije se novi niz. Drugo crtanje: kornjača čita taj niz slovo po slovo. Slova F i G znače korak napred uz crtanje odsečka, malo f korak bez crtanja, plus skretanje ulevo, minus udesno, a uglaste zagrade pamte položaj i smer pa vraćaju kornjaču na zapamćeno mesto. Smer 90° je nagore, a 0° udesno.</p>
+<p><a data-vidi="lindenmayer1968a" href="#izvori">Lindenmayer (1968)</a> je uveo ovakve sisteme kao matematički model razvoja višećelijskih niti, u kome se sve ćelije prepisuju istovremeno. <a data-vidi="prusinkiewicz1990" href="#izvori">Prusinkiewicz i Lindenmayer (1990)</a> u knjizi „The Algorithmic Beauty of Plants“ tumače niz kao kretanje kornjače i tako crtaju biljke.</p>
+<p>Dodaj korak i niz postaje duži, a crtež složeniji: kod Kohove krive broj slova F raste kao 5<sup><i>n</i></sup>, pa već treći korak daje 125 odsečaka. Promeni ugao skretanja i ista pravila daju drugu sliku: pod 90° krivulja se lomi u četvorougaone oblike, a pod malim uglom grane se razdvajaju. Izaberi drugi sistem i menja se samo pravilo, pa na isti način nastaju klas, grm ili drvo.</p>
+<p class="formula"><i>ω</i><sub><i>n</i>+1</sub> = <i>P</i>(<i>ω</i><sub><i>n</i></sub>)</p>
+</section>
+<section id="provera">
+<h2>Šta je provereno</h2>
+<p>Ove tvrdnje računar proverava nad jezgrom modela pri svakoj izmeni atlasa:</p>
+<ul>
+<li>Alga A→AB, B→A: dužine niza za n = 0..12 su 1, 2, 3, 5, 8, …, 377, a četvrti korak je ABAABABA.</li>
+<li>prepisi('F+X', {X:'XX'}, 2) daje F+XXXX, a prepisi('AB', {A:'B', B:'A'}, 1) daje BA.</li>
+<li>Kohova kriva F→F+F-F-F+F: posle n koraka ima 5<sup><i>n</i></sup> slova F; posle tri koraka, pod uglom 90° i sa početnim smerom 0, crtež ima 125 odsečaka i završava u (27, 0).</li>
+</ul>
+</section>
+<section id="granice">
+<h2>Granice modela</h2>
+<p class="oznaka">Model, ne organizam.</p>
+<p>Ovaj model ne opisuje nijednu određenu biljku i ne tvrdi da biljke rastu baš ovako. U njemu nema ćelija, tkiva, svetlosti, vode ni suseda: niz simbola prepisuje se sam od sebe, a kornjača ga samo iscrtava. Nema ni slučaja ni sredine: isti niz uvek daje istu biljku, a ni dve prave biljke iste vrste nisu iste. Brojevi koraka i uglovi izabrani su da slika bude čitljiva, a ne izmereni na živom materijalu. Oblik koji vidiš je hipoteza o tome kako malo pravilo može da stvori složenu sliku — ništa više od toga.</p>
+</section>
+<section id="izvori">
+<h2>Izvori</h2>
+<ol>
+<li data-izvor="lindenmayer1968a">Lindenmayer, A. (1968). Mathematical models for cellular interactions in development I. Filaments with one-sided inputs. <i>Journal of Theoretical Biology 18(3): 280–299</i>. <a href="https://doi.org/10.1016/0022-5193(68)90079-9">doi:10.1016/0022-5193(68)90079-9</a></li>
+<li data-izvor="prusinkiewicz1990">Prusinkiewicz, P., Lindenmayer, A. (1990). The Algorithmic Beauty of Plants. <i>Springer, New York</i>. <a href="https://doi.org/10.1007/978-1-4613-8476-2">doi:10.1007/978-1-4613-8476-2</a></li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<footer class="podnozje"><span>Rast · atlas živih oblika</span><span>Simulacija je hipoteza, ne organizam.</span></footer>
+<script src="../../t.js"></script>
+<script src="model.js"></script>
+<script src="../../zajednicko/okvir.js"></script>
+<script>RastOkvir.pokreni(RastModel);</script>
+<script src="../spisak.js"></script>
+<script src="../../jezici.js"></script>
+<script src="../../sajt/sajt.js"></script>
+</body>
+</html>

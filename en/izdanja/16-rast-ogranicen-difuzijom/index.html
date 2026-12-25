@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en" data-koren="../../../" data-strana="izdanja/16-rast-ogranicen-difuzijom/index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diffusion-limited growth: branches from chance · Rast</title>
+<link rel="stylesheet" href="../../../zajednicko/stil.css">
+<link rel="alternate" hreflang="sr-Latn" href="../../../izdanja/16-rast-ogranicen-difuzijom/index.html">
+<link rel="alternate" hreflang="en" href="../../../en/izdanja/16-rast-ogranicen-difuzijom/index.html">
+<link rel="stylesheet" href="../../../sajt/sajt.css">
+</head>
+<body>
+<header class="glava"><a href="../../index.html">Rast · atlas of living forms</a><span>Edition 16 · Collectives</span></header>
+<main class="izdanje">
+<h1>Diffusion-limited growth: branches from chance</h1>
+<p class="uvod">You see a cluster of 800 particles: a seed in the center, around it branched and sparse branches. Change the number of particles, stickiness or seed, or switch the display to mass versus radius.</p>
+<div class="radni">
+<div class="pano">
+<section id="prikaz" aria-label="Model display"></section>
+<section id="kontrole" aria-label="Model parameters"></section>
+</div>
+<div class="tekst">
+<section id="objasnjenje">
+<h2>How the model works</h2>
+<p>On a square grid at (0, 0) stands a seed. One by one, a particle moves from a circle around the cluster, wanders randomly, and sticks as soon as it touches it. Thus branches arise from chance. This model was introduced by <a data-vidi="witten1981" href="#izvori">Witten and Sander (1981)</a>: particles wander randomly and stick to the cluster on first contact, so fractal branching arises.</p>
+<p>The rule is short. A particle is released on a circle whose radius is 5 greater than the largest radius of the cluster. At each step it chooses one of four neighboring fields and moves to it if that field is not already in the cluster. If it touches the cluster, with probability equal to stickiness it stays there and becomes part of the cluster; otherwise it continues wandering. When it drifts twice as far from the release circle, it returns to the circle and starts again. Since the particle sticks as soon as it touches the cluster, outer tips are reached before inner fields, so branches remain sparse.</p>
+<p>The image shows a cluster: each particle is one grid square, the seed is in the center, and color goes from mast in the center to rust at the ends, in order of sticking. By default branches are branched and sparse.</p>
+<p>When you change the number of particles, the cluster grows and branches elongate. When you lower stickiness, a particle that touches the cluster does not always stay, but continues to wander, so on average it penetrates deeper and the cluster becomes more compact, with smaller reach. When you change the seed, you get another cluster of the same size: shape depends on the seed.</p>
+<p>In the mass display you see how mass within a radius grows with radius. On a log-log scale this is almost a straight line, and its slope is the dimension. Slope 1 gives a line, and slope 2 a full circle. For 800 and more particles the slope is usually between 1.5 and 1.9. The red straight line in the image has slope of the calculated dimension, and thin gray straight lines have slope 1 and 2.</p>
+<p class="formula"><i>m</i>(<i>r</i>) ~ <i>r</i><sup><i>D</i></sup>; ln <i>m</i>(<i>r</i>) = <i>D</i> ln <i>r</i> + <i>c</i></p>
+</section>
+<section id="provera">
+<h2>What is verified</h2>
+<p>The computer verifies these claims against the model core at every atlas change:</p>
+<ul>
+<li>aggregate gives exactly the same sequence as an independent calculation (same generator and draw order) for four triples (particles, seed, stickiness); sequence has particles + 1 members, members are integers, fields are different and each particle touches some earlier one; particles = 0 gives only seed.</li>
+<li>reach for points (0, 0), (3, 4) and (−6, 8) gives 10, and for only seed gives 0; mass at the same three points for r = 5 gives 2, for r = 4.99 gives 1, for r = 10 gives 3, and for r = 0 gives 1.</li>
+<li>dimension agrees with independent calculation (10<sup>−9</sup>) on a straight line of points (about 1 ± 0.15), full circle (about 2 ± 0.05) and cluster; for reach 5 gives 0.</li>
+</ul>
+</section>
+<section id="granice">
+<h2>Model limits</h2>
+<p class="oznaka">Model, not organism.</p>
+<p>Outcome depends on seed: another number gives another cluster. Finite cluster gives only an estimate of dimension, not exact value. Square grid and releasing particles on a circle are model choices, not properties of the phenomenon. Model does not claim that some plant or crystal grows exactly like this.</p>
+</section>
+<section id="izvori">
+<h2>Sources</h2>
+<ol>
+<li data-izvor="witten1981">Witten, T. A., Sander, L. M. (1981). Diffusion-Limited Aggregation, a Kinetic Critical Phenomenon. <i>Physical Review Letters 47(19): 1400–1403</i>. <a href="https://doi.org/10.1103/PhysRevLett.47.1400">doi:10.1103/PhysRevLett.47.1400</a></li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<footer class="podnozje"><span>Rast · atlas of living forms</span><span>Simulation is hypothesis, not organism.</span></footer>
+<script src="../../t.js"></script>
+<script src="prevod.js"></script>
+<script src="../../../izdanja/16-rast-ogranicen-difuzijom/model.js"></script>
+<script src="../../../zajednicko/okvir.js"></script>
+<script>RastOkvir.pokreni(RastModel);</script>
+<script src="../spisak.js"></script>
+<script src="../../../jezici.js"></script>
+<script src="../../../sajt/sajt.js"></script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en" data-koren="../../../" data-strana="izdanja/13-voronoj/index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voronoi cells: space divided by proximity · Rast</title>
+<link rel="stylesheet" href="../../../zajednicko/stil.css">
+<link rel="alternate" hreflang="sr-Latn" href="../../../izdanja/13-voronoj/index.html">
+<link rel="alternate" hreflang="en" href="../../../en/izdanja/13-voronoj/index.html">
+<link rel="stylesheet" href="../../../sajt/sajt.css">
+</head>
+<body>
+<header class="glava"><a href="../../index.html">Rast · atlas of living forms</a><span>Edition 13 · Forms</span></header>
+<main class="izdanje">
+<h1>Voronoi cells: space divided by proximity</h1>
+<p class="uvod">A rectangle 16 × 10 is divided into 24 cells: each point belongs to the site nearest to it, and the cell color follows the number of its sides. Move the number of sites, the seed, or the number of Lloyd steps, or choose path display.</p>
+<div class="radni">
+<div class="pano">
+<section id="prikaz" aria-label="Model display"></section>
+<section id="kontrole" aria-label="Model parameters"></section>
+</div>
+<div class="tekst">
+<section id="objasnjenje">
+<h2>How the model works</h2>
+<p>Each site <i>s</i><sub>i</sub> gets its own cell: all points <i>q</i> that are closer to it than to any other site. <a data-vidi="honda1978" href="#izvori">Honda (1978)</a> described two-dimensional cellular shears as Dirichlet domains, that is, Voronoi partition of the plane, and compared them with tissue.</p>
+<p>The rule is the nearest point. The condition “closer to site <i>i</i> than to site <i>j</i>” is a half-plane, so the cell is the intersection of half-planes and the rectangle. That is why every cell is convex. Cells touch only along edges and do not overlap, and every point of the rectangle belongs to exactly one cell, so the sum of areas gives <i>w</i>·<i>h</i>.</p>
+<p>A Lloyd step moves each site to the centroid of its cell. Energy is the sum of integrals of squared distance over cells, and the centroid is the point that makes that integral smallest on its cell. That is why energy does not grow during a step, and cells become more uniform. A step does not promise hexagonal cells.</p>
+<p>The number of sites <i>n</i> changes cell density: average area is <i>w</i>·<i>h</i>/<i>n</i>. The seed changes the initial arrangement of sites. With each Lloyd step, sites move toward the centers of their cells and energy falls, and path display shows where each site started and where it ended.</p>
+<p class="formula">(<i>s</i><sub>j</sub> − <i>s</i><sub>i</sub>)·<i>q</i> ≤ (|<i>s</i><sub>j</sub>|<sup>2</sup> − |<i>s</i><sub>i</sub>|<sup>2</sup>)/2; &nbsp; <i>E</i> = Σ<sub>i</sub> ∫ |<i>q</i> − <i>s</i><sub>i</sub>|<sup>2</sup> d<i>A</i></p>
+</section>
+<section id="provera">
+<h2>What is verified</h2>
+<p>The computer verifies these claims against the model core at every atlas change:</p>
+<ul>
+<li>For <i>w</i> = 16, <i>h</i> = 10 and <i>n</i> = 1, 2, 7, 25, 40 the sum of cell areas equals <i>w</i>·<i>h</i> (1e-9); cells are counterclockwise and convex, each contains its site, vertices are inside the rectangle, and no vertex is closer to another site (1e-9).</li>
+<li>For <i>n</i> = 1, 2, 9, 18 cell vertices are the same as independent enumeration of perpendicular bisector intersections (1e-6).</li>
+<li>One site in the center gives energy <i>w</i>·<i>h</i>·(<i>w</i><sup>2</sup> + <i>h</i><sup>2</sup>)/12 = 4746.67, off-center adds <i>w</i>·<i>h</i>·(distance to center)<sup>2</sup>, and sites (4, 5) and (12, 5) give 2186.67 (1e-9).</li>
+<li>In six Lloyd steps energy does not grow, the first step strictly decreases it, and sites remain in the rectangle; sites at the centers of four equal quadrants rest (1e-9).</li>
+</ul>
+</section>
+<section id="granice">
+<h2>Model limits</h2>
+<p class="oznaka">Model, not organism.</p>
+<p>Sites are random, but from only one generator: there is no other source of randomness. Division is by ordinary distance in a 16 × 10 rectangle, so the frame shape affects cells near the edges. A Lloyd step does not promise hexagonal cells: the number of sides depends on the arrangement of sites. Tissue grows and divides, and this model is a quiet division: cells do not divide, grow, or die.</p>
+</section>
+<section id="izvori">
+<h2>Sources</h2>
+<ol>
+<li data-izvor="honda1978">Honda, H. (1978). Description of cellular patterns by Dirichlet domains: The two-dimensional case. <i>Journal of Theoretical Biology 72(3): 523–543</i>. <a href="https://doi.org/10.1016/0022-5193(78)90315-6">doi:10.1016/0022-5193(78)90315-6</a></li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<footer class="podnozje"><span>Rast · atlas of living forms</span><span>Simulation is a hypothesis, not an organism.</span></footer>
+<script src="../../t.js"></script>
+<script src="prevod.js"></script>
+<script src="../../../izdanja/13-voronoj/model.js"></script>
+<script src="../../../zajednicko/okvir.js"></script>
+<script>RastOkvir.pokreni(RastModel);</script>
+<script src="../spisak.js"></script>
+<script src="../../../jezici.js"></script>
+<script src="../../../sajt/sajt.js"></script>
+</body>
+</html>

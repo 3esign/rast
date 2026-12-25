@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en" data-koren="../../../" data-strana="izdanja/08-spirala-skoljke/index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shell spiral: growth without change of shape · Rast</title>
+<link rel="stylesheet" href="../../../zajednicko/stil.css">
+<link rel="alternate" hreflang="sr-Latn" href="../../../izdanja/08-spirala-skoljke/index.html">
+<link rel="alternate" hreflang="en" href="../../../en/izdanja/08-spirala-skoljke/index.html">
+<link rel="stylesheet" href="../../../sajt/sajt.css">
+</head>
+<body>
+<header class="glava"><a href="../../index.html">Rast · atlas of living forms</a><span>Edition 08 · Shapes</span></header>
+<main class="izdanje">
+<h1>Shell spiral: growth without change of shape</h1>
+<p class="uvod">Before you is a side view of a limpet with five whorls: cross-section circles line up from apex to opening, and the outer outline surrounds them. Move W, D, T and number of whorls, or switch the view to top-down along the axis.</p>
+<div class="radni">
+<div class="pano">
+<section id="prikaz" aria-label="Model display"></section>
+<section id="kontrole" aria-label="Model parameters"></section>
+</div>
+<div class="tekst">
+<section id="objasnjenje">
+<h2>How the model works</h2>
+<p>A snail shell grows, but its shape stays the same: an adult shell is an enlarged copy of a young one. <a data-vidi="raup1962" href="#izvori">Raup (1962)</a> used a computer to draw snail shell shapes from a small number of geometric parameters.</p>
+<p>The model starts from a growing circle. The circle rotates around the axis and moves along it, while its radius is multiplied by W for each full turn. That is why each whorl is W times larger than the previous one, and an enlarged shell has the same shape as a smaller one. This is self-similarity.</p>
+<p>Parameter W determines how many times a whorl grows per turn. When you increase it, the opening widens faster and the spiral coils less tightly. Parameter D is the ratio of the distance of the inner and outer edge of the circle from the axis. When you increase it, the circle moves away from the axis relative to its size, so adjacent whorls overlap less; when D = 0, the inner edge touches the axis. Parameter T determines the shift along the axis. When you increase it, the shell becomes taller.</p>
+<p>In a flat shell, whorls lie on top of each other when W·D is less than 1. Then the outer edge of the smaller whorl passes the inner edge of the larger one, so the cross-section circles overlap. When W·D is greater than 1, a gap remains between whorls. The same model gives both flat and tall shells: for T = 0 the circle does not move along the axis and the shell is flat, while for T greater than zero it climbs and the shell is tall.</p>
+<p class="formula"><i>ρ</i>(<i>θ</i>) = <i>r</i><sub>0</sub>·<i>W</i><sup><i>θ</i>/2π</sup>, &nbsp; <i>R</i>(<i>θ</i>) = <i>ρ</i>(<i>θ</i>)·(1 + <i>D</i>)/(1 − <i>D</i>), &nbsp; <i>y</i> = <i>T</i>·<i>R</i>(<i>θ</i>)</p>
+</section>
+<section id="provera">
+<h2>What is verified</h2>
+<p>The computer verifies these claims against the model core at every atlas change:</p>
+<ul>
+<li>Radius is <i>r</i><sub>0</sub> at angle 0, <i>W</i>·<i>r</i><sub>0</sub> after one whorl and <i>W</i><sup>2</sup>·<i>r</i><sub>0</sub> after two.</li>
+<li>Self-similarity: point after a full turn, <i>tacka</i>(<i>θ</i> + 2π, <i>φ</i>), is exactly <i>W</i> times <i>tacka</i>(<i>θ</i>, <i>φ</i>).</li>
+<li>Center is at distance <i>R</i> from the axis and at height <i>T</i>·<i>R</i>, and circle points are at distance <i>ρ</i> from the center, in the plane containing the axis; <i>D</i> is the ratio of inner and outer edge.</li>
+<li><i>T</i> = 0 gives a flat shell.</li>
+<li>Overlap agrees with measuring edges of adjacent whorls for a grid of values of <i>W</i> and <i>D</i>.</li>
+<li>Spiral angle agrees with numerically measured angle, and <i>W</i> = e<sup>2π</sup> gives 45°.</li>
+</ul>
+</section>
+<section id="granice">
+<h2>Model limits</h2>
+<p class="oznaka">Model, not organism.</p>
+<p>Circle is a simplified cross-section, and the actual shell cross-section has its own shape. This model does not calculate it. Parameters W, D and T are constant in this model throughout the entire growth. The model describes geometry, not how the animal actually secretes the shell. Exact formulas and notation W, D and T are a choice of this display.</p>
+</section>
+<section id="izvori">
+<h2>Sources</h2>
+<ol>
+<li data-izvor="raup1962">Raup, D. M. (1962). Computer as Aid in Describing Form in Gastropod Shells. <i>Science 138(3537): 150–152</i>. <a href="https://doi.org/10.1126/science.138.3537.150">doi:10.1126/science.138.3537.150</a></li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<footer class="podnozje"><span>Rast · atlas of living forms</span><span>Simulation is a hypothesis, not an organism.</span></footer>
+<script src="../../t.js"></script>
+<script src="prevod.js"></script>
+<script src="../../../izdanja/08-spirala-skoljke/model.js"></script>
+<script src="../../../zajednicko/okvir.js"></script>
+<script>RastOkvir.pokreni(RastModel);</script>
+<script src="../spisak.js"></script>
+<script src="../../../jezici.js"></script>
+<script src="../../../sajt/sajt.js"></script>
+</body>
+</html>

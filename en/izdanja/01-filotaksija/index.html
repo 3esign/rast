@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en" data-koren="../../../" data-strana="izdanja/01-filotaksija/index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phyllotaxis: sunflower head · Growth</title>
+<link rel="stylesheet" href="../../../zajednicko/stil.css">
+<link rel="alternate" hreflang="sr-Latn" href="../../../izdanja/01-filotaksija/index.html">
+<link rel="alternate" hreflang="en" href="../../../en/izdanja/01-filotaksija/index.html">
+<link rel="stylesheet" href="../../../sajt/sajt.css">
+</head>
+<body>
+<header class="glava"><a href="../../index.html">Growth · atlas of living forms</a><span>Edition 01 · Plants</span></header>
+<main class="izdanje">
+<h1>Phyllotaxis: sunflower head</h1>
+<p class="uvod">One rule about angle and one about distance are enough for a sunflower head to emerge from points. Shift the angle by one fifth of a degree and the spirals fall apart.</p>
+<div class="radni">
+<div class="pano">
+<section id="prikaz" aria-label="Model display"></section>
+<section id="kontrole" aria-label="Model parameters"></section>
+</div>
+<div class="tekst">
+<section id="objasnjenje">
+<h2>How the model works</h2>
+<p>Phyllotaxis is the arrangement of leaves, flowers, or seeds around the growth axis. In a sunflower head, hundreds of tiny flowers, from which seeds develop, stand so that each is rotated relative to the previous one by approximately the same angle.</p>
+<p><a data-vidi="vogel1979" href="#izvori">Vogel (1979)</a> showed that such a head can be drawn with only two rules. If we count seeds from the center, the <i>k</i>-th seed stands at angle <i>k</i>·α, at distance <i>c</i>·√<i>k</i> from the center:</p>
+<p class="formula">θ<sub><i>k</i></sub> = <i>k</i> · α &nbsp;&nbsp;&nbsp; <i>r</i><sub><i>k</i></sub> = <i>c</i> · √<i>k</i></p>
+<p>The square root is not decoration. Because of it, in a circle of radius <i>R</i> a number of seeds proportional to <i>R</i>² fits, so every seed gets equal area, whether near the center or at the edge.</p>
+<p>Everything else is determined by angle α. When α is the golden angle, 360°·(1 − 1/φ) ≈ 137,508°, where φ = (1 + √5)/2 is the golden ratio, seeds are evenly distributed, and around them two families of spirals winding in opposite directions connect. Turn on the display “Seeds and spirals”: each seed is connected to its nearest neighbor, and color shows by how many positions their serial numbers differ. At the golden angle these differences are Fibonacci numbers (… 13, 21, 34, 55 …), and these are precisely the spiral numbers that can be counted in the head.</p>
+<p>Shift the angle to 137,3° and gaps open between spirals. Choose an angle that is a rational part of a full circle, for example 5/13, and seeds line up in 13 straight rays with empty fields between. The golden ratio is the number hardest to express approximately by fractions, so at the golden angle no arrangement into rays occurs for any number of seeds.</p>
+<p>Why would a plant hit exactly that angle? <a data-vidi="douady1992" href="#izvori">Douady and Couder (1992)</a> obtained the same patterns outside the plant, in a laboratory dish and in computer simulation. Elements there arise one by one and repel each other, and which arrangement will settle depends on one parameter, which describes the rhythm of new element formation, and on initial conditions. The golden angle in that dish is not given; it arises from the dynamics.</p>
+</section>
+<section id="provera">
+<h2>What is verified</h2>
+<p>The computer verifies these claims against the model core at every atlas change:</p>
+<ul>
+<li>The golden angle in the core equals 360°·(1 − 1/φ), with accuracy of nine decimal places.</li>
+<li>For 600 seeds, the <i>k</i>-th seed is at distance <i>c</i>·√<i>k</i> and at angle <i>k</i>·α.</li>
+<li>In a circle of radius <i>R</i> (for <i>c</i> = 1) there are exactly <i>R</i>² seeds, for <i>R</i> = 5, 10 and 20.</li>
+<li>At the golden angle, for every seed from 151 to 450, the serial number of the nearest neighbor differs by a Fibonacci number: 178 times by 34 and 122 times by 55.</li>
+<li>An angle of 90° gives four rays, and angle 360° − α gives the mirror image.</li>
+<li>The smallest spacing among seeds from 151 to 600 is larger at the golden angle (1.68 for <i>c</i> = 1) than half a degree below (1.02) or above it (1.27).</li>
+</ul>
+</section>
+<section id="granice">
+<h2>Model limits</h2>
+<p class="oznaka">Model, not organism.</p>
+<p>This is a geometric description of a finished arrangement, not an explanation of how it arises. The model contains no tissue, hormones, or growth, and its angle is set from outside. All seeds are identical and perfectly placed, which is not the case in nature.</p>
+<p>In a citizen science project <a data-vidi="swinton2016" href="#izvori">Swinton and colleagues (2016)</a> collected data on 657 sunflowers. In the most reliable part of those data, of 768 spiral numbers 565 were Fibonacci numbers, and another 67 had a related Fibonacci structure; the rest did not. The model therefore does not claim that every head is Fibonacci, nor that the plant “calculates” the golden ratio.</p>
+</section>
+<section id="izvori">
+<h2>Sources</h2>
+<ol>
+<li data-izvor="vogel1979">Vogel, H. (1979). A better way to construct the sunflower head. <i>Mathematical Biosciences</i> 44(3–4): 179–189. <a href="https://doi.org/10.1016/0025-5564(79)90080-4">doi:10.1016/0025-5564(79)90080-4</a></li>
+<li data-izvor="douady1992">Douady, S., Couder, Y. (1992). Phyllotaxis as a physical self-organized growth process. <i>Physical Review Letters</i> 68(13): 2098–2101. <a href="https://doi.org/10.1103/PhysRevLett.68.2098">doi:10.1103/PhysRevLett.68.2098</a></li>
+<li data-izvor="swinton2016">Swinton, J., Ochu, E. i sar. (2016). Novel Fibonacci and non-Fibonacci structure in the sunflower: results of a citizen science experiment. <i>Royal Society Open Science</i> 3(5): 160091. <a href="https://doi.org/10.1098/rsos.160091">doi:10.1098/rsos.160091</a></li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<footer class="podnozje"><span>Rast · atlas of living forms</span><span>Simulation is a hypothesis, not an organism.</span></footer>
+<script src="../../t.js"></script>
+<script src="prevod.js"></script>
+<script src="../../../izdanja/01-filotaksija/model.js"></script>
+<script src="../../../zajednicko/okvir.js"></script>
+<script>RastOkvir.pokreni(RastModel);</script>
+<script src="../spisak.js"></script>
+<script src="../../../jezici.js"></script>
+<script src="../../../sajt/sajt.js"></script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="sr-Latn" data-koren="../../" data-strana="izdanja/21-preobrazaji-oblika/index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preobražaji oblika: kad se krivi mreža, krivi se i oblik · Rast</title>
+<link rel="stylesheet" href="../../zajednicko/stil.css">
+<link rel="stylesheet" href="../../sajt/sajt.css">
+</head>
+<body>
+<header class="glava"><a href="../../index.html">Rast · atlas živih oblika</a><span>Izdanje 21 · Oblici</span></header>
+<main class="izdanje">
+<h1>Preobražaji oblika: kad se krivi mreža, krivi se i oblik</h1>
+<p class="uvod">Vidiš pravougaonu mrežu i obris, tanko iscrtane, i preko njih istu mrežu i isti obris posle kvadratnog preobražaja jačine 0,6: vodoravne linije su se savile, a obris se iskrivio. Izaberi vrstu preobražaja, pomeri jačinu i gustinu mreže ili prikaži samo preobraženi oblik.</p>
+<div class="radni">
+<div class="pano">
+<section id="prikaz" aria-label="Prikaz modela"></section>
+<section id="kontrole" aria-label="Parametri modela"></section>
+</div>
+<div class="tekst">
+<section id="objasnjenje">
+<h2>Kako model radi</h2>
+<p>Obris jedne vrste i obris srodne vrste povezuje preobražaj cele ravni. <a data-vidi="thompson1917" href="#izvori">Thompson (1917)</a> je uveo poređenje oblika srodnih vrsta preobražajem mreže koordinata. U ovom modelu mreža i obris prolaze kroz istu funkciju: svaka tačka (<i>x</i>, <i>y</i>) ide u <i>T</i>(<i>x</i>, <i>y</i>), pa se mreža i obris pomeraju zajedno. Ako se mreža krivi, krivi se i oblik.</p>
+<p>Smicanje i istezanje su afini preobražaji. Smicanje sabira 2·<i>t</i>·<i>y</i> na <i>x</i>, a istezanje množi <i>x</i> sa 1 + <i>t</i> i deli <i>y</i> sa 1 + <i>t</i>. Afini preobražaj preslikava pravu liniju u pravu liniju, pa linije mreže ostaju prave: smicanje ih iskosi, a istezanje izduži polja. Kvadratni i polarni su nelinearni. Kvadratni ostavlja <i>x</i> nepromenjenim i dodaje 0,25·<i>t</i>·<i>x</i><sup>2</sup> na <i>y</i>, pa uspravne linije ostaju uspravne, a vodoravne se savijaju u parabole. Polarni zakreće svaku tačku oko koordinatnog početka za ugao 0,5·<i>t</i>·<i>r</i>, gde je <i>r</i> njeno rastojanje od početka: tačke dalje od početka zakreću se više, pa se mreža uvija.</p>
+<p>Jačina <i>t</i> = 0 je identitet: mreža i obris se ne pomeraju. Sa rastom <i>t</i> raste odstupanje od polaznog oblika. Vrsta preobražaja određuje da li mreža ostaje prava ili se krivi. Gustina menja samo broj polja mreže, ne i oblik.</p>
+<p>Sva četiri preobražaja čuvaju površinu. Smicanje i istezanje imaju determinantu 1: 1·1 i (1 + <i>t</i>)/(1 + <i>t</i>). Kod kvadratnog preobražaja pomeraj zavisi samo od <i>x</i>, pa se svaka uspravna linija samo pomera po visini. Traka između dve takve linije zadržava širinu, a time i površinu. Polarni preobražaj je zakretanje, a zakretanje čuva rastojanje od početka, pa i površinu. Zato očitavanje pokazuje istu površinu pre i posle, a menja se odnos širine i visine.</p>
+<p>Obrnut preobražaj, inverz, vraća polazni oblik. Smicanje oduzima 2·<i>t</i>·<i>y</i>, istezanje deli <i>x</i> sa 1 + <i>t</i> i množi <i>y</i> sa 1 + <i>t</i>, a kvadratni oduzima 0,25·<i>t</i>·<i>x</i><sup>2</sup>. Polarni zakreće za −0,5·<i>t</i>·<i>r</i>: rastojanje <i>r</i> je isto pre i posle preobražaja, pa je ugao tačno suprotan. Kada se inverz primeni na preobraženi obris, dobija se polazni obris.</p>
+<p class="formula">Obris: θ = 2π·<i>k</i>/<i>n</i>, <i>x</i> = 1,5·(cos θ − sin<sup>2</sup>θ/√2), <i>y</i> = 1,5·cos θ·sin θ, <i>k</i> = 0 … <i>n</i> − 1.</p>
+</section>
+<section id="provera">
+<h2>Šta je provereno</h2>
+<p>Ove tvrdnje računar proverava nad jezgrom modela pri svakoj izmeni atlasa:</p>
+<ul>
+<li>Obris sa 8 tačaka: tačke <i>k</i> = 0, 1, 2 i 4 su (1,5; 0), (0,5303; 0,75), (−1,0607; 0) i (−1,5; 0).</li>
+<li>Površina obrisa sa 720 tačaka je 2,25·π·√2/4 = 2,4991, relativno 2e-4.</li>
+<li>Smicanje sa <i>t</i> = 0,5 prevodi (1, 1) u (2, 1), a sa <i>t</i> = 0,25 prevodi (2, −3) u (0,5; −3). Istezanje sa <i>t</i> = 1 prevodi (2, 3) u (4; 1,5).</li>
+<li>Inverz i preobražaj se međusobno poništavaju za sve četiri vrste, pri <i>t</i> = 0,3 i <i>t</i> = 1, u tačnosti 1e-12.</li>
+<li>Sva četiri preobražaja čuvaju površinu: površina preobraženog obrisa sa <i>n</i> = 720 i <i>t</i> = 1 jednaka je površini polaznog obrisa, relativno 1e-9, a za polarni 5e-4.</li>
+<li>Mreža sa <i>t</i> = 0 ima <i>nx</i> + 1 = 6 uspravnih i <i>ny</i> + 1 = 4 vodoravne linije po 8 tačaka. Kvadratni preobražaj ostavlja uspravne linije uspravnim, a vodoravne savija za više od 0,05. Polarni krivi bar jednu liniju za više od 0,2.</li>
+</ul>
+</section>
+<section id="granice">
+<h2>Granice modela</h2>
+<p class="oznaka">Model, ne organizam.</p>
+<p>Obris je izmišljena kriva zadata formulom, a ne crtež stvarne vrste. Preobražaji su četiri jednostavne formule sa zadatim koeficijentima i nisu prilagođeni merenju. Model ne procenjuje preobražaj iz dva stvarna oblika. Mreža je mala i pravilna, a stvarne vrste se razlikuju i po delovima koje jedan glatki preobražaj ne objašnjava.</p>
+</section>
+<section id="izvori">
+<h2>Izvori</h2>
+<ol>
+<li data-izvor="thompson1917">Thompson, D. W. (1917). On growth and form. <i>Cambridge University Press, Cambridge</i>. <a href="https://doi.org/10.5962/bhl.title.11332">doi:10.5962/bhl.title.11332</a></li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<footer class="podnozje"><span>Rast · atlas živih oblika</span><span>Simulacija je hipoteza, ne organizam.</span></footer>
+<script src="../../t.js"></script>
+<script src="model.js"></script>
+<script src="../../zajednicko/okvir.js"></script>
+<script>RastOkvir.pokreni(RastModel);</script>
+<script src="../spisak.js"></script>
+<script src="../../jezici.js"></script>
+<script src="../../sajt/sajt.js"></script>
+</body>
+</html>

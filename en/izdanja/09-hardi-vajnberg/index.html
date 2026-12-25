@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en" data-koren="../../../" data-strana="izdanja/09-hardi-vajnberg/index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hardy–Weinberg equilibrium: genes that are not lost · Rast</title>
+<link rel="stylesheet" href="../../../zajednicko/stil.css">
+<link rel="alternate" hreflang="sr-Latn" href="../../../izdanja/09-hardi-vajnberg/index.html">
+<link rel="alternate" hreflang="en" href="../../../en/izdanja/09-hardi-vajnberg/index.html">
+<link rel="stylesheet" href="../../../sajt/sajt.css">
+</head>
+<body>
+<header class="glava"><a href="../../index.html">Rast · atlas of living forms</a><span>Edition 09 · Code of life</span></header>
+<main class="izdanje">
+<h1>Hardy–Weinberg equilibrium: genes that are not lost</h1>
+<p class="uvod">Before you is the trajectory of allele A frequency through 100 generations: the curve starts at p₀ = 0.20 and rises toward the thin horizontal equilibrium line at 0.67, while the dashed line shows p without selection. Move initial p₀, the fitnesses of AA, Aa and aa, and the number of generations, or switch the view to de Finetti's triangle.</p>
+<div class="radni">
+<div class="pano">
+<section id="prikaz" aria-label="Model view"></section>
+<section id="kontrole" aria-label="Model parameters"></section>
+</div>
+<div class="tekst">
+<section id="objasnjenje">
+<h2>How the model works</h2>
+<p>The model tracks one gene with two alleles, A and a. <a data-vidi="hardy1908" href="#izvori">Hardy (1908)</a> showed that with random mating the genotype proportions <i>p</i>², 2<i>pq</i> and <i>q</i>² are maintained from generation to generation, so the dominant trait does not by itself suppress the recessive one.</p>
+<p>The frequency of allele A is <i>p</i> = (2·AA + Aa) / (2·(AA + Aa + aa)), and <i>q</i> = 1 − <i>p</i>. From these two values the model calculates the offspring: the proportion of AA is <i>p</i>², the proportion of Aa is 2<i>pq</i>, and the proportion of aa is <i>q</i>². When all three fitnesses are equal, from these proportions the next generation obtains the same proportions, so one generation is sufficient for equilibrium to be established. Dominance does not enter the calculation: <i>p</i> depends only on how many copies of allele A there are, not on how the trait is expressed.</p>
+<p>Fitness <i>w</i> says what proportion of offspring of each genotype survives to adulthood. When you change it, the offspring proportions are multiplied by <i>w</i> and normalized to sum 1, so <i>p</i> changes. If fitnesses are ordered AA ≥ Aa ≥ aa and are not all equal, the curve rises; if they are ordered aa ≥ Aa ≥ AA and are not all equal, the curve falls. When you set all three fitnesses to 1, the curve becomes a straight line at <i>p</i>₀ and overlaps the dashed line without selection. When you increase the number of generations, an image of the same width shows a longer flow, so the initial part of the curve shifts to the left.</p>
+<p>When heterozygote Aa is fitter than both homozygotes, allele A is at an advantage when rare, because then almost every allele A is in a heterozygote, and allele a is at an advantage when rare, because then almost every allele a is in a heterozygote. Therefore selection pushes <i>p</i> toward an internal equilibrium <i>p</i>* = (waa − wAa) / (wAA − 2·wAa + waa), where both alleles are maintained. On the image this is the thin horizontal line: if you start below it, the curve rises, and if you start above it, the curve falls. When the heterozygote is not the fittest, there is no horizontal line.</p>
+<p>In de Finetti's triangle every point is a population composition, and the vertices are the pure genotypes AA, Aa and aa. The parabola connects compositions in equilibrium. Points connected by a line show offspring composition before selection, from generation to generation. Therefore all lie on the parabola: without selection they stand at one point, and with selection they slide along the parabola toward equilibrium or toward one vertex.</p>
+<p class="formula"><i>p</i><sup>2</sup> + 2<i>pq</i> + <i>q</i><sup>2</sup> = 1, &nbsp; <i>p</i>′ = (<i>p</i><sup>2</sup>·<i>w</i><sub>AA</sub> + <i>pq</i>·<i>w</i><sub>Aa</sub>) / <i>w̄</i>, &nbsp; <i>w̄</i> = <i>p</i><sup>2</sup>·<i>w</i><sub>AA</sub> + 2<i>pq</i>·<i>w</i><sub>Aa</sub> + <i>q</i><sup>2</sup>·<i>w</i><sub>aa</sub></p>
+</section>
+<section id="provera">
+<h2>What is verified</h2>
+<p>The computer verifies these claims against the model core at every atlas change:</p>
+<ul>
+<li><i>genotypes</i> gives proportions by formula, and (2<i>pq</i>)² = 4<i>p</i>²<i>q</i>².</li>
+<li><i>frequency</i> gives the same for proportions and for individual counts.</li>
+<li>From composition {AA: 0.5, Aa: 0, aa: 0.5} one generation gives 0.25 / 0.5 / 0.25 and stays there.</li>
+<li><i>generation</i> with selection and <i>flow</i> agree with an independent calculation (10⁻¹²).</li>
+<li>Under directional selection <i>w̄</i> does not decrease, and the favorable allele spreads.</li>
+<li>With heterozygote advantage (0.8 / 1 / 0.6) equilibrium is 2/3 and the flow tends toward it; for directional selection <i>equilibrium</i> is <i>null</i>.</li>
+<li><i>chiSquare</i> computes the sum by formula, and for perfect equilibrium 250 / 500 / 250 gives 0.</li>
+</ul>
+</section>
+<section id="granice">
+<h2>Model limits</h2>
+<p class="oznaka">Model, not organism.</p>
+<p>The model assumes an infinite population without chance, random mating, absence of mutations and migration, non-overlapping generations, and constant genotype fitnesses. Therefore it does not claim how allele frequencies will move in a real population and does not describe any specific species. Chi-square here is only a measure of deviation of observed numbers from expected ones: the model does not use tables and does not draw a conclusion about significance.</p>
+</section>
+<section id="izvori">
+<h2>Sources</h2>
+<ol>
+<li data-izvor="hardy1908">Hardy, G. H. (1908). Mendelian Proportions in a Mixed Population. <i>Science 28(706): 49–50</i>. <a href="https://doi.org/10.1126/science.28.706.49">doi:10.1126/science.28.706.49</a></li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<footer class="podnozje"><span>Rast · atlas of living forms</span><span>Simulation is a hypothesis, not an organism.</span></footer>
+<script src="../../t.js"></script>
+<script src="prevod.js"></script>
+<script src="../../../izdanja/09-hardi-vajnberg/model.js"></script>
+<script src="../../../zajednicko/okvir.js"></script>
+<script>RastOkvir.pokreni(RastModel);</script>
+<script src="../spisak.js"></script>
+<script src="../../../jezici.js"></script>
+<script src="../../../sajt/sajt.js"></script>
+</body>
+</html>

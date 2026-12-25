@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en" data-koren="../../../" data-strana="izdanja/10-genetski-drift/index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Genetic drift: case in a small population · Rast</title>
+<link rel="stylesheet" href="../../../zajednicko/stil.css">
+<link rel="alternate" hreflang="sr-Latn" href="../../../izdanja/10-genetski-drift/index.html">
+<link rel="alternate" hreflang="en" href="../../../en/izdanja/10-genetski-drift/index.html">
+<link rel="stylesheet" href="../../../sajt/sajt.css">
+</head>
+<body>
+<header class="glava"><a href="../../index.html">Rast · atlas of living forms</a><span>Edition 10 · Code of life</span></header>
+<main class="izdanje">
+<h1>Genetic drift: case in a small population</h1>
+<p class="uvod">Before you see eight thin paths of allele A frequency through 100 generations in a population of 20 gene copies. Each path is one series of random draws: some end at 0, some at 1. Behind them is a band p₀ ± σₜ, a dashed horizontal line at p₀, and a thick curve Hₜ/H₀. Move n, p₀, number of generations, number of paths, and seed, or switch the display to distribution over time.</p>
+<div class="radni">
+<div class="pano">
+<section id="prikaz" aria-label="Model display"></section>
+<section id="kontrole" aria-label="Model parameters"></section>
+</div>
+<div class="tekst">
+<section id="objasnjenje">
+<h2>How the model works</h2>
+<p>In the model there are <i>n</i> gene copies in the population. The next generation arises by drawing <i>n</i> copies with replacement from the previous one: if there were <i>i</i> copies of allele A in the previous one, each draw gives A with probability <i>i</i>/<i>n</i>, so the number <i>j</i> in the next generation has a binomial distribution. <a data-vidi="wright1931" href="#izvori">Wright (1931)</a> analyzed how random gene sampling in a small population changes their frequency and over time reduces diversity.</p>
+<p>Frequency changes even without selection because each generation is a finite sample: the drawn number of copies is almost never exactly <i>i</i>, but <i>i</i> plus or minus a few. These deviations do not cancel out on their own, because the next generation starts from a new number. That is why expected frequency remains p₀, drift has no direction, but an individual path still wanders and eventually reaches 0 or 1, where there are no more draws that could return it. When you decrease n, paths reach the edges faster, and the band p₀ ± σₜ spreads faster.</p>
+<p>Diversity decreases because random wandering separates paths: the longer they last, the greater the probability that allele A is lost or fixed, and in both cases only one allele remains in the population. That is why expected heterozygosity decreases according to the law Hₜ/H₀ = (1 − 1/n)ᵗ, and half-life of decrease is ln 2 / −ln(1 − 1/n). In a smaller population each generation is a smaller sample, so deviation is greater and diversity is lost faster: curve Hₜ/H₀ in the image falls steeper when you decrease n.</p>
+<p>Probability of fixation of allele A equal to initial frequency means that chance itself is fair toward the allele: an allele that is rare at the beginning has as much chance to remain alone at the end as its share at the beginning. In the distribution display you see how probability bars over time gather at the edges, and fewer remain in the middle.</p>
+<p class="formula"><i>j</i> ~ Bin(<i>n</i>, <i>i</i>/<i>n</i>): &nbsp; P(<i>j</i> | <i>i</i>) = C(<i>n</i>, <i>j</i>) · (<i>i</i>/<i>n</i>)<sup><i>j</i></sup> · (1 − <i>i</i>/<i>n</i>)<sup><i>n</i>−<i>j</i></sup>; &nbsp; H<sub><i>t</i></sub>/H<sub>0</sub> = (1 − 1/<i>n</i>)<sup><i>t</i></sup></p>
+</section>
+<section id="provera">
+<h2>What is verified</h2>
+<p>The computer verifies these claims against the model core at every atlas change:</p>
+<ul>
+<li>Every row <code>prelaz(10)</code> is Bin(10, <i>i</i>/10) and sums to 1; 0 and <i>n</i> are absorbing states.</li>
+<li><code>raspodela</code> agrees with independent multiplication (10⁻¹²).</li>
+<li>Expected frequency does not change: drift has no direction.</li>
+<li>Expected heterozygosity decreases exactly as H₀·(1 − 1/<i>n</i>)ᵗ.</li>
+<li>After enough generations the allele is fixed with probability equal to initial frequency; in generation 0 both probabilities are 0.</li>
+<li><code>putanja</code> exactly matches independent calculation with the same generator, and after loss or fixation there is no return.</li>
+</ul>
+</section>
+<section id="granice">
+<h2>Model limits</h2>
+<p class="oznaka">Model, not organism.</p>
+<p>Population is of constant size, generations do not overlap, and the model has no selection, mutation, or migration. <i>n</i> is the number of gene copies, not the number of individuals. Paths are an illustration of one random number generator, not a measurement. The model claims nothing about real populations, their size, history, or speed of change.</p>
+</section>
+<section id="izvori">
+<h2>Sources</h2>
+<ol>
+<li data-izvor="wright1931">Wright, S. (1931). Evolution in Mendelian Populations. <i>Genetics 16(2): 97–159</i>. <a href="https://doi.org/10.1093/genetics/16.2.97">doi:10.1093/genetics/16.2.97</a></li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<footer class="podnozje"><span>Rast · atlas of living forms</span><span>Simulation is a hypothesis, not an organism.</span></footer>
+<script src="../../t.js"></script>
+<script src="prevod.js"></script>
+<script src="../../../izdanja/10-genetski-drift/model.js"></script>
+<script src="../../../zajednicko/okvir.js"></script>
+<script>RastOkvir.pokreni(RastModel);</script>
+<script src="../spisak.js"></script>
+<script src="../../../jezici.js"></script>
+<script src="../../../sajt/sajt.js"></script>
+</body>
+</html>

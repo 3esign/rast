@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en" data-koren="../../../" data-strana="izdanja/14-sace/index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Honeycomb: shortest wall for the same area · Rast</title>
+<link rel="stylesheet" href="../../../zajednicko/stil.css">
+<link rel="alternate" hreflang="sr-Latn" href="../../../izdanja/14-sace/index.html">
+<link rel="alternate" hreflang="en" href="../../../en/izdanja/14-sace/index.html">
+<link rel="stylesheet" href="../../../sajt/sajt.css">
+</head>
+<body>
+<header class="glava"><a href="../../index.html">Rast · atlas of living forms</a><span>Edition 14 · Shapes</span></header>
+<main class="izdanje">
+<h1>Honeycomb: shortest wall for the same area</h1>
+<p class="uvod">You see three cell networks of area 1, side by side: triangles, squares and hexagons. Move k to change the tile size, or choose the view of one cell and its perimeter.</p>
+<div class="radni">
+<div class="pano">
+<section id="prikaz" aria-label="Model view"></section>
+<section id="kontrole" aria-label="Model parameters"></section>
+</div>
+<div class="tekst">
+<section id="objasnjenje">
+<h2>How the model works</h2>
+<p>All cells in this network have area 1. A regular n-gon of area A has side s = √(4·A·tg(π/n)/n) and perimeter n·s = 2·√(A·n·tg(π/n)). As n grows, n·tg(π/n) decreases toward π, so the perimeter of a cell of the same area decreases and stays above the circle perimeter 2·√(π·A). The circle has the shortest perimeter for a given area, but it does not tile the plane without gaps. <a data-vidi="hales2001" href="#izvori">Hales (2001)</a> proved that a hexagonal network divides the plane into cells of equal area with the smallest total perimeter. In the network, every inner wall is shared by two adjacent cells, so per cell falls half of its perimeter; wall per unit area is therefore perimeter/(2·A) = √(n·tg(π/n)/A). Only three regular networks tile the plane, because around every vertex a whole number of cells must fit, and this happens only for n = 3, 4 and 6. For A = 1 wall per area is ≈ 1.8612 for hexagon, 2 for square and ≈ 2.2795 for triangle: hexagon uses ≈ 0.9306 of the square wall and √(2/3) ≈ 0.8165 of the triangle wall. When you increase k, the tile has more cells, and the share of boundary walls counted in full decreases, so total wall per area approaches the limiting value. In the view of one cell you see triangle, square, hexagon and circle of area 1, and below each its perimeter unrolled into length; k does not change this view.</p>
+<p class="formula">s = √(4·<i>A</i>·tg(π/<i>n</i>)/<i>n</i>), and wall per unit area = √(<i>n</i>·tg(π/<i>n</i>)/<i>A</i>).</p>
+</section>
+<section id="provera">
+<h2>What is verified</h2>
+<p>The computer verifies these claims against the model core at every atlas change:</p>
+<ul>
+<li>For A = 2.5 triangle perimeter is √(12·√3·A), square 4·√A, and hexagon √(8·√3·A); square of area 9 has side 3, and hexagon of area 6·√3 side 2.</li>
+<li>Perimeter excess over circle of same area is ≈ 0.0501 for hexagon and ≈ 0.1284 for square (1e-12).</li>
+<li>Wall per unit area for A = 1 is 12^(1/4) ≈ 1.8612 for hexagon, 2 for square and ≈ 2.2795 for triangle; hexagon/square ratio is 12^(1/4)/2 ≈ 0.9306.</li>
+<li>For k × k tile number of walls is 3·k² + 2·k for triangles, 2·k·(k + 1) for squares and 3·k² + 4·k − 1 for hexagons, and total length is number of walls · s (1e-9).</li>
+</ul>
+</section>
+<section id="granice">
+<h2>Model limits</h2>
+<p class="oznaka">Model, not organism.</p>
+<p>Hales' theorem applies to every division of the plane into cells of equal area, and this model compares only three regular networks: triangles, squares and hexagons. Circle does not tile the plane, so its perimeter is only a lower bound of cell perimeter, not a network. Boundary walls of the tile are counted in full, so wall per area in a small tile is greater than the limiting value. Model does not claim how cells arise or why nature chooses them.</p>
+</section>
+<section id="izvori">
+<h2>Sources</h2>
+<ol>
+<li data-izvor="hales2001">Hales, T. C. (2001). The Honeycomb Conjecture. <i>Discrete & Computational Geometry 25(1): 1–22</i>. <a href="https://doi.org/10.1007/s004540010071">doi:10.1007/s004540010071</a></li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<footer class="podnozje"><span>Rast · atlas of living forms</span><span>Simulation is hypothesis, not organism.</span></footer>
+<script src="../../t.js"></script>
+<script src="prevod.js"></script>
+<script src="../../../izdanja/14-sace/model.js"></script>
+<script src="../../../zajednicko/okvir.js"></script>
+<script>RastOkvir.pokreni(RastModel);</script>
+<script src="../spisak.js"></script>
+<script src="../../../jezici.js"></script>
+<script src="../../../sajt/sajt.js"></script>
+</body>
+</html>

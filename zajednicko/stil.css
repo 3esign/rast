@@ -1,0 +1,119 @@
+/* zajednicko/stil.css — ZAKLJUČAN izgled atlasa Rast (pravila: STIL.md). Bez spoljnih fontova i slika. */
+:root {
+  --papir: #f6f3ec;
+  --mastilo: #1d2a24;
+  --list: #2f6b4f;
+  --oker: #b8862f;
+  --pepeo: #8a938c;
+  --podloga: #efeadf;
+  --tekst: #1d2a24;
+  --tih: #5c665f;
+  --linija: #d8d1c0;
+  --naglasak: #2f6b4f;
+  --citanje: Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif;
+  --alat: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --podloga: #141a17; --tekst: #e8e4d9; --tih: #a3aca4; --linija: #2e3833; --naglasak: #8fc3a2; }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--podloga); color: var(--tekst);
+  font: 17px/1.62 var(--citanje);
+}
+a { color: var(--naglasak); text-underline-offset: 0.18em; }
+a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--oker); outline-offset: 2px; }
+
+.glava, .podnozje {
+  display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; justify-content: space-between; align-items: baseline;
+  max-width: 76rem; margin: 0 auto; padding: 1rem 1.25rem;
+  font: 0.82rem/1.4 var(--alat); letter-spacing: 0.04em; color: var(--tih);
+}
+.glava a { color: inherit; text-decoration: none; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; }
+.glava a:hover { color: var(--naglasak); }
+.podnozje { border-top: 1px solid var(--linija); margin-top: 3rem; padding-bottom: 2.5rem; }
+
+main { max-width: 76rem; margin: 0 auto; padding: 0 1.25rem; }
+h1 {
+  font: 400 clamp(2rem, 5.2vw, 3.4rem)/1.08 var(--citanje); letter-spacing: -0.01em;
+  margin: 1.2rem 0 0.6rem; max-width: 18em; text-wrap: balance;
+}
+.uvod { font-size: 1.16rem; line-height: 1.5; color: var(--tih); max-width: 40em; margin: 0 0 2rem; text-wrap: pretty; }
+h2 {
+  font: 600 0.8rem/1.3 var(--alat); letter-spacing: 0.14em; text-transform: uppercase; color: var(--tih);
+  margin: 2.2rem 0 0.6rem; padding-top: 0.9rem; border-top: 1px solid var(--linija);
+}
+p, li { max-width: 38em; text-wrap: pretty; }
+p { margin: 0 0 0.9rem; }
+ul, ol { padding-left: 1.2rem; margin: 0 0 1rem; }
+li { margin-bottom: 0.35rem; }
+i, em { font-style: italic; }
+.formula {
+  font-size: 1.08rem; text-align: center; margin: 1.1rem 0; padding: 0.7rem 0.5rem;
+  border-block: 1px solid var(--linija); max-width: 38em; overflow-x: auto; white-space: nowrap;
+}
+sup, sub { font-size: 0.72em; line-height: 0; }
+
+.izdanje .radni { display: grid; gap: 1.5rem 3rem; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 62rem) and (min-height: 56rem) {
+  .izdanje .pano { position: sticky; top: 1rem; }
+}
+@media (min-width: 62rem) {
+  .izdanje .radni { grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); align-items: start; }
+  .izdanje .slika svg { max-height: min(48vh, 36rem); }
+  .izdanje .tekst > section:first-child h2 { margin-top: 0; }
+}
+
+.list { margin: 0; background: var(--papir); color: var(--mastilo); border: 1px solid var(--linija); border-radius: 4px; overflow: hidden; }
+.slika { display: grid; place-items: center; padding: 0.75rem; min-height: 12rem; font: 0.9rem/1.4 var(--alat); }
+.slika svg { display: block; width: 100%; height: auto; max-height: min(70vh, 40rem); }
+.ocitavanja { display: flex; flex-wrap: wrap; gap: 0.5rem 1.6rem; margin: 0; padding: 0.7rem 0.9rem; border-top: 1px solid #d8d1c0; font: 0.82rem/1.35 var(--alat); }
+.ocitavanja:empty { display: none; }
+.ocitavanja dt { color: #5c665f; }
+.ocitavanja dd { margin: 0; font-variant-numeric: tabular-nums; font-weight: 600; }
+
+#kontrole { margin-top: 1rem; font: 0.9rem/1.3 var(--alat); }
+.kontrola { display: grid; grid-template-columns: 1fr auto auto; gap: 0.15rem 0.4rem; align-items: baseline; margin-bottom: 0.85rem; }
+.kontrola input[type="range"] { grid-column: 1 / -1; width: 100%; margin: 0.15rem 0 0; accent-color: var(--naglasak); min-height: 1.75rem; }
+.kontrola output { font-variant-numeric: tabular-nums; font-weight: 600; }
+.kontrola .jedinica { color: var(--tih); }
+.kontrola.izborna { grid-template-columns: 1fr auto; align-items: center; }
+select, button {
+  font: inherit; color: var(--tekst); background: transparent; border: 1px solid var(--linija);
+  border-radius: 3px; padding: 0.5rem 0.8rem; min-height: 2.6rem; cursor: pointer;
+}
+select { background: var(--podloga); }
+button:hover, select:hover { border-color: var(--naglasak); }
+button.glavno { background: var(--naglasak); border-color: var(--naglasak); color: var(--podloga); font-weight: 600; }
+.dugmad { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.4rem; }
+.dugmad .glavno { margin-left: auto; }
+
+.oznaka { font: 600 0.8rem/1.3 var(--alat); letter-spacing: 0.1em; text-transform: uppercase; color: var(--oker); margin-bottom: 0.5rem; }
+#izvori ol { font-size: 0.92rem; line-height: 1.5; }
+#izvori li { overflow-wrap: anywhere; }
+a[data-vidi] { text-decoration: none; border-bottom: 1px dotted currentColor; }
+
+/* naslovna strana */
+.atlas h1 { max-width: 14em; }
+.atlas #brojac { font: 0.82rem/1.4 var(--alat); letter-spacing: 0.04em; color: var(--tih); }
+.kartice { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fill, minmax(15.5rem, 1fr)); }
+.kartice li { max-width: none; margin: 0; }
+.kartica {
+  display: grid; gap: 0.25rem; height: 100%; padding: 0.9rem 1rem 1rem; border: 1px solid var(--linija); border-radius: 4px;
+  text-decoration: none; color: var(--tekst); background: transparent;
+}
+a.kartica:hover { border-color: var(--naglasak); }
+.kartica .rb { font: 600 0.75rem/1 var(--alat); letter-spacing: 0.12em; color: var(--naglasak); }
+.kartica strong { font: 400 1.18rem/1.25 var(--citanje); }
+.kartica .sazetak { font: 0.84rem/1.4 var(--alat); color: var(--tih); }
+.kartica.ceka { border-style: dashed; color: var(--tih); }
+.kartica.ceka .rb { color: var(--tih); }
+
+@media (prefers-reduced-motion: no-preference) {
+  a.kartica, button, select { transition: border-color 0.15s ease; }
+}
+@media print {
+  .glava, .podnozje, #kontrole { display: none; }
+  body { background: #fff; color: #000; }
+}

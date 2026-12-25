@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en" data-koren="../../../" data-strana="izdanja/19-nervatura-lista/index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leaf venation: veins seeking hormone · Rast</title>
+<link rel="stylesheet" href="../../../zajednicko/stil.css">
+<link rel="alternate" hreflang="sr-Latn" href="../../../izdanja/19-nervatura-lista/index.html">
+<link rel="alternate" hreflang="en" href="../../../en/izdanja/19-nervatura-lista/index.html">
+<link rel="stylesheet" href="../../../sajt/sajt.css">
+</head>
+<body>
+<header class="glava"><a href="../../index.html">Rast · atlas of living forms</a><span>Edition 19 · Plants</span></header>
+<main class="izdanje">
+<h1>Leaf venation: veins seeking hormone</h1>
+<p class="uvod">A leaf is an ellipse, with auxin sources inside it. Veins grow from the leaf base toward the sources, so the network branches, and in closed venation it joins into loops. Move the number of sources, the disappearance ring, the maximum number of steps, the seed, and the venation type.</p>
+<div class="radni">
+<div class="pano">
+<section id="prikaz" aria-label="Model display"></section>
+<section id="kontrole" aria-label="Model parameters"></section>
+</div>
+<div class="tekst">
+<section id="objasnjenje">
+<h2>How the model works</h2>
+<p>A leaf is an ellipse x²/a² + y²/b² ≤ 1, and the vein root is its base. Points are given in the leaf — hormone sources (auxin). Each source attracts veins: the node closest to it grows toward it by step D, and a source disappears when a vein comes closer than dk to it. Thus veins seek the hormone, and the network forms without a preassigned plan. <a data-vidi="runions2005" href="#izvori">Runions and colleagues (2005)</a> introduced an algorithm in which auxin sources attract the nearest vein tips, so the vein network branches and closes into loops as the leaf grows.</p>
+<p>In open venation, a source attracts only the nearest node, so the network only branches. In closed venation it attracts several nodes — these are relative neighbors: a node i is a neighbor of a source if no other node j is simultaneously closer to the source and closer to node i. Therefore one source can pull two or three tips at once. When such a source disappears, new nodes that its neighbors produced in that step join with additional veins — these are red cross-links that close loops.</p>
+<p>A node does not grow in two cases. If several sources pull it in different directions, so the attractions cancel out (the sum of unit vectors has length less than 0.2), the node rests. If the new position would fall closer than D/2 to some old node, the position is occupied and the node does not grow. Both rules protect the network from overlapping.</p>
+<p>Parameter dk determines the disappearance ring: larger dk means a source disappears earlier, so there are fewer nodes and tips. Total vein length on average decreases, but with closed venation an individual network can also be longer. More sources give a denser network. Vein thickness follows the number of nodes it carries (the root carries all), and this is counting in the model, not measuring hormone flow.</p>
+<p class="formula">New position: <i>v</i>′ = <i>v</i> + <i>D</i>·<i>z</i>/|<i>z</i>|, where <i>z</i> = Σ<sub><i>s</i> ∈ <i>A</i>(<i>v</i>)</sub> (<i>s</i> − <i>v</i>)/|<i>s</i> − <i>v</i>|, and a node grows only if |<i>z</i>| ≥ 0.2. Leaf: <i>x</i>²/<i>a</i>² + <i>y</i>²/<i>b</i>² ≤ 1.</p>
+</section>
+<section id="provera">
+<h2>What is verified</h2>
+<p>The computer verifies these claims against the model core at every atlas change:</p>
+<ul>
+<li>Source at (0, 5) and node (0, 0) give node (0, 1) in one step.</li>
+<li>Nodes (0, 0) and (2, 0) with source (1; 1.2): open venation gives one new node, closed venation two and loop [2, 3].</li>
+<li>Source (0, 5) gives a chain of 6 nodes in 5 steps, and maxKoraka 3 and 0 stop growth.</li>
+<li>For the manual example [5, 3, 1, 1, 1] the trace agrees with the calculation through parents, and length is 12 with loop and 7 without it.</li>
+<li>At default values the network has 291 nodes, 59 loops, and length 33.13.</li>
+</ul>
+</section>
+<section id="granice">
+<h2>Model limits</h2>
+<p class="oznaka">Model, not organism.</p>
+<p>The leaf does not grow: the ellipse is the same from the start and all sources exist immediately, whereas the original algorithm adds sources in a growing leaf. Sources are random from one generator. The loop rule (relative neighbors and joining new nodes) is simplified and it is not claimed to be the same as in the original work. Equilibrium conditions (|z| &lt; 0.2) and occupancy (D/2) are rules of this model, not of the original. There is no hormone flow or carrier proteins, the shape is a flat ellipse, and the outcome depends on the seed.</p>
+</section>
+<section id="izvori">
+<h2>Sources</h2>
+<ol>
+<li data-izvor="runions2005">Runions, A., Fuhrer, M., Lane, B., Federl, P., Rolland-Lagan, A.-G., Prusinkiewicz, P. (2005). Modeling and visualization of leaf venation patterns. <i>ACM Transactions on Graphics 24(3): 702–711</i>. <a href="https://doi.org/10.1145/1073204.1073251">doi:10.1145/1073204.1073251</a></li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<footer class="podnozje"><span>Rast · atlas of living forms</span><span>Simulation is a hypothesis, not an organism.</span></footer>
+<script src="../../t.js"></script>
+<script src="prevod.js"></script>
+<script src="../../../izdanja/19-nervatura-lista/model.js"></script>
+<script src="../../../zajednicko/okvir.js"></script>
+<script>RastOkvir.pokreni(RastModel);</script>
+<script src="../spisak.js"></script>
+<script src="../../../jezici.js"></script>
+<script src="../../../sajt/sajt.js"></script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="sr-Latn" data-koren="../../" data-strana="izdanja/11-grej-skot/index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grej–Skotov model: pege koje se dele · Rast</title>
+<link rel="stylesheet" href="../../zajednicko/stil.css">
+<link rel="stylesheet" href="../../sajt/sajt.css">
+</head>
+<body>
+<header class="glava"><a href="../../index.html">Rast · atlas živih oblika</a><span>Izdanje 11 · Šare</span></header>
+<main class="izdanje">
+<h1>Grej–Skotov model: pege koje se dele</h1>
+<p class="uvod">Vidiš mrežu polja u kojoj se pet kvadrata semena razdvaja u pege. Pomeri dovod F, odvod k, veličinu mreže i broj koraka, ili prebaci prikaz na mapu F–k.</p>
+<div class="radni">
+<div class="pano">
+<section id="prikaz" aria-label="Prikaz modela"></section>
+<section id="kontrole" aria-label="Parametri modela"></section>
+</div>
+<div class="tekst">
+<section id="objasnjenje">
+<h2>Kako model radi</h2>
+<p>Na slici su dve supstance: <i>u</i> je hrana, a <i>v</i> autokatalizator. Reakcija <i>uv</i>² troši hranu i stvara autokatalizator, pa svako polje sa dovoljno <i>v</i> samo sebe pojačava. Dovod <i>F</i> vraća hranu ka 1, a odvod <i>k</i> odnosi autokatalizator. Hrana se širi dvostruko brže od autokatalizatora (<i>D<sub>u</sub></i> = 0,16, <i>D<sub>v</sub></i> = 0,08), pa se oba polja ne šire jednako.</p>
+<p><a data-vidi="gray1983" href="#izvori">Gray i Scott (1983)</a> uveli su autokatalitičku reakciju u protočnom reaktoru, sa dovodom i odvodom; to je kinetička osnova Grej–Skotovog sistema. Polje bez autokatalizatora, (1, 0), miruje uvek. U njemu su izvodi reakcija po <i>u</i> i po <i>v</i> dijagonalni, pa svaki talasni broj <i>q</i> ima stopu rasta max(−<i>F</i> − <i>D<sub>u</sub>q</i>², −(<i>F</i> + <i>k</i>) − <i>D<sub>v</sub>q</i>²), a to je manje od nule za svako <i>q</i>. Zato pege rastu iz semena, a ne iz šuma: bez semena polje ostaje prazno.</p>
+<p>Kriva <i>k</i> = √<i>F</i>/2 − <i>F</i> deli ravan <i>F</i>–<i>k</i>. Ispod nje uz (1, 0) postoje još dva stanja sa <i>uv</i> = <i>F</i> + <i>k</i>; gornje po <i>u</i> je sedlo, donje ima pozitivnu determinantu. Iznad krive ostaje samo (1, 0). Podrazumevana tačka je iznad krive: jednoliko stanje je tu samo (1, 0), a pege se ipak održavaju kao ograničene mrlje. Veći <i>k</i> brže odnosi autokatalizator: sa <i>k</i> = 0,060 dobijaju se pruge, sa podrazumevanim <i>k</i> = 0,065 pege koje se dele. Kad pomeriš <i>F</i> ili <i>k</i>, šara se menja; više koraka je duže trajanje, a veća mreža je veća površina: pege ostaju iste veličine, a staje ih više.</p>
+<p class="formula">∂<i>u</i>/∂<i>t</i> = <i>D<sub>u</sub></i>∇²<i>u</i> − <i>uv</i>² + <i>F</i>(1 − <i>u</i>), &nbsp; ∂<i>v</i>/∂<i>t</i> = <i>D<sub>v</sub></i>∇²<i>v</i> + <i>uv</i>² − (<i>F</i> + <i>k</i>)<i>v</i></p>
+</section>
+<section id="provera">
+<h2>Šta je provereno</h2>
+<p>Ove tvrdnje računar proverava nad jezgrom modela pri svakoj izmeni atlasa:</p>
+<ul>
+<li>U stanju (1, 0) je <i>rast</i>(<i>q</i>) = max(−<i>F</i> − <i>D<sub>u</sub>q</i>², −(<i>F</i> + <i>k</i>) − <i>D<sub>v</sub>q</i>²) &lt; 0 za svako <i>q</i>: trivijalno stanje je uvek stabilno.</li>
+<li>Za <i>F</i> = <i>k</i> = 1/16 oba netrivijalna stanja su (0,5; 0,25).</li>
+<li>Impuls <i>v</i> = 1 u polju 0 (<i>n</i> = 6, <i>h</i> = 2, <i>dt</i> = 0,5, <i>F</i> = 0,04, <i>k</i> = 0,06, <i>u</i> ≡ 1): u polju 0 je <i>u</i> = 0,5, <i>v</i> = 1,41; <i>v</i> = 0,01 u četiri susedna polja (i preko ivice), drugde 0.</li>
+<li>Za <i>F</i> = <i>k</i> = 0 zbir svih <i>u</i> + <i>v</i> je očuvan (10⁻¹¹).</li>
+</ul>
+</section>
+<section id="granice">
+<h2>Granice modela</h2>
+<p class="oznaka">Model, ne organizam.</p>
+<p>Ovo je hemijska igračka, a ne reaktor: račun ne opisuje nijedan stvarni sud. Šara zavisi od semena i od trajanja, pa ista dva parametra u drugom početku ili posle drugog broja koraka ne moraju dati istu sliku. Ispod krive <i>k</i> = √<i>F</i>/2 − <i>F</i> ishod zavisi od početka, jer polje može ostati prazno iako postoje netrivijalna stanja. Mreža je mala i ivice su periodične, pa se šara ponavlja bez ruba. Ojlerov korak sa <i>dt</i> = 1 je grub.</p>
+</section>
+<section id="izvori">
+<h2>Izvori</h2>
+<ol>
+<li data-izvor="gray1983">Gray, P., Scott, S. K. (1983). Autocatalytic reactions in the isothermal, continuous stirred tank reactor. <i>Chemical Engineering Science 38(1): 29–43</i>. <a href="https://doi.org/10.1016/0009-2509(83)80132-8">doi:10.1016/0009-2509(83)80132-8</a></li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<footer class="podnozje"><span>Rast · atlas živih oblika</span><span>Simulacija je hipoteza, ne organizam.</span></footer>
+<script src="../../t.js"></script>
+<script src="model.js"></script>
+<script src="../../zajednicko/okvir.js"></script>
+<script>RastOkvir.pokreni(RastModel);</script>
+<script src="../spisak.js"></script>
+<script src="../../jezici.js"></script>
+<script src="../../sajt/sajt.js"></script>
+</body>
+</html>

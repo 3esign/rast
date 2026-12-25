@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en" data-koren="../../../" data-strana="izdanja/12-sare-na-skoljkama/index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shells on shells: a record of growth over time · Rast</title>
+<link rel="stylesheet" href="../../../zajednicko/stil.css">
+<link rel="alternate" hreflang="sr-Latn" href="../../../izdanja/12-sare-na-skoljkama/index.html">
+<link rel="alternate" hreflang="en" href="../../../en/izdanja/12-sare-na-skoljkama/index.html">
+<link rel="stylesheet" href="../../../sajt/sajt.css">
+</head>
+<body>
+<header class="glava"><a href="../../index.html">Rast · atlas of living forms</a><span>Edition 12 · Shells</span></header>
+<main class="izdanje">
+<h1>Shells on shells: a record of growth over time</h1>
+<p class="uvod">Before you is a record of growth: each row is the edge of a shell at one moment, and time flows downward. Vertical stripes are shell patterns, horizontal bands are seasons. Move inhibitor diffusion, season, or ring size and watch how the image changes.</p>
+<div class="radni">
+<div class="pano">
+<section id="prikaz" aria-label="Model display"></section>
+<section id="kontrole" aria-label="Model parameters"></section>
+</div>
+<div class="tekst">
+<section id="objasnjenje">
+<h2>How the model works</h2>
+<p>The shell grows by adding material at its edge. The older part of the edge no longer changes, so the sequence of shell patterns on the shell preserves the sequence of events. <a data-vidi="meinhardt1987" href="#izvori">Meinhardt and Klingler (1987)</a> introduced an activator–inhibitor system on the growing edge of the shell, whose trace over time gives shell patterns, with triangles and stripes.</p>
+<p>The model here works on a ring of <i>m</i> cells. In each cell, activator <i>a</i> promotes both itself and inhibitor <i>h</i>, and inhibitor inhibits it. Both move through the ring, but inhibitor moves faster. One row of the image is the state of the ring at one moment, and the whole image is a record: time flows downward, so the top of the image is the beginning, and the bottom is the later edge.</p>
+<p>Inhibitor diffusion <i>Dh</i> is the main parameter. When <i>Dh</i> is much larger than activator diffusion, inhibitor from a cell that grew quickly reaches the neighbor and shuts it down, so vertical stripes remain in the ring. The threshold is the place where rast(<i>q</i>) crosses zero: below the threshold every disturbance dies out and the record is uniform, above the threshold stripes appear. Short waves are extinguished by activator diffusion, and a uniform disturbance dies out on its own, because rast(0) is less than zero. That is why the growth curve has a maximum between them, at wave number <i>q</i>max, and wavelength 2π/<i>q</i>max is the spacing between stripes. Larger <i>Dh</i> raises that maximum and shifts it toward smaller <i>q</i>, so stripes are sparser.</p>
+<p>Season changes activator decay over time. That is why horizontal bands appear in the record: in one part of the period activator disappears faster and the whole row is lighter, in another more slowly and the row is darker. The period determines the spacing of bands.</p>
+<p>Move <i>Dh</i> and watch how stripes appear and disappear. Turn on season and you will see bands. Increase ring size and stripes become more numerous, and with more rows the record becomes longer. In the growth curve display you see rast(<i>q</i>) for <i>q</i> from 0 to 3: the part above zero is highlighted, and the point of maximum growth is marked.</p>
+<p class="formula">∂<i>a</i>/∂<i>t</i> = <i>a</i>²/<i>h</i> − μ<sub>a</sub>·<i>a</i> + σ + <i>D</i><sub>a</sub>∇²<i>a</i> &nbsp;·&nbsp; ∂<i>h</i>/∂<i>t</i> = <i>a</i>² − μ<sub>h</sub>·<i>h</i> + <i>D</i><sub>h</sub>∇²<i>h</i></p>
+</section>
+<section id="provera">
+<h2>What is verified</h2>
+<p>The computer verifies these claims against the model core at every atlas change:</p>
+<ul>
+<li>Equilibrium and Jacobian match the formula to 10⁻¹², and Jacobian and numerical derivative to 10⁻⁶.</li>
+<li>For μa = 0.2, μh = 0.3, σ = 0.01 and Da = 0.1: Dh = 4 gives rast(0) &lt; 0 and rast(q) &gt; 0 for some q ≤ 3, and Dh = 0.5 gives rast(q) &lt; 0 for every q.</li>
+<li>Disturbance h + 0.4 in cell 0 (m = 7, dx = 2, dt = 0.5, Dh = 3): cells 1 and m − 1 get h* + 0.15, and all others except 0 remain in equilibrium.</li>
+<li>Linearization: amplitude 10⁻⁷, wave 2 on ring m = 16, dx = 1, dt = 0.1, Da = 0.1, Dh = 4; after 300 steps step matches the linear map to 10⁻¹⁰.</li>
+<li>The record matches an independent calculation for season 0 and 0.5: steps = 23 and every = 5 give 5 rows.</li>
+</ul>
+</section>
+<section id="granice">
+<h2>Model limits</h2>
+<p class="oznaka">Model, not organism.</p>
+<p>The model is a one-dimensional ring, not a whole shell. It is simpler than the source model and does not have its triangles. For Dh ≤ 1 spatial shell pattern is not visible: just above threshold growth is very slow, so season then makes only uniform bands. Shell pattern depends on initial disturbance. Similarity to shell pattern does not prove that the shell grows this way.</p>
+</section>
+<section id="izvori">
+<h2>Sources</h2>
+<ol>
+<li data-izvor="meinhardt1987">Meinhardt, H., Klingler, M. (1987). A model for pattern formation on the shells of molluscs. <i>Journal of Theoretical Biology 126(1): 63–89</i>. <a href="https://doi.org/10.1016/s0022-5193(87)80101-7">doi:10.1016/s0022-5193(87)80101-7</a></li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<footer class="podnozje"><span>Rast · atlas of living forms</span><span>Simulation is a hypothesis, not an organism.</span></footer>
+<script src="../../t.js"></script>
+<script src="prevod.js"></script>
+<script src="../../../izdanja/12-sare-na-skoljkama/model.js"></script>
+<script src="../../../zajednicko/okvir.js"></script>
+<script>RastOkvir.pokreni(RastModel);</script>
+<script src="../spisak.js"></script>
+<script src="../../../jezici.js"></script>
+<script src="../../../sajt/sajt.js"></script>
+</body>
+</html>

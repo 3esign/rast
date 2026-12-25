@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en" data-koren="../../../" data-strana="izdanja/15-jato/index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flock: order without a leader · Rast</title>
+<link rel="stylesheet" href="../../../zajednicko/stil.css">
+<link rel="alternate" hreflang="sr-Latn" href="../../../izdanja/15-jato/index.html">
+<link rel="alternate" hreflang="en" href="../../../en/izdanja/15-jato/index.html">
+<link rel="stylesheet" href="../../../sajt/sajt.css">
+</head>
+<body>
+<header class="glava"><a href="../../index.html">Rast · atlas of living forms</a><span>Edition 15 · Collectives</span></header>
+<main class="izdanje">
+<h1>Flock: order without a leader</h1>
+<p class="uvod">You see a flock of 60 individuals after 400 steps: green triangles pointing toward velocity, gray trails of the last 25 states, and a red centroid point. Move the viewing range or rule weights and watch how order builds without a leader.</p>
+<div class="radni">
+<div class="pano">
+<section id="prikaz" aria-label="Model display"></section>
+<section id="kontrole" aria-label="Model parameters"></section>
+</div>
+<div class="tekst">
+<section id="objasnjenje">
+<h2>How the model works</h2>
+<p>A flock looks as if someone is leading it, but the model has no leader. Each individual has a position and velocity in the plane and sees only neighbors at a distance smaller than r. <a data-vidi="reynolds1987" href="#izvori">Reynolds (1987)</a> introduced the flock model with three local rules per individual: separation, alignment, and cohesion. Separation repels the individual from neighbors closer than rs. Alignment pulls its velocity toward the average velocity of neighbors. Cohesion pulls its position toward the average position of neighbors. When an individual has no neighbors, alignment and cohesion give (0, 0).</p>
+<p>All bodies move simultaneously, from the old state, so the order of individuals does not change the outcome. The new velocity is the old one plus dt times the sum of the three rules with their weights. If the new velocity is greater than vmax, it is shortened to vmax. The new position is the old one plus dt times the new velocity. Order is measured as |Σv| divided by Σ|v|: 1 when all individuals move in the same direction, 0 when directions cancel out.</p>
+<p>With default values, order grows from about 0.1 to about 0.8. When you set wa to 0, order does not rise: individuals still separate and cohere, but they do not align. A larger r gives each individual more neighbors, so order initially grows faster, and with a small r individuals barely see each other. Final order, however, does not always grow with r: at r = 6 it is smaller after 400 steps than at r = 4. When you turn off cohesion (wc = 0), the flock disperses and final order remains significantly smaller. Seed and number of steps change the outcome, so each time you see a different flow, and final order is not the same either. In the “Order over time” display, the same simulation is drawn as a line: order after each step.</p>
+<p class="formula"><i>v</i>′ = <i>v</i> + <i>dt</i>·(<i>w</i><sub>s</sub>·separation + <i>w</i><sub>a</sub>·alignment + <i>w</i><sub>c</sub>·cohesion), &nbsp; |<i>v</i>′| ≤ <i>v</i><sub>max</sub>, &nbsp; <i>p</i>′ = <i>p</i> + <i>dt</i>·<i>v</i>′</p>
+</section>
+<section id="provera">
+<h2>What is verified</h2>
+<p>The computer verifies these claims against the model core at every atlas change:</p>
+<ul>
+<li>Manual arrangement of seven bodies (r = 2.5; rs = 2): separation gives (−2, −1), alignment (1.6; 2.4), cohesion (−0.1; −0.3), and without neighbors (0, 0).</li>
+<li>The start agrees with an independent calculation (10⁻¹²): positions are in [0, L)², and velocities have magnitude v0.</li>
+<li>The step agrees with an independent calculation (10⁻¹²), does not change the input, and limits velocity to vmax.</li>
+<li>Order: same direction gives 1, opposite 0, at a right angle √2/2, and (1,0), (0,2), (−1,0) gives 0.5.</li>
+<li>Simulation is step by step (10⁻⁹).</li>
+</ul>
+</section>
+<section id="granice">
+<h2>Model limits</h2>
+<p class="oznaka">Model, not organism.</p>
+<p>The outcome depends on the seed and simulation duration, so order is not guaranteed. When wa = 0, order does not rise. The model has no noise, so no phase transition is visible. The plane has no walls, so the flock spreads freely. The model does not describe real birds: it does not measure their speed, field of view, or fatigue.</p>
+</section>
+<section id="izvori">
+<h2>Sources</h2>
+<ol>
+<li data-izvor="reynolds1987">Reynolds, C. W. (1987). Flocks, herds and schools: A distributed behavioral model. <i>SIGGRAPH '87, Computer Graphics 21(4): 25–34</i>. <a href="https://doi.org/10.1145/37401.37406">doi:10.1145/37401.37406</a></li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<footer class="podnozje"><span>Rast · atlas of living forms</span><span>Simulation is a hypothesis, not an organism.</span></footer>
+<script src="../../t.js"></script>
+<script src="prevod.js"></script>
+<script src="../../../izdanja/15-jato/model.js"></script>
+<script src="../../../zajednicko/okvir.js"></script>
+<script>RastOkvir.pokreni(RastModel);</script>
+<script src="../spisak.js"></script>
+<script src="../../../jezici.js"></script>
+<script src="../../../sajt/sajt.js"></script>
+</body>
+</html>
