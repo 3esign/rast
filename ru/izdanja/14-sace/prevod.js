@@ -20,6 +20,6 @@ window.RAST_PREVOD = {
   "Obim kruga (A = {1})": "Периметр круга (A = {1})",
   "Zid po površini, šestougao": "Стена на площадь, шестиугольник",
   "Ušteda zida prema kvadratu (%)": "Экономия стены по сравнению с квадратом (%)",
-  "Trougao, kvadrat, šestougao i krug površine {1}; ispod svakog je njegov obim razvijen u duž": "Треугольник, квадрат, шестиугольник и круг площади {1}; под каждым его периметр развёрнут в длину"
+  "Trougao, kvadrat, šestougao i krug površine {1}; ispod svakog je njegov obim razvijen u duž": "Треугольник, квадрат, шестиугольник и круг площади {1}; под каждым его периметр развёрнут в отрезок"
  }
 };

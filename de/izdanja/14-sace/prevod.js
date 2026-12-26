@@ -20,6 +20,6 @@ window.RAST_PREVOD = {
   "Obim kruga (A = {1})": "Umfang des Kreises (A = {1})",
   "Zid po površini, šestougao": "Wand pro Fläche, Sechseck",
   "Ušteda zida prema kvadratu (%)": "Wandeinsparung gegenüber dem Quadrat (%)",
-  "Trougao, kvadrat, šestougao i krug površine {1}; ispod svakog je njegov obim razvijen u duž": "Dreieck, Quadrat, Sechseck und Kreis der Fläche {1}; unter jedem ist sein Umfang in die Länge gelegt"
+  "Trougao, kvadrat, šestougao i krug površine {1}; ispod svakog je njegov obim razvijen u duž": "Dreieck, Quadrat, Sechseck und Kreis der Fläche {1}; unter jedem ist sein Umfang zu einer Strecke abgewickelt"
  }
 };

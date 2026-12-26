@@ -6,7 +6,7 @@ window.RAST_PREVOD = {
   "dk": "Tötungsdistanz",
   "e": "Exponente der Rohrenregel",
   "koraka": "Maximale Schritte",
-  "seme": "Samen",
+  "seme": "Startwert",
   "prikaz": "Anzeige"
  },
  "jed": {},

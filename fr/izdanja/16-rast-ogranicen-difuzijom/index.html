@@ -12,6 +12,7 @@
 <link rel="alternate" hreflang="es" href="../../../es/izdanja/16-rast-ogranicen-difuzijom/index.html">
 <link rel="alternate" hreflang="ru" href="../../../ru/izdanja/16-rast-ogranicen-difuzijom/index.html">
 <link rel="stylesheet" href="../../../sajt/sajt.css">
+<link rel="icon" type="image/svg+xml" href="../../../sajt/ikonica.svg">
 </head>
 <body>
 <header class="glava"><a href="../../index.html">Rast · atlas des formes vivantes</a><span>Édition 16 · Collectifs</span></header>
@@ -28,7 +29,7 @@
 <h2>Comment fonctionne le modèle</h2>
 <p>Sur une grille carrée, à (0, 0), se trouve une graine. Une par une, les particules partent d'un cercle autour de l'amas, se déplacent au hasard et se collent dès qu'elles le touchent. Ainsi, des branches naissent du hasard. Ce modèle a été introduit par <a data-vidi="witten1981" href="#izvori">Witten et Sander (1981)</a> : les particules se déplacent au hasard et se collent à l'amas au premier contact, ce qui crée un ramage fractal.</p>
 <p>La règle est courte. Une particule est lâchée sur un cercle dont le rayon est supérieur de 5 au plus grand rayon de l'amas. À chaque étape, elle choisit l'un des quatre champs voisins et s'y déplace si ce champ n'est pas déjà dans l'amas. Si elle touche l'amas, avec une probabilité égale à la collanteté, elle y reste et en fait partie ; sinon, elle continue. Lorsqu'elle s'éloigne à deux fois la distance du cercle de lâcher, elle revient sur le cercle et recommence. Comme la particule se colle dès qu'elle touche l'amas, les pointes extérieures l'atteignent avant les champs intérieurs, donc les branches restent rares.</p>
-<p>L'image montre l'amas : chaque particule est un carré de la grille, la graine est au centre, et la couleur va du mât au centre au roux aux extrémités, selon l'ordre de collage. Par défaut, les branches sont ramifiées et rares.</p>
+<p>L'image montre l'amas : chaque particule est un carré de la grille, la graine est au centre, et la couleur va de l'encre au centre à la rouille aux extrémités, selon l'ordre de collage. Par défaut, les branches sont ramifiées et rares.</p>
 <p>Quand vous modifiez le nombre de particules, l'amas croît et les branches s'allongent. Quand vous diminuez la collanteté, une particule qui touche l'amas ne reste pas toujours, mais continue à se déplacer au hasard, donc en moyenne elle pénètre plus profondément et l'amas devient plus compact, avec une portée moindre. Quand vous changez la graine, vous obtenez un autre amas de même taille : la forme dépend de la graine.</p>
 <p>Dans l'affichage de la masse, vous voyez comment la masse à l'intérieur d'un rayon croît avec le rayon. Sur une échelle log-log, c'est presque une ligne droite, et sa pente est la dimension. Une pente de 1 donne une ligne, et une pente de 2 donne un cercle plein. Pour 800 particules et plus, la pente est généralement comprise entre 1,5 et 1,9. La ligne rouge sur l'image a la pente de la dimension calculée, et les fines lignes grises ont une pente de 1 et 2.</p>
 <p class="formula"><i>m</i>(<i>r</i>) ~ <i>r</i><sup><i>D</i></sup>; ln <i>m</i>(<i>r</i>) = <i>D</i> ln <i>r</i> + <i>c</i></p>

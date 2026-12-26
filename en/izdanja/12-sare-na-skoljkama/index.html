@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shells on shells: a record of growth over time · Rast</title>
+<title>Patterns on shells: a record of growth over time · Rast</title>
 <link rel="stylesheet" href="../../../zajednicko/stil.css">
 <link rel="alternate" hreflang="sr-Latn" href="../../../izdanja/12-sare-na-skoljkama/index.html">
 <link rel="alternate" hreflang="en" href="../../../en/izdanja/12-sare-na-skoljkama/index.html">
@@ -12,12 +12,13 @@
 <link rel="alternate" hreflang="es" href="../../../es/izdanja/12-sare-na-skoljkama/index.html">
 <link rel="alternate" hreflang="ru" href="../../../ru/izdanja/12-sare-na-skoljkama/index.html">
 <link rel="stylesheet" href="../../../sajt/sajt.css">
+<link rel="icon" type="image/svg+xml" href="../../../sajt/ikonica.svg">
 </head>
 <body>
-<header class="glava"><a href="../../index.html">Rast · atlas of living forms</a><span>Edition 12 · Shells</span></header>
+<header class="glava"><a href="../../index.html">Rast · atlas of living forms</a><span>Edition 12 · Patterns</span></header>
 <main class="izdanje">
-<h1>Shells on shells: a record of growth over time</h1>
-<p class="uvod">Before you is a record of growth: each row is the edge of a shell at one moment, and time flows downward. Vertical stripes are shell patterns, horizontal bands are seasons. Move inhibitor diffusion, season, or ring size and watch how the image changes.</p>
+<h1>Patterns on shells: a record of growth over time</h1>
+<p class="uvod">Before you is a record of growth: each row is the edge of a shell at one moment, and time flows downward. Vertical stripes are the pattern, horizontal bands are seasons. Move inhibitor diffusion, season, or ring size and watch how the image changes.</p>
 <div class="radni">
 <div class="pano">
 <section id="prikaz" aria-label="Model display"></section>
@@ -26,7 +27,7 @@
 <div class="tekst">
 <section id="objasnjenje">
 <h2>How the model works</h2>
-<p>The shell grows by adding material at its edge. The older part of the edge no longer changes, so the sequence of shell patterns on the shell preserves the sequence of events. <a data-vidi="meinhardt1987" href="#izvori">Meinhardt and Klingler (1987)</a> introduced an activator–inhibitor system on the growing edge of the shell, whose trace over time gives shell patterns, with triangles and stripes.</p>
+<p>The shell grows by adding material at its edge. The older part of the edge no longer changes, so the sequence of patterns on the shell preserves the sequence of events. <a data-vidi="meinhardt1987" href="#izvori">Meinhardt and Klingler (1987)</a> introduced an activator–inhibitor system on the growing edge of the shell, whose trace over time gives the pattern, along with triangles and stripes.</p>
 <p>The model here works on a ring of <i>m</i> cells. In each cell, activator <i>a</i> promotes both itself and inhibitor <i>h</i>, and inhibitor inhibits it. Both move through the ring, but inhibitor moves faster. One row of the image is the state of the ring at one moment, and the whole image is a record: time flows downward, so the top of the image is the beginning, and the bottom is the later edge.</p>
 <p>Inhibitor diffusion <i>Dh</i> is the main parameter. When <i>Dh</i> is much larger than activator diffusion, inhibitor from a cell that grew quickly reaches the neighbor and shuts it down, so vertical stripes remain in the ring. The threshold is the place where rast(<i>q</i>) crosses zero: below the threshold every disturbance dies out and the record is uniform, above the threshold stripes appear. Short waves are extinguished by activator diffusion, and a uniform disturbance dies out on its own, because rast(0) is less than zero. That is why the growth curve has a maximum between them, at wave number <i>q</i>max, and wavelength 2π/<i>q</i>max is the spacing between stripes. Larger <i>Dh</i> raises that maximum and shifts it toward smaller <i>q</i>, so stripes are sparser.</p>
 <p>Season changes activator decay over time. That is why horizontal bands appear in the record: in one part of the period activator disappears faster and the whole row is lighter, in another more slowly and the row is darker. The period determines the spacing of bands.</p>
@@ -47,7 +48,7 @@
 <section id="granice">
 <h2>Model limits</h2>
 <p class="oznaka">Model, not organism.</p>
-<p>The model is a one-dimensional ring, not a whole shell. It is simpler than the source model and does not have its triangles. For Dh ≤ 1 spatial shell pattern is not visible: just above threshold growth is very slow, so season then makes only uniform bands. Shell pattern depends on initial disturbance. Similarity to shell pattern does not prove that the shell grows this way.</p>
+<p>The model is a one-dimensional ring, not a whole shell. It is simpler than the source model and does not have its triangles. For Dh ≤ 1 the spatial pattern is not visible: just above threshold growth is very slow, so season then makes only uniform bands. The pattern depends on initial disturbance. Similarity to a shell does not prove that the shell grows this way.</p>
 </section>
 <section id="izvori">
 <h2>Sources</h2>

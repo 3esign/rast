@@ -12,12 +12,13 @@
 <link rel="alternate" hreflang="es" href="../../../es/izdanja/13-voronoj/index.html">
 <link rel="alternate" hreflang="ru" href="../../../ru/izdanja/13-voronoj/index.html">
 <link rel="stylesheet" href="../../../sajt/sajt.css">
+<link rel="icon" type="image/svg+xml" href="../../../sajt/ikonica.svg">
 </head>
 <body>
 <header class="glava"><a href="../../index.html">Rast · atlas lebendiger Formen</a><span>Ausgabe 13 · Formen</span></header>
 <main class="izdanje">
 <h1>Voronoi-Zellen: Raum, geteilt nach Nähe</h1>
-<p class="uvod">Ein Rechteck 16 × 10 ist in 24 Zellen geschnitten: jeder Punkt gehört dem Ort, dem er am nächsten ist, und die Farbe der Zelle folgt der Anzahl ihrer Seiten. Verschiebe die Anzahl der Orte, den Samen oder die Anzahl der Lloyd-Schritte, oder wähle die Darstellung der Pfade.</p>
+<p class="uvod">Ein Rechteck 16 × 10 ist in 24 Zellen geschnitten: jeder Punkt gehört dem Ort, dem er am nächsten ist, und die Farbe der Zelle folgt der Anzahl ihrer Seiten. Verschiebe die Anzahl der Orte, den Startwert oder die Anzahl der Lloyd-Schritte, oder wähle die Darstellung der Pfade.</p>
 <div class="radni">
 <div class="pano">
 <section id="prikaz" aria-label="Darstellung des Modells"></section>
@@ -27,9 +28,9 @@
 <section id="objasnjenje">
 <h2>Wie das Modell funktioniert</h2>
 <p>Jeder Ort <i>s</i><sub>i</sub> erhält seine eigene Zelle: alle Punkte <i>q</i>, die ihm näher sind als jedem anderen Ort. <a data-vidi="honda1978" href="#izvori">Honda (1978)</a> beschrieb zweidimensionale Zellmuster als Dirichlet-Domänen, das heißt als Voronoi-Teilung der Ebene, und verglich sie mit Gewebe.</p>
-<p>Die Regel ist der nächste Punkt. Die Bedingung „näher an Ort <i>i</i> als an Ort <i>j</i>“ ist ein Halbraum, daher ist die Zelle der Schnitt aus Halbräumen und Rechteck. Deshalb ist jede Zelle konvex. Zellen berühren sich nur an Kanten und überlappen sich nicht, und jeder Punkt des Rechtecks gehört genau einer Zelle, daher ergibt die Summe der Flächen <i>w</i>·<i>h</i>.</p>
+<p>Die Regel ist der nächste Punkt. Die Bedingung „näher an Ort <i>i</i> als an Ort <i>j</i>“ ist eine Halbebene, daher ist die Zelle der Schnitt aus Halbebenen und Rechteck. Deshalb ist jede Zelle konvex. Zellen berühren sich nur an Kanten und überlappen sich nicht, und jeder Punkt des Rechtecks gehört genau einer Zelle, daher ergibt die Summe der Flächen <i>w</i>·<i>h</i>.</p>
 <p>Der Lloyd-Schritt verschiebt jeden Ort in den Schwerpunkt seiner Zelle. Die Energie ist die Summe der Integrale des quadrierten Abstands über die Zellen, und der Schwerpunkt ist der Punkt, der dieses Integral auf seiner Zelle minimal macht. Daher wächst die Energie beim Schritt nicht, und die Zellen werden gleichmäßiger. Der Schritt verspricht keine sechseckigen Zellen.</p>
-<p>Die Anzahl der Orte <i>n</i> ändert die Zellendichte: die mittlere Fläche ist <i>w</i>·<i>h</i>/<i>n</i>. Der Samen ändert die erste Anordnung der Orte. Mit jedem Lloyd-Schritt bewegen sich die Orte zu den Zentren ihrer Zellen und die Energie sinkt, und die Pfaddarstellung zeigt, woher jeder Ort kam und wo er endete.</p>
+<p>Die Anzahl der Orte <i>n</i> ändert die Zellendichte: die mittlere Fläche ist <i>w</i>·<i>h</i>/<i>n</i>. Der Startwert ändert die erste Anordnung der Orte. Mit jedem Lloyd-Schritt bewegen sich die Orte zu den Zentren ihrer Zellen und die Energie sinkt, und die Pfaddarstellung zeigt, woher jeder Ort kam und wo er endete.</p>
 <p class="formula">(<i>s</i><sub>j</sub> − <i>s</i><sub>i</sub>)·<i>q</i> ≤ (|<i>s</i><sub>j</sub>|<sup>2</sup> − |<i>s</i><sub>i</sub>|<sup>2</sup>)/2; &nbsp; <i>E</i> = Σ<sub>i</sub> ∫ |<i>q</i> − <i>s</i><sub>i</sub>|<sup>2</sup> d<i>A</i></p>
 </section>
 <section id="provera">

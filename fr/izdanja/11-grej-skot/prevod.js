@@ -10,13 +10,13 @@ window.RAST_PREVOD = {
  "jed": {},
  "opc": {
   "prikaz": {
-   "sara": "Tache v",
+   "sara": "Motif v",
    "mapa": "Carte F–k"
   }
  },
  "pre": [],
  "tekst": {
-  "Šara v na mreži {1} × {2} posle {3} koraka: F = {4}, k = {5}": "Tache v sur une grille {1} × {2} après {3} étapes : F = {4}, k = {5}",
+  "Šara v na mreži {1} × {2} posle {3} koraka: F = {4}, k = {5}": "Motif v sur une grille {1} × {2} après {3} étapes : F = {4}, k = {5}",
   "Granica k": "Limite k",
   "Ispod granice": "En dessous de la limite",
   "ne": "non",

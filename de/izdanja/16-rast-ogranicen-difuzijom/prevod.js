@@ -3,7 +3,7 @@ window.RAST_PREVOD = {
  "par": {
   "cestica": "Anzahl der Teilchen",
   "lepljivost": "Klebrigkeit",
-  "seme": "Same",
+  "seme": "Startwert",
   "prikaz": "Darstellung"
  },
  "jed": {},

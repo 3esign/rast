@@ -2,7 +2,7 @@
 window.RAST_PREVOD = {
  "par": {
   "r": "r — темп роста",
-  "K": "K — вместимость среды",
+  "K": "K — ёмкость среды",
   "N0": "N₀ — начальная численность",
   "prikaz": "Отображение"
  },
@@ -15,12 +15,12 @@ window.RAST_PREVOD = {
  },
  "pre": [],
  "tekst": {
-  "Logistička kriva brojnosti u vremenu, isprekidana granica nosivosti, tačka prevoja i tanja eksponencijalna kriva.": "Логистическая кривая численности во времени, пунктирная граница вместимости, точка перегиба и тонкая экспоненциальная кривая.",
-  "Nosivost K": "Вместимость K",
+  "Logistička kriva brojnosti u vremenu, isprekidana granica nosivosti, tačka prevoja i tanja eksponencijalna kriva.": "Логистическая кривая численности во времени, пунктирная граница ёмкости среды, точка перегиба и тонкая экспоненциальная кривая.",
+  "Nosivost K": "Ёмкость среды K",
   "Vreme prevoja": "Время перегиба",
   "Najveća brzina rasta": "Максимальная скорость роста",
   "Vreme udvostručenja na početku": "Время удвоения в начале",
   "nema": "нет",
-  "Parabola brzine rasta prema brojnosti, sa vrhom u polovini nosivosti.": "Парабола скорости роста в зависимости от численности, с вершиной в половине вместимости."
+  "Parabola brzine rasta prema brojnosti, sa vrhom u polovini nosivosti.": "Парабола скорости роста в зависимости от численности, с вершиной в половине ёмкости среды."
  }
 };

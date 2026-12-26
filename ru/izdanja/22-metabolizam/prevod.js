@@ -5,7 +5,7 @@ window.RAST_PREVOD = {
   "n": "Количество точек n",
   "sum": "Рассеяние (sum)",
   "seme": "Семя генератора",
-  "reper": "Направления сравнения"
+  "reper": "Линии сравнения"
  },
  "jed": {},
  "opc": {
@@ -16,13 +16,13 @@ window.RAST_PREVOD = {
  },
  "pre": [],
  "tekst": {
-  "Dva dvostruko logaritamska dijagrama: potrošnja prema masi (gore) i specifična potrošnja prema masi (dole); zadati izložilac {1}, {2} tačaka, rasipanje {3}, seme {4}, pravci poređenja uključeni.": "Два логарифмических диаграмма: потребление по массе (сверху) и удельное потребление по массе (снизу); заданный показатель {1}, {2} точек, рассеяние {3}, семя {4}, направления сравнения включены.",
+  "Dva dvostruko logaritamska dijagrama: potrošnja prema masi (gore) i specifična potrošnja prema masi (dole); zadati izložilac {1}, {2} tačaka, rasipanje {3}, seme {4}, pravci poređenja uključeni.": "Две диаграммы в двойном логарифмическом масштабе: потребление по массе (сверху) и удельное потребление по массе (снизу); заданный показатель {1}, {2} точек, рассеяние {3}, семя {4}, линии сравнения включены.",
   "Zadati izložilac": "Заданный показатель",
   "Procenjeni izložilac": "Оценочный показатель",
   "Standardna greška": "Стандартная ошибка",
   "R²": "R²",
   "Procenjeno B₀": "Оценочное B₀",
   "Masa ×{1}: potrošnja ×": "Масса ×{1}: потребление ×",
-  "Dva dvostruko logaritamska dijagrama: potrošnja prema masi (gore) i specifična potrošnja prema masi (dole); zadati izložilac {1}, {2} tačaka, rasipanje {3}, seme {4}, pravci poređenja isključeni.": "Два логарифмических диаграмма: потребление по массе (сверху) и удельное потребление по массе (снизу); заданный показатель {1}, {2} точки, рассеяние {3}, семя {4}, направления сравнения выключены."
+  "Dva dvostruko logaritamska dijagrama: potrošnja prema masi (gore) i specifična potrošnja prema masi (dole); zadati izložilac {1}, {2} tačaka, rasipanje {3}, seme {4}, pravci poređenja isključeni.": "Две диаграммы в двойном логарифмическом масштабе: потребление по массе (сверху) и удельное потребление по массе (снизу); заданный показатель {1}, {2} точки, рассеяние {3}, семя {4}, линии сравнения выключены."
  }
 };

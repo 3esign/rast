@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Genetischer Drift: Zufall in einer kleinen Population · Rast</title>
+<title>Genetische Drift: Zufall in einer kleinen Population · Rast</title>
 <link rel="stylesheet" href="../../../zajednicko/stil.css">
 <link rel="alternate" hreflang="sr-Latn" href="../../../izdanja/10-genetski-drift/index.html">
 <link rel="alternate" hreflang="en" href="../../../en/izdanja/10-genetski-drift/index.html">
@@ -12,12 +12,13 @@
 <link rel="alternate" hreflang="es" href="../../../es/izdanja/10-genetski-drift/index.html">
 <link rel="alternate" hreflang="ru" href="../../../ru/izdanja/10-genetski-drift/index.html">
 <link rel="stylesheet" href="../../../sajt/sajt.css">
+<link rel="icon" type="image/svg+xml" href="../../../sajt/ikonica.svg">
 </head>
 <body>
 <header class="glava"><a href="../../index.html">Rast · atlas lebendiger Formen</a><span>Ausgabe 10 · Code des Lebens</span></header>
 <main class="izdanje">
-<h1>Genetischer Drift: Zufall in einer kleinen Population</h1>
-<p class="uvod">Vor dir siehst du acht dünne Pfade der Allelfrequenz A über 100 Generationen in einer Population von 20 Genkopien. Jeder Pfad ist eine Folge zufälliger Ziehungen: einige enden bei 0, einige bei 1. Dahinter liegt das Band p₀ ± σₜ, eine gepunktete Horizontale bei p₀ und eine dicke Kurve Hₜ/H₀. Verschiebe n, p₀, die Anzahl der Generationen, die Anzahl der Pfade und den Samen, oder schalte die Darstellung auf die Verteilung über die Zeit um.</p>
+<h1>Genetische Drift: Zufall in einer kleinen Population</h1>
+<p class="uvod">Vor dir siehst du acht dünne Pfade der Allelfrequenz A über 100 Generationen in einer Population von 20 Genkopien. Jeder Pfad ist eine Folge zufälliger Ziehungen: einige enden bei 0, einige bei 1. Dahinter liegt das Band p₀ ± σₜ, eine gestrichelte Horizontale bei p₀ und eine dicke Kurve Hₜ/H₀. Verschiebe n, p₀, die Anzahl der Generationen, die Anzahl der Pfade und den Startwert, oder schalte die Darstellung auf die Verteilung über die Zeit um.</p>
 <div class="radni">
 <div class="pano">
 <section id="prikaz" aria-label="Darstellung des Modells"></section>
@@ -29,7 +30,7 @@
 <p>Im Modell hat die Population <i>n</i> Genkopien. Die nächste Generation entsteht durch Ziehen von <i>n</i> Kopien mit Zurücklegen aus der vorherigen: wenn in der vorherigen <i>i</i> Kopien des Allels A vorhanden waren, ergibt jedes Ziehen A mit der Wahrscheinlichkeit <i>i</i>/<i>n</i>, sodass die Anzahl <i>j</i> in der nächsten Generation eine Binomialverteilung hat. <a data-vidi="wright1931" href="#izvori">Wright (1931)</a> hat analysiert, wie die zufällige Probenahme von Genen in einer kleinen Population ihre Frequenz verändert und im Laufe der Zeit die Vielfalt verringert.</p>
 <p>Die Frequenz ändert sich auch ohne Selektion, weil jede Generation eine endliche Stichprobe ist: die gezogene Anzahl Kopien ist fast nie genau <i>i</i>, sondern <i>i</i> plus oder minus ein paar. Diese Abweichungen gleichen sich nicht von selbst aus, weil die nächste Generation von einer neuen Anzahl ausgeht. Deshalb bleibt die erwartete Frequenz p₀, der Drift hat keine Richtung, und dennoch wandert ein einzelner Pfad und erreicht schließlich 0 oder 1, wo es keine Ziehung mehr gibt, die ihn zurückbringen könnte. Wenn du n verringerst, erreichen die Pfade schneller die Ränder, und das Band p₀ ± σₜ breitet sich schneller aus.</p>
 <p>Die Vielfalt nimmt ab, weil das zufällige Wandern die Pfade trennt: je länger sie dauern, desto größer ist die Wahrscheinlichkeit, dass Allel A verloren geht oder fixiert wird, und in beiden Fällen bleibt in der Population nur ein Allel übrig. Deshalb nimmt die erwartete Heterozygotität nach dem Gesetz Hₜ/H₀ = (1 − 1/n)ᵗ ab, und die Halbwertszeit des Abbaus beträgt ln 2 / −ln(1 − 1/n). In einer kleineren Population ist jede Generation eine kleinere Stichprobe, also ist die Abweichung größer und die Vielfalt geht schneller verloren: die Kurve Hₜ/H₀ in der Abbildung fällt steiler, wenn du n verringerst.</p>
-<p>Die Wahrscheinlichkeit der Fixierung des Allels A, gleich der Anfangsfrequenz, bedeutet, dass der Zufall allein gegenüber dem Allel fair ist: ein Allel, der anfangs selten ist, hat genauso viel Chance, am Ende allein zu bleiben, wie sein Anteil am Anfang. In der Darstellungsansicht der Verteilung siehst du, wie sich die Wahrscheinlichkeitsbalken im Laufe der Zeit an den Rändern häufen und in der Mitte immer weniger werden.</p>
+<p>Die Wahrscheinlichkeit der Fixierung des Allels A, gleich der Anfangsfrequenz, bedeutet, dass der Zufall selbst gegenüber dem Allel fair ist: ein Allel, das anfangs selten ist, hat genauso viel Chance, am Ende allein zu bleiben, wie sein Anteil am Anfang. In der Darstellungsansicht der Verteilung siehst du, wie sich die Wahrscheinlichkeitsbalken im Laufe der Zeit an den Rändern häufen und in der Mitte immer weniger werden.</p>
 <p class="formula"><i>j</i> ~ Bin(<i>n</i>, <i>i</i>/<i>n</i>): &nbsp; P(<i>j</i> | <i>i</i>) = C(<i>n</i>, <i>j</i>) · (<i>i</i>/<i>n</i>)<sup><i>j</i></sup> · (1 − <i>i</i>/<i>n</i>)<sup><i>n</i>−<i>j</i></sup>; &nbsp; H<sub><i>t</i></sub>/H<sub>0</sub> = (1 − 1/<i>n</i>)<sup><i>t</i></sup></p>
 </section>
 <section id="provera">

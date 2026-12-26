@@ -12,6 +12,7 @@
 <link rel="alternate" hreflang="es" href="../../../es/izdanja/11-grej-skot/index.html">
 <link rel="alternate" hreflang="ru" href="../../../ru/izdanja/11-grej-skot/index.html">
 <link rel="stylesheet" href="../../../sajt/sajt.css">
+<link rel="icon" type="image/svg+xml" href="../../../sajt/ikonica.svg">
 </head>
 <body>
 <header class="glava"><a href="../../index.html">Rast · atlas lebendiger Formen</a><span>Ausgabe 11 · Muster</span></header>
@@ -28,7 +29,7 @@
 <h2>Wie das Modell funktioniert</h2>
 <p>Auf dem Bild sind zwei Stoffe: <i>u</i> ist Nahrung und <i>v</i> ein Autokatalysator. Die Reaktion <i>uv</i>² verbraucht Nahrung und erzeugt Autokatalysator, sodass jedes Feld mit genug <i>v</i> sich selbst verstärkt. Der Zufluss <i>F</i> bringt die Nahrung zurück auf 1, und der Abfluss <i>k</i> entfernt den Autokatalysator. Die Nahrung verbreitet sich doppelt so schnell wie der Autokatalysator (<i>D<sub>u</sub></i> = 0,16, <i>D<sub>v</sub></i> = 0,08), daher verbreiten sich beide Felder nicht gleich.</p>
 <p><a data-vidi="gray1983" href="#izvori">Gray und Scott (1983)</a> führten die autokatalytische Reaktion in einem Durchflussreaktor ein, mit Zufluss und Abfluss; das ist die kinetische Grundlage des Gray–Scott-Systems. Ein Feld ohne Autokatalysator, (1, 0), ruht immer. Darin sind die Ableitungen der Reaktion nach <i>u</i> und nach <i>v</i> diagonal, daher hat jede Wellenzahl <i>q</i> die Wachstumsrate max(−<i>F</i> − <i>D<sub>u</sub>q</i>², −(<i>F</i> + <i>k</i>) − <i>D<sub>v</sub>q</i>²), und das ist für jedes <i>q</i> kleiner als null. Deshalb wachsen Flecken aus Samen, nicht aus Rauschen: ohne Samen bleibt das Feld leer.</p>
-<p>Die Kurve <i>k</i> = √<i>F</i>/2 − <i>F</i> teilt die Ebene <i>F</i>–<i>k</i>. Darunter gibt es bei (1, 0) noch zwei weitere Zustände mit <i>uv</i> = <i>F</i> + <i>k</i>; der obere nach <i>u</i> ist ein Sattel, der untere hat eine positive Determinante. Über der Kurve bleibt nur (1, 0). Der Standardpunkt liegt über der Kurve: der gleichmäßige Zustand ist dort nur (1, 0), und die Flecken halten sich dennoch als begrenzte Muster. Ein größeres <i>k</i> entfernt den Autokatalysator schneller: bei <i>k</i> = 0,060 entstehen Streifen, beim Standardwert <i>k</i> = 0,065 Flecken, die sich teilen. Wenn du <i>F</i> oder <i>k</i> verschiebst, ändert sich das Muster; mehr Schritte bedeuten längere Dauer, und ein größeres Netz bedeutet größere Fläche: die Flecken bleiben gleich groß, und es gibt mehr von ihnen.</p>
+<p>Die Kurve <i>k</i> = √<i>F</i>/2 − <i>F</i> teilt die Ebene <i>F</i>–<i>k</i>. Darunter gibt es neben (1, 0) noch zwei weitere Zustände mit <i>uv</i> = <i>F</i> + <i>k</i>; der obere nach <i>u</i> ist ein Sattel, der untere hat eine positive Determinante. Über der Kurve bleibt nur (1, 0). Der Standardpunkt liegt über der Kurve: der gleichmäßige Zustand ist dort nur (1, 0), und die Flecken halten sich dennoch als begrenzte Muster. Ein größeres <i>k</i> entfernt den Autokatalysator schneller: bei <i>k</i> = 0,060 entstehen Streifen, beim Standardwert <i>k</i> = 0,065 Flecken, die sich teilen. Wenn du <i>F</i> oder <i>k</i> verschiebst, ändert sich das Muster; mehr Schritte bedeuten längere Dauer, und ein größeres Netz bedeutet größere Fläche: die Flecken bleiben gleich groß, und es gibt mehr von ihnen.</p>
 <p class="formula">∂<i>u</i>/∂<i>t</i> = <i>D<sub>u</sub></i>∇²<i>u</i> − <i>uv</i>² + <i>F</i>(1 − <i>u</i>), &nbsp; ∂<i>v</i>/∂<i>t</i> = <i>D<sub>v</sub></i>∇²<i>v</i> + <i>uv</i>² − (<i>F</i> + <i>k</i>)<i>v</i></p>
 </section>
 <section id="provera">
@@ -44,7 +45,7 @@
 <section id="granice">
 <h2>Grenzen des Modells</h2>
 <p class="oznaka">Ein Modell, kein Organismus.</p>
-<p>Dies ist ein chemisches Spielzeug, kein Reaktor: die Berechnung beschreibt keinen echten Sud. Das Muster hängt vom Samen und von der Dauer ab, daher müssen dieselben zwei Parameter bei einem anderen Anfang oder nach einer anderen Anzahl von Schritten nicht dasselbe Bild ergeben. Unter der Kurve <i>k</i> = √<i>F</i>/2 − <i>F</i> hängt das Ergebnis vom Anfang ab, denn das Feld kann leer bleiben, obwohl nicht-triviale Zustände existieren. Das Netz ist klein und die Ränder sind periodisch, daher wiederholt sich das Muster ohne Rand. Der Euler-Schritt mit <i>dt</i> = 1 ist grob.</p>
+<p>Dies ist ein chemisches Spielzeug, kein Reaktor: die Berechnung beschreibt kein echtes Gefäß. Das Muster hängt vom Samen und von der Dauer ab, daher müssen dieselben zwei Parameter bei einem anderen Anfang oder nach einer anderen Anzahl von Schritten nicht dasselbe Bild ergeben. Unter der Kurve <i>k</i> = √<i>F</i>/2 − <i>F</i> hängt das Ergebnis vom Anfang ab, denn das Feld kann leer bleiben, obwohl nicht-triviale Zustände existieren. Das Netz ist klein und die Ränder sind periodisch, daher wiederholt sich das Muster ohne Rand. Der Euler-Schritt mit <i>dt</i> = 1 ist grob.</p>
 </section>
 <section id="izvori">
 <h2>Quellen</h2>

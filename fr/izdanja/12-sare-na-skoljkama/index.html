@@ -12,12 +12,13 @@
 <link rel="alternate" hreflang="es" href="../../../es/izdanja/12-sare-na-skoljkama/index.html">
 <link rel="alternate" hreflang="ru" href="../../../ru/izdanja/12-sare-na-skoljkama/index.html">
 <link rel="stylesheet" href="../../../sajt/sajt.css">
+<link rel="icon" type="image/svg+xml" href="../../../sajt/ikonica.svg">
 </head>
 <body>
 <header class="glava"><a href="../../index.html">Rast · atlas des formes vivantes</a><span>Édition 12 · Motifs</span></header>
 <main class="izdanje">
 <h1>Motifs sur les coquilles : un enregistrement de la croissance dans le temps</h1>
-<p class="uvod">Devant toi se trouve un enregistrement de la croissance : chaque ligne est le bord de la coquille à un instant donné, et le temps s'écoule vers le bas. Les rayures verticales sont les stries, les bandes horizontales sont les saisons. Déplace la diffusion de l'inhibiteur, la saison ou la taille de l'anneau et regarde comment l'image change.</p>
+<p class="uvod">Devant toi se trouve un enregistrement de la croissance : chaque ligne est le bord de la coquille à un instant donné, et le temps s'écoule vers le bas. Les rayures verticales sont le motif, les bandes horizontales sont les saisons. Déplace la diffusion de l'inhibiteur, la saison ou la taille de l'anneau et regarde comment l'image change.</p>
 <div class="radni">
 <div class="pano">
 <section id="prikaz" aria-label="Affichage du modèle"></section>
@@ -26,7 +27,7 @@
 <div class="tekst">
 <section id="objasnjenje">
 <h2>Comment fonctionne le modèle</h2>
-<p>La coquille croît en ajoutant du matériau sur son bord. La partie plus ancienne du bord ne change plus, donc la séquence des stries sur la coquille conserve la séquence des événements. <a data-vidi="meinhardt1987" href="#izvori">Meinhardt et Klingler (1987)</a> ont introduit un système activateur–inhibiteur sur le bord croissant de la coquille, dont la trace à travers le temps donne les stries, ainsi que les triangles et les rayures.</p>
+<p>La coquille croît en ajoutant du matériau sur son bord. La partie plus ancienne du bord ne change plus, donc la séquence des motifs sur la coquille conserve la séquence des événements. <a data-vidi="meinhardt1987" href="#izvori">Meinhardt et Klingler (1987)</a> ont introduit un système activateur–inhibiteur sur le bord croissant de la coquille, dont la trace à travers le temps donne le motif, ainsi que des triangles et des rayures.</p>
 <p>Le modèle ici fonctionne sur un anneau de <i>m</i> cellules. Dans chaque cellule, l'activateur <i>a</i> stimule à la fois lui-même et l'inhibiteur <i>h</i>, et l'inhibiteur le freine. Tous deux se déplacent à travers l'anneau, mais l'inhibiteur se déplace plus vite. Une ligne de l'image est l'état de l'anneau à un instant donné, et l'image entière est un enregistrement : le temps s'écoule vers le bas, donc le haut de l'image est le début, et le bas est le bord plus tardif.</p>
 <p>La diffusion de l'inhibiteur <i>Dh</i> est le paramètre principal. Lorsque <i>Dh</i> est beaucoup plus grande que la diffusion de l'activateur, l'inhibiteur de la cellule qui a poussé rapidement atteint le voisin et l'éteint, donc dans l'anneau restent des rayures verticales. Le seuil est l'endroit où rast(<i>q</i>) passe de zéro : en dessous du seuil, toute perturbation s'éteint et l'enregistrement est uniforme, au-dessus du seuil les rayures apparaissent. Les courtes ondes sont éteintes par la diffusion de l'activateur, et une perturbation uniforme s'éteint d'elle-même, car rast(0) est inférieur à zéro. C'est pourquoi la courbe de croissance a un maximum entre elles, au nombre d'onde <i>q</i>max, et la longueur d'onde 2π/<i>q</i>max est l'espacement entre les rayures. Un <i>Dh</i> plus grand élève ce maximum et le déplace vers un <i>q</i> plus petit, donc les rayures sont plus espacées.</p>
 <p>La saison modifie la dégradation de l'activateur au fil du temps. C'est pourquoi des bandes horizontales apparaissent dans l'enregistrement : dans une partie de la période, l'activateur disparaît plus vite et toute la ligne est plus claire, dans l'autre plus lentement et la ligne est plus foncée. La période détermine l'espacement des bandes.</p>
@@ -47,7 +48,7 @@
 <section id="granice">
 <h2>Limites du modèle</h2>
 <p class="oznaka">Un modèle, pas un organisme.</p>
-<p>Le modèle est un anneau unidimensionnel, et non une coquille entière. Il est plus simple que le modèle de la source et n'a pas ses triangles. Pour Dh ≤ 1, la rayure spatiale n'est pas visible : juste au-dessus du seuil, la croissance est très lente, donc la saison ne fait alors que des bandes uniformes. La rayure dépend de la perturbation initiale. La ressemblance avec la coquille ne prouve pas que la coquille croît de cette façon.</p>
+<p>Le modèle est un anneau unidimensionnel, et non une coquille entière. Il est plus simple que le modèle de la source et n'a pas ses triangles. Pour Dh ≤ 1, le motif spatial n'est pas visible : juste au-dessus du seuil, la croissance est très lente, donc la saison ne fait alors que des bandes uniformes. Le motif dépend de la perturbation initiale. La ressemblance avec la coquille ne prouve pas que la coquille croît de cette façon.</p>
 </section>
 <section id="izvori">
 <h2>Sources</h2>

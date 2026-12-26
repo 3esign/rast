@@ -12,43 +12,44 @@
 <link rel="alternate" hreflang="es" href="../../../es/izdanja/21-preobrazaji-oblika/index.html">
 <link rel="alternate" hreflang="ru" href="../../../ru/izdanja/21-preobrazaji-oblika/index.html">
 <link rel="stylesheet" href="../../../sajt/sajt.css">
+<link rel="icon" type="image/svg+xml" href="../../../sajt/ikonica.svg">
 </head>
 <body>
 <header class="glava"><a href="../../index.html">Rast · atlas de formas vivas</a><span>Edición 21 · Formas</span></header>
 <main class="izdanje">
 <h1>Transformaciones de forma: cuando se deforma una red, se deforma también la forma</h1>
-<p class="uvod">Ves una malla rectangular y un contorno, finamente trazados, y sobre ellos la misma malla y el mismo contorno despues de un preobrazaje cuadrado de intensidad 0,6: las lineas horizontales se han curvado, y el contorno se ha distorsionado. Elija el tipo de preobrazaje, mueva la intensidad y la densidad de la malla o muestre solo la forma preobrazada.</p>
+<p class="uvod">Ves una malla rectangular y un contorno, trazados con líneas finas, y sobre ellos la misma malla y el mismo contorno después de una transformación cuadrática de intensidad 0,6: las líneas horizontales se han curvado y el contorno se ha deformado. Elige el tipo de transformación, mueve la intensidad y la densidad de la malla o muestra solo la forma transformada.</p>
 <div class="radni">
 <div class="pano">
 <section id="prikaz" aria-label="Vista del modelo"></section>
-<section id="kontrole" aria-label="Parametros del modelo"></section>
+<section id="kontrole" aria-label="Parámetros del modelo"></section>
 </div>
 <div class="tekst">
 <section id="objasnjenje">
-<h2>Como funciona el modelo</h2>
-<p>El contorno de una especie y el contorno de una especie relacionada se conectan mediante un preobrazaje de todo el plano. <a data-vidi="thompson1917" href="#izvori">Thompson (1917)</a> introdujo la comparacion de formas de especies relacionadas mediante un preobrazaje de malla de coordenadas. En este modelo, la malla y el contorno pasan por la misma funcion: cada punto (<i>x</i>, <i>y</i>) va a <i>T</i>(<i>x</i>, <i>y</i>), por lo que la malla y el contorno se mueven juntos. Si la malla se curva, la forma se curva.</p>
-<p>El cizallamiento y el estiramiento son preobrazajes afines. El cizallamiento suma 2·<i>t</i>·<i>y</i> a <i>x</i>, y el estiramiento multiplica <i>x</i> por 1 + <i>t</i> y divide <i>y</i> por 1 + <i>t</i>. Un preobrazaje affine mapea una linea recta en una linea recta, por lo que las lineas de la malla permanecen rectas: el cizallamiento las inclina, y el estiramiento alarga los campos. El cuadrado y el polar son no linearios. El cuadrado deja <i>x</i> sin cambios y agrega 0,25·<i>t</i>·<i>x</i><sup>2</sup> a <i>y</i>, por lo que las lineas verticales permanecen verticales, y las horizontales se doblan en parabolas. El polar gira cada punto alrededor del origen de coordenadas por un angulo 0,5·<i>t</i>·<i>r</i>, donde <i>r</i> es su distancia al origen: los puntos mas alejados del origen giran mas, por lo que la malla se enrolla.</p>
-<p>La intensidad <i>t</i> = 0 es la identidad: la malla y el contorno no se mueven. Con el crecimiento de <i>t</i> crece el desviacion de la forma inicial. El tipo de preobrazaje determina si la malla permanece recta o se curva. La densidad cambia solo el numero de campos de la malla, no la forma.</p>
-<p>Los cuatro preobrazajes conservan el area. El cizallamiento y el estiramiento tienen determinante 1: 1·1 y (1 + <i>t</i>)/(1 + <i>t</i>). En el preobrazaje cuadrado, el desplazamiento depende solo de <i>x</i>, por lo que cada linea vertical solo se desplaza en altura. La franja entre dos lineas asi conserva el ancho, y por lo tanto el area. El preobrazaje polar es una rotacion, y la rotacion conserva la distancia al origen, y por lo tanto el area. Por eso la lectura muestra el mismo area antes y despues, y cambia la relacion de ancho y alto.</p>
-<p>El preobrazaje inverso, el inverso, devuelve la forma inicial. El cizallamiento resta 2·<i>t</i>·<i>y</i>, el estiramiento divide <i>x</i> por 1 + <i>t</i> y multiplica <i>y</i> por 1 + <i>t</i>, y el cuadrado resta 0,25·<i>t</i>·<i>x</i><sup>2</sup>. El polar gira por −0,5·<i>t</i>·<i>r</i>: la distancia <i>r</i> es la misma antes y despues del preobrazaje, por lo que el angulo es exactamente opuesto. Cuando se aplica el inverso al contorno preobrazado, se obtiene el contorno inicial.</p>
+<h2>Cómo funciona el modelo</h2>
+<p>El contorno de una especie y el contorno de una especie emparentada se relacionan mediante una transformación de todo el plano. <a data-vidi="thompson1917" href="#izvori">Thompson (1917)</a> introdujo la comparación de formas de especies emparentadas mediante la transformación de una malla de coordenadas. En este modelo, la malla y el contorno pasan por la misma función: cada punto (<i>x</i>, <i>y</i>) va a <i>T</i>(<i>x</i>, <i>y</i>), por lo que la malla y el contorno se mueven juntos. Si la malla se curva, también se curva la forma.</p>
+<p>El cizallamiento y el estiramiento son transformaciones afines. El cizallamiento suma 2·<i>t</i>·<i>y</i> a <i>x</i>, y el estiramiento multiplica <i>x</i> por 1 + <i>t</i> y divide <i>y</i> por 1 + <i>t</i>. Una transformación afín lleva una línea recta a una línea recta, por lo que las líneas de la malla siguen siendo rectas: el cizallamiento las inclina, y el estiramiento alarga las casillas. La cuadrática y la polar no son lineales. La cuadrática deja <i>x</i> sin cambios y suma 0,25·<i>t</i>·<i>x</i><sup>2</sup> a <i>y</i>, por lo que las líneas verticales siguen siendo verticales y las horizontales se doblan en parábolas. La polar gira cada punto alrededor del origen de coordenadas un ángulo 0,5·<i>t</i>·<i>r</i>, donde <i>r</i> es su distancia al origen: los puntos más alejados del origen giran más, por lo que la malla se enrosca.</p>
+<p>La intensidad <i>t</i> = 0 es la identidad: la malla y el contorno no se mueven. Al crecer <i>t</i>, crece la desviación respecto de la forma inicial. El tipo de transformación determina si la malla sigue siendo recta o se curva. La densidad solo cambia el número de casillas de la malla, no la forma.</p>
+<p>Las cuatro transformaciones conservan el área. El cizallamiento y el estiramiento tienen determinante 1: 1·1 y (1 + <i>t</i>)/(1 + <i>t</i>). En la transformación cuadrática el desplazamiento depende solo de <i>x</i>, por lo que cada línea vertical solo se desplaza en altura. La franja entre dos de esas líneas conserva así su ancho y, por lo tanto, su área. La transformación polar es un giro, y el giro conserva la distancia al origen y, por lo tanto, el área. Por eso la lectura muestra la misma área antes y después, mientras que cambia la relación entre ancho y alto.</p>
+<p>La transformación opuesta, la inversa, devuelve la forma inicial. El cizallamiento resta 2·<i>t</i>·<i>y</i>, el estiramiento divide <i>x</i> por 1 + <i>t</i> y multiplica <i>y</i> por 1 + <i>t</i>, y la cuadrática resta 0,25·<i>t</i>·<i>x</i><sup>2</sup>. La polar gira −0,5·<i>t</i>·<i>r</i>: la distancia <i>r</i> es la misma antes y después de la transformación, por lo que el ángulo es exactamente el opuesto. Cuando se aplica la inversa al contorno transformado, se obtiene el contorno inicial.</p>
 <p class="formula">Contorno: θ = 2π·<i>k</i>/<i>n</i>, <i>x</i> = 1,5·(cos θ − sin<sup>2</sup>θ/√2), <i>y</i> = 1,5·cos θ·sin θ, <i>k</i> = 0 … <i>n</i> − 1.</p>
 </section>
 <section id="provera">
-<h2>Que se ha verificado</h2>
-<p>Estas afirmaciones el computador verifica sobre el nucleo del modelo en cada modificacion del atlas:</p>
+<h2>Qué se ha verificado</h2>
+<p>El ordenador comprueba estas afirmaciones sobre el núcleo del modelo en cada cambio del atlas:</p>
 <ul>
-<li>Contorno con 8 puntos: los puntos <i>k</i> = 0, 1, 2 i 4 son (1,5; 0), (0,5303; 0,75), (−1,0607; 0) i (−1,5; 0).</li>
-<li>El area del contorno con 720 puntos es 2,25·π·√2/4 = 2,4991, relativamente 2e-4.</li>
+<li>Contorno con 8 puntos: los puntos <i>k</i> = 0, 1, 2 y 4 son (1,5; 0), (0,5303; 0,75), (−1,0607; 0) y (−1,5; 0).</li>
+<li>El área del contorno con 720 puntos es 2,25·π·√2/4 = 2,4991, con un error relativo de 2e-4.</li>
 <li>El cizallamiento con <i>t</i> = 0,5 lleva (1, 1) a (2, 1), y con <i>t</i> = 0,25 lleva (2, −3) a (0,5; −3). El estiramiento con <i>t</i> = 1 lleva (2, 3) a (4; 1,5).</li>
-<li>El inverso y el preobrazaje se anulan mutuamente para los cuatro tipos, en <i>t</i> = 0,3 y <i>t</i> = 1, con una precision de 1e-12.</li>
-<li>Los cuatro preobrazajes conservan el area: el area del contorno preobrazado con <i>n</i> = 720 y <i>t</i> = 1 es igual al area del contorno inicial, relativamente 1e-9, y para el polar 5e-4.</li>
-<li>La malla con <i>t</i> = 0 tiene <i>nx</i> + 1 = 6 lineas verticales y <i>ny</i> + 1 = 4 lineas horizontales con 8 puntos cada una. El preobrazaje cuadrado deja las lineas verticales verticales, y dobla las horizontales por mas de 0,05. El polar curva al menos una linea por mas de 0,2.</li>
+<li>La inversa y la transformación se anulan mutuamente en los cuatro tipos, con <i>t</i> = 0,3 y <i>t</i> = 1, con una precisión de 1e-12.</li>
+<li>Las cuatro transformaciones conservan el área: el área del contorno transformado con <i>n</i> = 720 y <i>t</i> = 1 es igual al área del contorno inicial, con un error relativo de 1e-9, y de 5e-4 para la polar.</li>
+<li>La malla con <i>t</i> = 0 tiene <i>nx</i> + 1 = 6 líneas verticales y <i>ny</i> + 1 = 4 líneas horizontales con 8 puntos cada una. La transformación cuadrática deja verticales las líneas verticales y dobla las horizontales más de 0,05. La polar curva al menos una línea más de 0,2.</li>
 </ul>
 </section>
 <section id="granice">
-<h2>Limites del modelo</h2>
+<h2>Límites del modelo</h2>
 <p class="oznaka">Modelo, no organismo.</p>
-<p>El contorno es una curva inventada dada por una formula, y no un dibujo de una especie real. Los preobrazajes son cuatro formulas simples con coeficientes dados y no estan adaptados a la medicion. El modelo no estima el preobrazaje a partir de dos formas reales. La malla es pequena y regular, y las especies reales se diferencian tambien por partes que un preobrazaje suave no explica.</p>
+<p>El contorno es una curva inventada, dada por una fórmula, y no el dibujo de una especie real. Las transformaciones son cuatro fórmulas simples con coeficientes dados y no están ajustadas a mediciones. El modelo no estima la transformación a partir de dos formas reales. La malla es pequeña y regular, y las especies reales se diferencian también en partes que una transformación suave no explica.</p>
 </section>
 <section id="izvori">
 <h2>Fuentes</h2>

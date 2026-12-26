@@ -3,14 +3,14 @@ window.RAST_PREVOD = {
  "par": {
   "odnos": "Verhältnis von dünnem und dickem Ast (r₂/r₁)",
   "dubina": "Tiefe der Verzweigung",
-  "duzina": "Länge der Segmente pro Radium",
+  "duzina": "Länge der Segmente pro Radius",
   "prikaz": "Anzeige"
  },
  "jed": {},
  "opc": {
   "prikaz": {
    "stablo": "Gesamter Baum",
-   "grananje": "Ein verzweigter Ast vergrößert"
+   "grananje": "Eine Verzweigung vergrößert"
   }
  },
  "pre": [],

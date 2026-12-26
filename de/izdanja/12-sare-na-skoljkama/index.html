@@ -12,12 +12,13 @@
 <link rel="alternate" hreflang="es" href="../../../es/izdanja/12-sare-na-skoljkama/index.html">
 <link rel="alternate" hreflang="ru" href="../../../ru/izdanja/12-sare-na-skoljkama/index.html">
 <link rel="stylesheet" href="../../../sajt/sajt.css">
+<link rel="icon" type="image/svg+xml" href="../../../sajt/ikonica.svg">
 </head>
 <body>
 <header class="glava"><a href="../../index.html">Rast · atlas lebendiger Formen</a><span>Ausgabe 12 · Muster</span></header>
 <main class="izdanje">
 <h1>Muster auf Muschelschalen: Wachstum, in der Zeit aufgezeichnet</h1>
-<p class="uvod">Vor dir liegt eine Wachstumsaufzeichnung: jede Zeile ist der Rand einer Muschel zu einem bestimmten Zeitpunkt, und die Zeit fließt nach unten. Aufrechte Streifen sind die Schnecke, horizontale Bänder sind die Saison. Verschiebe die Diffusion des Inhibitors, die Saison oder die Ringgröße und beobachte, wie sich das Bild verändert.</p>
+<p class="uvod">Vor dir liegt eine Wachstumsaufzeichnung: jede Zeile ist der Rand einer Muschel zu einem bestimmten Zeitpunkt, und die Zeit fließt nach unten. Aufrechte Streifen sind das Muster, horizontale Bänder sind die Saison. Verschiebe die Diffusion des Inhibitors, die Saison oder die Ringgröße und beobachte, wie sich das Bild verändert.</p>
 <div class="radni">
 <div class="pano">
 <section id="prikaz" aria-label="Modellanzeige"></section>
@@ -26,9 +27,9 @@
 <div class="tekst">
 <section id="objasnjenje">
 <h2>Wie das Modell funktioniert</h2>
-<p>Die Muschel wächst, indem sie Material an ihrem Rand hinzufügt. Der ältere Teil des Rands verändert sich nicht mehr, daher bewahrt die Abfolge der Schnecken auf der Schale die Abfolge der Ereignisse. <a data-vidi="meinhardt1987" href="#izvori">Meinhardt und Klingler (1987)</a> führten ein Aktivator-Inhibitor-System am wachsenden Rand der Muschel ein, dessen Spur im Laufe der Zeit die Schnecke, Dreiecke und Streifen ergibt.</p>
+<p>Die Muschel wächst, indem sie Material an ihrem Rand hinzufügt. Der ältere Teil des Rands verändert sich nicht mehr, daher bewahrt die Abfolge der Muster auf der Schale die Abfolge der Ereignisse. <a data-vidi="meinhardt1987" href="#izvori">Meinhardt und Klingler (1987)</a> führten ein Aktivator-Inhibitor-System am wachsenden Rand der Muschel ein, dessen Spur im Laufe der Zeit das Muster ergibt, dazu Dreiecke und Streifen.</p>
 <p>Das Modell arbeitet hier auf einem Ring von <i>m</i> Zellen. In jeder Zelle regt der Aktivator <i>a</i> sich selbst und den Inhibitor <i>h</i> an, und der Inhibitor hemmt ihn. Beide bewegen sich durch den Ring, aber der Inhibitor bewegt sich schneller. Eine Zeile des Bildes ist der Zustand des Rings zu einem bestimmten Zeitpunkt, und das gesamte Bild ist eine Aufzeichnung: Die Zeit fließt nach unten, daher ist die Oberkante des Bildes der Anfang und die Unterkante der spätere Rand.</p>
-<p>Die Inhibitor-Diffusion <i>Dh</i> ist der Hauptparameter. Wenn <i>Dh</i> viel größer ist als die Aktivator-Diffusion, erreicht der Inhibitor aus einer Zelle, die schnell gewachsen ist, den Nachbarn und löscht ihn aus, sodass im Ring aufrechte Streifen verbleiben. Die Schwelle ist der Ort, an dem rast(<i>q</i>) die Null überschreitet: Unter der Schwelle erlischt jede Störung und die Aufzeichnung ist gleichmäßig, oberhalb der Schwelle erscheinen Streifen. Kurze Wellen werden durch die Aktivator-Diffusion gelöscht, und eine gleichmäßige Störung erlischt von selbst, weil rast(0) kleiner als Null ist. Daher hat die Wachstumskurve ein Maximum dazwischen, bei der Wellenzahl <i>q</i>max, und die Wellenlänge 2π/<i>q</i>max ist der Abstand zwischen den Streifen. Größeres <i>Dh</i> hebt dieses Maximum an und verschiebt es zu kleinerem <i>q</i>, sodass die Streifen seltener sind.</p>
+<p>Die Inhibitor-Diffusion <i>Dh</i> ist der Hauptparameter. Wenn <i>Dh</i> viel größer ist als die Aktivator-Diffusion, erreicht der Inhibitor aus einer Zelle, die gewachsen ist, schnell die Nachbarn und löscht sie aus, sodass im Ring aufrechte Streifen verbleiben. Die Schwelle ist der Ort, an dem rast(<i>q</i>) die Null überschreitet: Unter der Schwelle erlischt jede Störung und die Aufzeichnung ist gleichmäßig, oberhalb der Schwelle erscheinen Streifen. Kurze Wellen werden durch die Aktivator-Diffusion gelöscht, und eine gleichmäßige Störung erlischt von selbst, weil rast(0) kleiner als Null ist. Daher hat die Wachstumskurve ein Maximum dazwischen, bei der Wellenzahl <i>q</i>max, und die Wellenlänge 2π/<i>q</i>max ist der Abstand zwischen den Streifen. Größeres <i>Dh</i> hebt dieses Maximum an und verschiebt es zu kleinerem <i>q</i>, sodass die Streifen weiter auseinander liegen.</p>
 <p>Die Saison verändert den Aktivatorabbau im Laufe der Zeit. Daher erscheinen im Aufzeichnung horizontale Bänder: In einem Teil der Periode verschwindet der Aktivator schneller und die gesamte Zeile ist heller, in einem anderen langsamer und die Zeile ist dunkler. Die Periode bestimmt den Abstand der Bänder.</p>
 <p>Verschiebe <i>Dh</i> und beobachte, wie Streifen entstehen und verschwinden. Schalte die Saison ein und du wirst Bänder sehen. Erhöhe die Ringgröße und die Streifen werden zahlreicher, und mit mehr Zeilen wird die Aufzeichnung länger. In der Wachstumskurve siehst du rast(<i>q</i>) für <i>q</i> von 0 bis 3: der Teil über Null ist hervorgehoben, und der Punkt des maximalen Wachstums ist markiert.</p>
 <p class="formula">∂<i>a</i>/∂<i>t</i> = <i>a</i>²/<i>h</i> − μ<sub>a</sub>·<i>a</i> + σ + <i>D</i><sub>a</sub>∇²<i>a</i> &nbsp;·&nbsp; ∂<i>h</i>/∂<i>t</i> = <i>a</i>² − μ<sub>h</sub>·<i>h</i> + <i>D</i><sub>h</sub>∇²<i>h</i></p>
@@ -37,7 +38,7 @@
 <h2>Was geprüft wurde</h2>
 <p>Diese Behauptungen prüft der Computer am Modellkern bei jeder Änderung des Atlas:</p>
 <ul>
-<li>Gleichgewicht und Jakobianer stimmen mit der Formel auf 10⁻¹² überein, und der Jakobianer mit der numerischen Ableitung auf 10⁻⁶.</li>
+<li>Gleichgewicht und Jacobi-Matrix stimmen mit der Formel auf 10⁻¹² überein, und die Jacobi-Matrix mit der numerischen Ableitung auf 10⁻⁶.</li>
 <li>Für μa = 0,2, μh = 0,3, σ = 0,01 und Da = 0,1: Dh = 4 ergibt rast(0) &lt; 0 und rast(q) &gt; 0 für ein q ≤ 3, und Dh = 0,5 ergibt rast(q) &lt; 0 für jedes q.</li>
 <li>Störung h + 0,4 in Zelle 0 (m = 7, dx = 2, dt = 0,5, Dh = 3): Zellen 1 und m − 1 erhalten h* + 0,15, und die übrigen außer 0 bleiben im Gleichgewicht.</li>
 <li>Linearisierung: Amplitude 10⁻⁷, Welle 2 auf einem Ring m = 16, dx = 1, dt = 0,1, Da = 0,1, Dh = 4; nach 300 Schritten stimmt der Schritt mit der linearen Abbildung auf 10⁻¹⁰ überein.</li>

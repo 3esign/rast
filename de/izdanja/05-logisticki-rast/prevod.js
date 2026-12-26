@@ -15,7 +15,7 @@ window.RAST_PREVOD = {
  },
  "pre": [],
  "tekst": {
-  "Logistička kriva brojnosti u vremenu, isprekidana granica nosivosti, tačka prevoja i tanja eksponencijalna kriva.": "Logistische Kurve der Populationsgröße über die Zeit, gestrichene Grenze der Tragfähigkeit, Wendepunkt und dünne exponentielle Kurve.",
+  "Logistička kriva brojnosti u vremenu, isprekidana granica nosivosti, tačka prevoja i tanja eksponencijalna kriva.": "Logistische Kurve der Populationsgröße über die Zeit, gestrichelte Grenze der Tragfähigkeit, Wendepunkt und dünne exponentielle Kurve.",
   "Nosivost K": "Tragfähigkeit K",
   "Vreme prevoja": "Zeit des Wendepunkts",
   "Najveća brzina rasta": "Maximale Wachstumsgeschwindigkeit",

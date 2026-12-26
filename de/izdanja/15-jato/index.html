@@ -12,6 +12,7 @@
 <link rel="alternate" hreflang="es" href="../../../es/izdanja/15-jato/index.html">
 <link rel="alternate" hreflang="ru" href="../../../ru/izdanja/15-jato/index.html">
 <link rel="stylesheet" href="../../../sajt/sajt.css">
+<link rel="icon" type="image/svg+xml" href="../../../sajt/ikonica.svg">
 </head>
 <body>
 <header class="glava"><a href="../../index.html">Rast · atlas lebendiger Formen</a><span>Ausgabe 15 · Kollektive</span></header>
@@ -28,7 +29,7 @@
 <h2>Wie das Modell funktioniert</h2>
 <p>Ein Schwarm wirkt, als würde ihn jemand führen, aber im Modell gibt es keinen Führer. Jede Einheit hat eine Position und eine Geschwindigkeit in der Ebene und sieht nur Nachbarn in einem Abstand kleiner als r. <a data-vidi="reynolds1987" href="#izvori">Reynolds (1987)</a> führte ein Schwarmmodell mit drei lokalen Regeln pro Einheit ein: Abstoßung, Ausrichtung und Zusammenhalt. Abstoßung stößt die Einheit von Nachbarn ab, die näher als rs sind. Ausrichtung zieht ihre Geschwindigkeit zur mittleren Geschwindigkeit der Nachbarn. Zusammenhalt zieht ihre Position zur mittleren Position der Nachbarn. Hat eine Einheit keine Nachbarn, ergeben Ausrichtung und Zusammenhalt (0, 0).</p>
 <p>Alle Körper bewegen sich gleichzeitig, aus dem alten Zustand, sodass die Reihenfolge der Einheiten das Ergebnis nicht ändert. Die neue Geschwindigkeit ist die alte plus dt mal die Summe der drei Regeln mit ihren Gewichten. Ist die neue Geschwindigkeit größer als vmax, wird sie auf vmax verkürzt. Die neue Position ist die alte plus dt mal die neue Geschwindigkeit. Die Ordnung wird gemessen als |Σv| geteilt durch Σ|v|: 1, wenn alle Einheiten in dieselbe Richtung gehen, 0, wenn sich die Richtungen aufheben.</p>
-<p>Bei den Standardwerten wächst die Ordnung von etwa 0,1 auf etwa 0,8. Wenn du wa auf 0 setzt, steigt die Ordnung nicht an: Die Einheiten stoßen sich weiterhin ab und sammeln sich, richten sich aber nicht aus. Ein größerer r gibt jeder Einheit mehr Nachbarn, sodass die Ordnung anfangs schneller wächst, und mit einem kleinen r sehen sich die Einheiten kaum. Die endgültige Ordnung wächst jedoch nicht immer mit r: Bei r = 6 ist sie nach 400 Schritten kleiner als bei r = 4. Wenn du den Zusammenhalt ausschaltest (wc = 0), zerfällt der Schwarm und die Ordnung am Ende bleibt deutlich kleiner. Samen und Anzahl der Schritte ändern das Ergebnis, sodass du jedes Mal einen anderen Verlauf siehst, und die endgültige Ordnung ist nicht dieselbe. In der Anzeige „Ordnung durch Zeit“ wird dieselbe Simulation als Linie gezeichnet: Ordnung nach jedem Schritt.</p>
+<p>Bei den Standardwerten wächst die Ordnung von etwa 0,1 auf etwa 0,8. Wenn du wa auf 0 setzt, steigt die Ordnung nicht an: Die Einheiten stoßen sich weiterhin ab und sammeln sich, richten sich aber nicht aus. Ein größerer r gibt jeder Einheit mehr Nachbarn, sodass die Ordnung anfangs schneller wächst, und mit einem kleinen r sehen sich die Einheiten kaum. Die endgültige Ordnung wächst jedoch nicht immer mit r: Bei r = 6 ist sie nach 400 Schritten kleiner als bei r = 4. Wenn du den Zusammenhalt ausschaltest (wc = 0), zerfällt der Schwarm und die Ordnung am Ende bleibt deutlich kleiner. Startwert und Anzahl der Schritte ändern das Ergebnis, sodass du jedes Mal einen anderen Verlauf siehst, und die endgültige Ordnung ist nicht dieselbe. In der Anzeige „Ordnung im Zeitverlauf“ wird dieselbe Simulation als Linie gezeichnet: Ordnung nach jedem Schritt.</p>
 <p class="formula"><i>v</i>′ = <i>v</i> + <i>dt</i>·(<i>w</i><sub>s</sub>·Abstoßung + <i>w</i><sub>a</sub>·Ausrichtung + <i>w</i><sub>c</sub>·Zusammenhalt), &nbsp; |<i>v</i>′| ≤ <i>v</i><sub>max</sub>, &nbsp; <i>p</i>′ = <i>p</i> + <i>dt</i>·<i>v</i>′</p>
 </section>
 <section id="provera">
@@ -36,16 +37,16 @@
 <p>Diese Behauptungen prüft der Computer gegenüber dem Modellkern bei jeder Änderung des Atlas:</p>
 <ul>
 <li>Manuelle Anordnung von sieben Körpern (r = 2,5; rs = 2): Abstoßung ergibt (−2, −1), Ausrichtung (1,6; 2,4), Zusammenhalt (−0,1; −0,3), und ohne Nachbarn (0, 0).</li>
-<li>Der Anfang stimmt mit einer unabhängigen Berechnung überein (10⁻¹²): Positionen liegen in [0, L)² und Geschwindigkeiten haben die Intensität v0.</li>
+<li>Der Anfang stimmt mit einer unabhängigen Berechnung überein (10⁻¹²): Positionen liegen in [0, L)² und Geschwindigkeiten haben den Betrag v0.</li>
 <li>Der Schritt stimmt mit einer unabhängigen Berechnung überein (10⁻¹²), verändert die Eingabe nicht und begrenzt die Geschwindigkeit auf vmax.</li>
 <li>Ordnung: gleiche Richtung ergibt 1, entgegengesetzte 0, unter rechtem Winkel √2/2, und (1,0), (0,2), (−1,0) ergibt 0,5.</li>
-<li>Die Simulation ist schrittweise (10⁻⁹).</li>
+<li>Die Simulation entspricht der wiederholten Anwendung eines einzelnen Schritts (10⁻⁹).</li>
 </ul>
 </section>
 <section id="granice">
 <h2>Grenzen des Modells</h2>
 <p class="oznaka">Ein Modell, kein Organismus.</p>
-<p>Das Ergebnis hängt vom Samen und der Simulationsdauer ab, daher ist Ordnung nicht garantiert. Wenn wa = 0, steigt die Ordnung nicht an. Im Modell gibt es kein Rauschen, daher ist kein Phasenübergang zu sehen. Die Ebene hat keine Wände, daher breitet sich der Schwarm frei aus. Das Modell beschreibt keine echten Vögel: Es misst weder ihre Geschwindigkeit, ihr Sichtfeld noch ihre Ermüdung.</p>
+<p>Das Ergebnis hängt vom Startwert und der Simulationsdauer ab, daher ist Ordnung nicht garantiert. Wenn wa = 0, steigt die Ordnung nicht an. Im Modell gibt es kein Rauschen, daher ist kein Phasenübergang zu sehen. Die Ebene hat keine Wände, daher breitet sich der Schwarm frei aus. Das Modell beschreibt keine echten Vögel: Es misst weder ihre Geschwindigkeit, ihr Sichtfeld noch ihre Ermüdung.</p>
 </section>
 <section id="izvori">
 <h2>Quellen</h2>

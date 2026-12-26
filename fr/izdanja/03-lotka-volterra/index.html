@@ -12,6 +12,7 @@
 <link rel="alternate" hreflang="es" href="../../../es/izdanja/03-lotka-volterra/index.html">
 <link rel="alternate" hreflang="ru" href="../../../ru/izdanja/03-lotka-volterra/index.html">
 <link rel="stylesheet" href="../../../sajt/sajt.css">
+<link rel="icon" type="image/svg+xml" href="../../../sajt/ikonica.svg">
 </head>
 <body>
 <header class="glava"><a href="../../index.html">Rast · atlas des formes vivantes</a><span>Édition 03 · Croissance et populations</span></header>
@@ -28,7 +29,7 @@
 <h2>Comment le modèle fonctionne</h2>
 <p>Lorsqu'une espèce se nourrit d'une autre, l'effectif des deux peut croître et décroître au rythme l'une de l'autre, et le prédateur est en retard sur la proie. <a data-vidi="lotka1920" href="#izvori">Lotka (1920)</a> a analysé ces relations rythmiques et oscillatoires dans un système où une espèce se nourrit d'une autre, et <a data-vidi="volterra1926" href="#izvori">Volterra (1926)</a> a décrit mathématiquement les fluctuations des effectifs d'espèces vivant ensemble. Les équations portent les deux noms.</p>
 <p>Le modèle comporte quatre termes. La proie <i>x</i> sans prédateur croît au taux α. Le terme β·<i>x</i>·<i>y</i> est la perte de proie lors des rencontres : les rencontres sont proportionnelles au nombre de proies et au nombre de prédateurs. Le prédateur <i>y</i> reçoit δ·<i>x</i>·<i>y</i> de ces mêmes rencontres, et sans proie il décroît au taux γ.</p>
-<p>Le prédateur est en retard car il ne croît que lorsque la proie est abondante. Lorsque la proie augmente, le prédateur trouve de la nourriture et se multiplie ; la prédation accrue décime la proie ; le prédateur alors affamé décroît, et la proie repousse. L'équilibre est le point (γ/δ, α/β) où les deux dérivées sont nulles : qui en part, y reste.</p>
+<p>Le prédateur est en retard car il ne croît que lorsque la proie est abondante. Lorsque la proie augmente, le prédateur trouve de la nourriture et se multiplie ; la prédation accrue décime la proie ; le prédateur alors affamé décroît, et la proie repousse. L'équilibre est le point (γ/δ, α/β) où les deux dérivées sont nulles : une trajectoire qui commence en ce point y reste.</p>
 <p>Chaque autre trajectoire est une courbe fermée autour de l'équilibre. La raison est la quantité V = δ·<i>x</i> − γ·ln <i>x</i> + β·<i>y</i> − α·ln <i>y</i>, qui ne change pas le long de la solution : la trajectoire reste sur une « isohipse » de cette quantité et revient au point de départ. C'est pourquoi la taille du cercle dépend pour toujours de l'état initial. Près de l'équilibre, un cycle dure 2π/√(αγ).</p>
 <p>Quand tu modifies les paramètres : une α plus grande élève le nombre d'équilibre de prédateurs α/β, et une δ plus grande abaisse le nombre d'équilibre de proies γ/δ. Un départ proche de l'équilibre donne un petit cercle, dont le rythme est proche de 2π/√(αγ). Un départ éloigné donne un cercle allongé, avec un bond brutal de la proie et une longue chute. Le calcul sur l'image est la classique méthode de Runge–Kutta du quatrième ordre.</p>
 <p class="formula">d<i>x</i>/d<i>t</i> = α<i>x</i> − β<i>x</i><i>y</i> &nbsp;·&nbsp; d<i>y</i>/d<i>t</i> = δ<i>x</i><i>y</i> − γ<i>y</i></p>

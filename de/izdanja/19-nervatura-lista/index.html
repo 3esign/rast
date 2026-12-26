@@ -12,12 +12,13 @@
 <link rel="alternate" hreflang="es" href="../../../es/izdanja/19-nervatura-lista/index.html">
 <link rel="alternate" hreflang="ru" href="../../../ru/izdanja/19-nervatura-lista/index.html">
 <link rel="stylesheet" href="../../../sajt/sajt.css">
+<link rel="icon" type="image/svg+xml" href="../../../sajt/ikonica.svg">
 </head>
 <body>
 <header class="glava"><a href="../../index.html">Rast · atlas lebendiger Formen</a><span>Ausgabe 19 · Pflanzen</span></header>
 <main class="izdanje">
 <h1>Blattnervatur: Adern, die dem Hormon folgen</h1>
-<p class="uvod">Das Blatt ist eine Ellipse, und darin liegen die Auxin-Quellen. Die Adern wachsen von der Blattbasis zu den Quellen, verzweigen sich und schließen sich bei geschlossener Nervatur zu Schleifen. Verschieben Sie die Anzahl der Quellen, den Aussterbering, die maximale Schrittzahl, den Samen und die Art der Nervatur.</p>
+<p class="uvod">Das Blatt ist eine Ellipse, und darin liegen die Auxin-Quellen. Die Adern wachsen von der Blattbasis zu den Quellen, verzweigen sich und schließen sich bei geschlossener Nervatur zu Schleifen. Verschieben Sie die Anzahl der Quellen, den Ring des Verschwindens, die maximale Schrittzahl, den Startwert und die Art der Nervatur.</p>
 <div class="radni">
 <div class="pano">
 <section id="prikaz" aria-label="Modellanzeige"></section>
@@ -29,7 +30,7 @@
 <p>Das Blatt ist die Ellipse x²/a² + y²/b² ≤ 1, und die Wurzel der Ader ist seine Basis. Im Blatt sind Punkte vorgegeben – Hormonquellen (Auxin). Jede Quelle zieht Adern an: Der ihr am nächsten liegende Knoten wächst um einen Schritt D auf sie zu, und eine Quelle verschwindet, wenn eine Ader näher als dk an sie herankommt. So suchen die Adern das Hormon, und das Netzwerk entsteht ohne vorgegebenen Plan. <a data-vidi="runions2005" href="#izvori">Runions und Mitarbeiter (2005)</a> führten einen Algorithmus ein, bei dem Auxin-Quellen die nächsten Aderenspitzen anziehen, sodass sich das Adernetz verzweigt und zu Schleifen schließt, während das Blatt wächst.</p>
 <p>Bei offener Nervatur zieht eine Quelle nur den nächsten Knoten an, sodass sich das Netzwerk nur verzweigt. Bei geschlossener Nervatur zieht sie mehrere Knoten an – das sind relative Nachbarn: Ein Knoten ist ein relativer Nachbar einer Quelle, wenn kein anderer Knoten gleichzeitig näher an der Quelle und näher an dem Knoten liegt. Deshalb kann eine Quelle gleichzeitig zwei oder drei Spitzen ziehen. Wenn eine solche Quelle verschwindet, verbinden sich neue Knoten, die ihre Nachbarn in diesem Schritt erzeugt haben, durch zusätzliche Adern – das sind die roten Querverbindungen, die Schleifen schließen.</p>
 <p>Ein Knoten wächst in zwei Fällen nicht. Wenn ihn mehrere Quellen in verschiedene Richtungen ziehen und sich die Anziehungen aufheben (die Länge der Summe der Einheitsvektoren ist kleiner als 0,2), ruht der Knoten. Wenn die neue Position näher als D/2 an einem alten Knoten läge, ist die Position besetzt und der Knoten wächst nicht. Beide Regeln schützen das Netzwerk vor Überlappungen.</p>
-<p>Der Parameter dk bestimmt den Aussterbering: Ein größerer dk bedeutet, dass eine Quelle früher verschwindet, sodass es weniger Knoten und Spitzen gibt. Die Gesamtlänge der Adern nimmt im Durchschnitt ab, aber bei geschlossener Nervatur kann ein einzelnes Netzwerk auch länger sein. Mehr Quellen ergeben ein dichteres Netzwerk. Die Aderndicke folgt der Anzahl der Knoten, die sie trägt (die Wurzel trägt alle), und das ist ein Zählen im Modell, keine Messung des Hormonflusses.</p>
+<p>Der Parameter dk bestimmt den Ring des Verschwindens: Ein größerer dk bedeutet, dass eine Quelle früher verschwindet, sodass es weniger Knoten und Spitzen gibt. Die Gesamtlänge der Adern nimmt im Durchschnitt ab, aber bei geschlossener Nervatur kann ein einzelnes Netzwerk auch länger sein. Mehr Quellen ergeben ein dichteres Netzwerk. Die Aderndicke folgt der Anzahl der Knoten, die sie trägt (die Wurzel trägt alle), und das ist ein Zählen im Modell, keine Messung des Hormonflusses.</p>
 <p class="formula">Neue Position: <i>v</i>′ = <i>v</i> + <i>D</i>·<i>z</i>/|<i>z</i>|, wobei <i>z</i> = Σ<sub><i>s</i> ∈ <i>A</i>(<i>v</i>)</sub> (<i>s</i> − <i>v</i>)/|<i>s</i> − <i>v</i>|, und der Knoten wächst nur, wenn |<i>z</i>| ≥ 0,2. Blatt: <i>x</i>²/<i>a</i>² + <i>y</i>²/<i>b</i>² ≤ 1.</p>
 </section>
 <section id="provera">
@@ -39,14 +40,14 @@
 <li>Eine Quelle bei (0, 5) und ein Knoten bei (0, 0) ergeben in einem Schritt den Knoten (0, 1).</li>
 <li>Knoten (0, 0) und (2, 0) mit der Quelle (1; 1,2): offene Nervatur ergibt einen neuen Knoten, geschlossene zwei und eine Schleife [2, 3].</li>
 <li>Eine Quelle (0, 5) ergibt eine Kette von 6 Knoten in 5 Schritten, und maxKoraka 3 und 0 stoppen das Wachstum.</li>
-<li>Für das manuelle Beispiel [5, 3, 1, 1, 1] stimmt der Verlauf mit der Berechnung über Eltern überein, und die Länge beträgt 12 mit Schleife und 7 ohne sie.</li>
+<li>Für das manuelle Beispiel [5, 3, 1, 1, 1] stimmt der Fluss mit der Berechnung über Eltern überein, und die Länge beträgt 12 mit Schleife und 7 ohne sie.</li>
 <li>Bei den Standardwerten hat das Netzwerk 291 Knoten, 59 Schleifen und eine Länge von 33,13.</li>
 </ul>
 </section>
 <section id="granice">
 <h2>Grenzen des Modells</h2>
 <p class="oznaka">Ein Modell, kein Organismus.</p>
-<p>Das Blatt wächst nicht: Die Ellipse ist von Anfang an gleich und alle Quellen existieren sofort, während der ursprüngliche Algorithmus Quellen in ein wachsendes Blatt hinzufügt. Die Quellen sind zufällig aus einem Generator. Die Schleifenregel (relative Nachbarn und Verbinden neuer Knoten) ist vereinfacht, und es wird nicht behauptet, dass sie dieselbe ist wie in der ursprünglichen Arbeit. Die Gleichgewichtsbedingungen (|z| &lt; 0,2) und die Besetzungsregel (D/2) sind Regeln dieses Modells, nicht des ursprünglichen. Es gibt keinen Hormonfluss und keine Trägerproteine, die Form ist eine flache Ellipse, und das Ergebnis hängt vom Samen ab.</p>
+<p>Das Blatt wächst nicht: Die Ellipse ist von Anfang an gleich und alle Quellen existieren sofort, während der ursprüngliche Algorithmus Quellen in ein wachsendes Blatt hinzufügt. Die Quellen sind zufällig aus einem Generator. Die Schleifenregel (relative Nachbarn und Verbinden neuer Knoten) ist vereinfacht, und es wird nicht behauptet, dass sie dieselbe ist wie in der ursprünglichen Arbeit. Die Gleichgewichtsbedingungen (|z| &lt; 0,2) und die Besetzungsregel (D/2) sind Regeln dieses Modells, nicht des ursprünglichen. Es gibt keinen Hormonfluss und keine Trägerproteine, die Form ist eine flache Ellipse, und das Ergebnis hängt vom Startwert ab.</p>
 </section>
 <section id="izvori">
 <h2>Quellen</h2>

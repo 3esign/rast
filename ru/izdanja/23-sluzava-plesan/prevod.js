@@ -12,7 +12,7 @@ window.RAST_PREVOD = {
  "opc": {},
  "pre": [],
  "tekst": {
-  "Mreža sluzave plesni: mreža {1} × {2}, izvora hrane {3}, koraka {4}, γ = {5}; žive cevi su deblje": "Сеть слизистого плесени: сеть {1} × {2}, источников пищи {3}, шагов {4}, γ = {5}; живые трубы — толстые",
+  "Mreža sluzave plesni: mreža {1} × {2}, izvora hrane {3}, koraka {4}, γ = {5}; žive cevi su deblje": "Сеть слизевика: сеть {1} × {2}, источников пищи {3}, шагов {4}, γ = {5}; живые трубы — толстые",
   "Ukupno cevi": "Всего труб",
   "Živih cevi": "Живых труб",
   "Dužina živih cevi": "Длина живых труб",

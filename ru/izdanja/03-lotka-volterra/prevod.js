@@ -13,7 +13,7 @@ window.RAST_PREVOD = {
  "opc": {
   "prikaz": {
    "faza": "Фазовая плоскость",
-   "vreme": "Поток во времени"
+   "vreme": "Ход во времени"
   }
  },
  "pre": [],
@@ -24,6 +24,6 @@ window.RAST_PREVOD = {
   "Period malih oscilacija": "Период малых колебаний",
   "Najveći plen": "Максимальная жертва",
   "Najveći lovac": "Максимальный хищник",
-  "Tok u vremenu: punom linijom plen, crtkanom lovac; alfa {1}, beta {2}, gama {3}, delta {4}, početni plen {5}, početni lovac {6}": "Поток во времени: сплошной линией жертва, пунктиром хищник; альфа {1}, бета {2}, гамма {3}, дельта {4}, начальная жертва {5}, начальный хищник {6}"
+  "Tok u vremenu: punom linijom plen, crtkanom lovac; alfa {1}, beta {2}, gama {3}, delta {4}, početni plen {5}, početni lovac {6}": "Ход во времени: сплошной линией жертва, пунктиром хищник; альфа {1}, бета {2}, гамма {3}, дельта {4}, начальная жертва {5}, начальный хищник {6}"
  }
 };

@@ -16,7 +16,7 @@ window.RAST_PREVOD = {
  },
  "pre": [],
  "tekst": {
-  "Bočni pogled ljušture: krugovi preseka navoja od vrha ka ušću i spoljni obris (W = {1}, D = {2}, T = {3}, {4} navoja).": "Seitenansicht der Schnecke: Kreisquerschnitte der Windungen von der Spitze bis zur Mündung und äußerer Umriss (W = {1}, D = {2}, T = {3}, {4} Windungen).",
+  "Bočni pogled ljušture: krugovi preseka navoja od vrha ka ušću i spoljni obris (W = {1}, D = {2}, T = {3}, {4} navoja).": "Seitenansicht der Schale: Kreisquerschnitte der Windungen von der Spitze bis zur Mündung und äußerer Umriss (W = {1}, D = {2}, T = {3}, {4} Windungen).",
   "Rast navoja W": "Windungswachstum W",
   "Ugao spirale": "Spiralwinkel",
   "Rast prečnika": "Durchmesserwachstum",

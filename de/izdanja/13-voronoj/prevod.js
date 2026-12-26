@@ -2,7 +2,7 @@
 window.RAST_PREVOD = {
  "par": {
   "n": "Anzahl der Orte",
-  "seme": "Samen",
+  "seme": "Startwert",
   "lloyd": "Lloyd-Schritte",
   "prikaz": "Darstellung"
  },
@@ -15,13 +15,13 @@ window.RAST_PREVOD = {
  },
  "pre": [],
  "tekst": {
-  "Voronojeve ćelije u pravougaoniku {1} × {2}: {3} mesta, seme {4}, {5} Lojdovih koraka, prikaz ćelija": "Voronoische Zellen im Rechteck {1} × {2}: {3} Orte, Samen {4}, {5} Lloyd-Schritte, Darstellung der Zellen",
+  "Voronojeve ćelije u pravougaoniku {1} × {2}: {3} mesta, seme {4}, {5} Lojdovih koraka, prikaz ćelija": "Voronoi-Zellen im Rechteck {1} × {2}: {3} Orte, Startwert {4}, {5} Lloyd-Schritte, Darstellung der Zellen",
   "Broj ćelija": "Anzahl der Zellen",
   "Srednja površina": "Mittlere Fläche",
   "Energija na početku": "Energie am Anfang",
   "Energija na kraju": "Energie am Ende",
   "Odnos kraj/početak": "Verhältnis Ende/Anfang",
   "Šestostrane ćelije": "Sechseckige Zellen",
-  "Voronojeve ćelije u pravougaoniku {1} × {2}: {3} mesta, seme {4}, {5} Lojdovih koraka, prikaz putanja mesta": "Voronoische Zellen im Rechteck {1} × {2}: {3} Orte, Samen {4}, {5} Lloyd-Schritte, Darstellung der Pfade der Orte"
+  "Voronojeve ćelije u pravougaoniku {1} × {2}: {3} mesta, seme {4}, {5} Lojdovih koraka, prikaz putanja mesta": "Voronoi-Zellen im Rechteck {1} × {2}: {3} Orte, Startwert {4}, {5} Lloyd-Schritte, Darstellung der Pfade der Orte"
  }
 };

@@ -12,6 +12,7 @@
 <link rel="alternate" hreflang="es" href="../../../es/izdanja/13-voronoj/index.html">
 <link rel="alternate" hreflang="ru" href="../../../ru/izdanja/13-voronoj/index.html">
 <link rel="stylesheet" href="../../../sajt/sajt.css">
+<link rel="icon" type="image/svg+xml" href="../../../sajt/ikonica.svg">
 </head>
 <body>
 <header class="glava"><a href="../../index.html">Rast · atlas of living forms</a><span>Edition 13 · Forms</span></header>
@@ -26,7 +27,7 @@
 <div class="tekst">
 <section id="objasnjenje">
 <h2>How the model works</h2>
-<p>Each site <i>s</i><sub>i</sub> gets its own cell: all points <i>q</i> that are closer to it than to any other site. <a data-vidi="honda1978" href="#izvori">Honda (1978)</a> described two-dimensional cellular shears as Dirichlet domains, that is, Voronoi partition of the plane, and compared them with tissue.</p>
+<p>Each site <i>s</i><sub>i</sub> gets its own cell: all points <i>q</i> that are closer to it than to any other site. <a data-vidi="honda1978" href="#izvori">Honda (1978)</a> described two-dimensional cellular patterns as Dirichlet domains, that is, Voronoi partition of the plane, and compared them with tissue.</p>
 <p>The rule is the nearest point. The condition “closer to site <i>i</i> than to site <i>j</i>” is a half-plane, so the cell is the intersection of half-planes and the rectangle. That is why every cell is convex. Cells touch only along edges and do not overlap, and every point of the rectangle belongs to exactly one cell, so the sum of areas gives <i>w</i>·<i>h</i>.</p>
 <p>A Lloyd step moves each site to the centroid of its cell. Energy is the sum of integrals of squared distance over cells, and the centroid is the point that makes that integral smallest on its cell. That is why energy does not grow during a step, and cells become more uniform. A step does not promise hexagonal cells.</p>
 <p>The number of sites <i>n</i> changes cell density: average area is <i>w</i>·<i>h</i>/<i>n</i>. The seed changes the initial arrangement of sites. With each Lloyd step, sites move toward the centers of their cells and energy falls, and path display shows where each site started and where it ended.</p>

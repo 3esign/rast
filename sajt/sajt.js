@@ -11,6 +11,9 @@
   var podaci = window.RAST_IZDANJA;
   var gotova = ((podaci && podaci.gotova) || []).slice().sort(function (a, b) { return a.rb - b.rb; });
 
+  var brojIzdanja = document.querySelector('[data-broj-izdanja]');
+  if (brojIzdanja && podaci) brojIzdanja.textContent = String(gotova.length);
+
   var poznati = {};
   gotova.forEach(function (iz) {
     String(iz.putanja).split('/').forEach(function (deo) {
@@ -35,6 +38,14 @@
     return '';
   }
 
+  /* An issue not yet translated (sr: true in this language's list) opens on the Serbian page, from the site root. */
+  function adresa(iz, odJezika) { return (iz.sr ? KOREN : odJezika) + iz.putanja; }
+  function imeIzvora() {
+    var s = window.RAST_JEZICI || [];
+    for (var i = 0; i < s.length; i++) if (s[i].kod === 'sr') return s[i];
+    return { kod: 'sr', lang: 'sr-Latn', ime: 'sr' };
+  }
+
   function uKontroli(cvor) {
     if (!cvor || cvor.nodeType !== 1) return false;
     return !!(cvor.closest('input, select, textarea, button') || cvor.isContentEditable);
@@ -48,7 +59,12 @@
     var sadasnji = document.documentElement.lang;
     var nav = el('nav', { id: 'jezici', 'aria-label': t('jezici.aria') });
     var ovaj = null;
+    var ovoIzdanje = folder(STRANA);
     spisak.forEach(function (j) {
+      if (ovoIzdanje && j.nema && j.nema.indexOf(ovoIzdanje) >= 0) {
+        nav.appendChild(el('span', { 'data-jezik-nema': j.kod, lang: j.lang, 'aria-disabled': 'true' }, j.ime));
+        return;
+      }
       var a = el('a', {
         'data-jezik': j.kod,
         hreflang: j.lang,
@@ -72,7 +88,7 @@
       if (!odrediste) return;
       if (uKontroli(e.target) || uKontroli(document.activeElement)) return;
       e.preventDefault();
-      window.location.assign('../../' + odrediste.putanja);
+      window.location.assign(adresa(odrediste, '../../'));
     }, true);
   }
 
@@ -93,7 +109,7 @@
 
     if (prethodno) {
       nav.appendChild(el('a', {
-        rel: 'prev', href: '../../' + prethodno.putanja, title: prethodno.naslov,
+        rel: 'prev', href: adresa(prethodno, '../../'), title: prethodno.naslov,
         'aria-label': t('put.prethodno.izdanje') + ': ' + prethodno.naslov
       }, t('put.prethodno')));
     }
@@ -101,7 +117,7 @@
     nav.appendChild(el('a', { 'data-atlas': '', href: '../../index.html#grana-' + svoje.grana }, t('put.atlas')));
     if (sledece) {
       nav.appendChild(el('a', {
-        rel: 'next', href: '../../' + sledece.putanja, title: sledece.naslov,
+        rel: 'next', href: adresa(sledece, '../../'), title: sledece.naslov,
         'aria-label': t('put.sledece.izdanje') + ': ' + sledece.naslov
       }, t('put.sledece')));
     }
@@ -464,12 +480,15 @@
 
   function kartica(iz) {
     var ime = folder(iz.putanja);
-    var a = el('a', { 'class': 'kartica', 'data-izdanje': ime, href: iz.putanja });
+    var a = el('a', { 'class': 'kartica', 'data-izdanje': ime, href: adresa(iz, '') });
     var slikica = el('span', { 'class': 'slikica', 'aria-hidden': 'true' });
     a.appendChild(slikica);
     a.appendChild(el('span', { 'class': 'rb' }, dveCifre(iz.rb)));
-    a.appendChild(el('strong', {}, iz.naslov));
-    a.appendChild(el('span', { 'class': 'sazetak' }, iz.sazetak));
+    var izv = iz.sr ? imeIzvora() : null;
+    if (izv) { a.setAttribute('hreflang', izv.lang); a.setAttribute('data-izvorni', izv.kod); }
+    a.appendChild(el('strong', izv ? { lang: izv.lang } : {}, iz.naslov));
+    a.appendChild(el('span', izv ? { 'class': 'sazetak', lang: izv.lang } : { 'class': 'sazetak' }, iz.sazetak));
+    if (izv) a.appendChild(el('span', { 'class': 'izvorni-jezik', lang: izv.lang }, izv.ime));
     slikica.posao = { folder: ime, cvor: slikica };
     return a;
   }

@@ -12,12 +12,13 @@
 <link rel="alternate" hreflang="es" href="../../../es/izdanja/22-metabolizam/index.html">
 <link rel="alternate" hreflang="ru" href="../../../ru/izdanja/22-metabolizam/index.html">
 <link rel="stylesheet" href="../../../sajt/sajt.css">
+<link rel="icon" type="image/svg+xml" href="../../../sajt/ikonica.svg">
 </head>
 <body>
 <header class="glava"><a href="../../index.html">Rast · atlas lebendiger Formen</a><span>Ausgabe 22 · Wachstum und Populationen</span></header>
 <main class="izdanje">
 <h1>Körpergröße und Stoffwechsel: Verbrauch wächst langsamer als die Masse</h1>
-<p class="uvod">Zwei doppelt logaritmische Diagramme zeigen den Verbrauch gegenüber der Masse und den spezifischen Verbrauch gegenüber der Masse. Verschieben Sie den Exponenten, die Anzahl der Punkte, die Streuung und den Samen, und beobachten Sie, wie sich die geschätzte Gerade von der vorgegebenen abweicht.</p>
+<p class="uvod">Zwei doppelt logaritmische Diagramme zeigen den Verbrauch gegenüber der Masse und den spezifischen Verbrauch gegenüber der Masse. Verschieben Sie den Exponenten, die Anzahl der Punkte, die Streuung und den Startwert, und beobachten Sie, wie sich die geschätzte Gerade von der vorgegebenen abweicht.</p>
 <div class="radni">
 <div class="pano">
 <section id="prikaz" aria-label="Modellanzeige"></section>
@@ -26,9 +27,9 @@
 <div class="tekst">
 <section id="objasnjenje">
 <h2>Wie das Modell funktioniert</h2>
-<p>Das Modell nimmt an, dass der Energieverbrauch eines Körpers der Masse <i>M</i> gleich ist mit <i>B</i> = <i>B</i><sub>0</sub>·<i>M</i><sup>b</sup>. Im log-log-Verhältnis ist das eine Gerade: ln <i>B</i> = ln <i>B</i><sub>0</sub> + <i>b</i>·ln <i>M</i>, daher ist die Steigung der Gerade genau der Exponent <i>b</i>. Der Exponent 1 bedeutet einen Verbrauch proportional zur Masse, der Exponent 2/3 proportional zur Körperoberfläche (Masse hoch 2/3), und der Exponent von etwa 3/4 ist derjenige, der Gegenstand dieser Seite ist. <a data-vidi="kleiber1932" href="#izvori">Kleiber (1932)</a> hat durch Messungen gezeigt, dass der Energieverbrauch mit der Körpermasse als Potenz mit einem Exponenten von etwa 3/4 wächst.</p>
+<p>Das Modell nimmt an, dass der Energieverbrauch eines Körpers der Masse <i>M</i> gleich ist mit <i>B</i> = <i>B</i><sub>0</sub>·<i>M</i><sup>b</sup>. Im log-log-Maßstab ist das eine Gerade: ln <i>B</i> = ln <i>B</i><sub>0</sub> + <i>b</i>·ln <i>M</i>, daher ist die Steigung der Gerade genau der Exponent <i>b</i>. Der Exponent 1 bedeutet einen Verbrauch proportional zur Masse, der Exponent 2/3 proportional zur Körperoberfläche (Masse hoch 2/3), und der Exponent von etwa 3/4 ist derjenige, der Gegenstand dieser Seite ist. <a data-vidi="kleiber1932" href="#izvori">Kleiber (1932)</a> hat durch Messungen gezeigt, dass der Energieverbrauch mit der Körpermasse als Potenz mit einem Exponenten von etwa 3/4 wächst.</p>
 <p>Der spezifische Verbrauch ist <i>B</i>/<i>M</i> = <i>B</i><sub>0</sub>·<i>M</i><sup>b−1</sup>. Daher nimmt er für <i>b</i> &lt; 1 mit der Masse ab, für <i>b</i> = 1 ist er konstant, und für <i>b</i> &gt; 1 wächst er. Auf dem unteren Diagramm ist das eine Gerade mit der Steigung <i>b</i> − 1.</p>
-<p>Der Exponent wird durch gewöhnliche lineare Regression von ln <i>B</i> auf ln <i>M</i> über die Punkte des Generators geschätzt. Der Standardfehler <code>se</code> gibt an, wie unsicher die Steigung ist, und <i>R</i>², wie eng die Punkte um die Gerade liegen. Der Parameter <code>sum</code> fügt Streuung um das Gesetz hinzu, <code>n</code> ändert die Anzahl der Punkte, und <code>seme</code> eine andere Folge von Zufallszahlen. Mehr Streuung und weniger Punkte ergeben eine unsicherere Schätzung, nicht ein anderes Gesetz: das vorgegebene Gesetz bleibt gleich, und die geschätzte Gerade ist selten.</p>
+<p>Der Exponent wird durch gewöhnliche lineare Regression von ln <i>B</i> auf ln <i>M</i> über die Punkte des Generators geschätzt. Der Standardfehler <code>se</code> gibt an, wie unsicher die Steigung ist, und <i>R</i>², wie eng die Punkte um die Gerade liegen. Der Parameter <code>sum</code> fügt Streuung um das Gesetz hinzu, <code>n</code> ändert die Anzahl der Punkte, und <code>seme</code> eine andere Folge von Zufallszahlen. Mehr Streuung und weniger Punkte ergeben eine unsicherere Schätzung, nicht ein anderes Gesetz: das vorgegebene Gesetz bleibt ocker, und die geschätzte Gerade rostfarben.</p>
 <p class="formula"><i>B</i> = <i>B</i><sub>0</sub>·<i>M</i><sup>b</sup>, und <i>B</i>/<i>M</i> = <i>B</i><sub>0</sub>·<i>M</i><sup>b−1</sup>.</p>
 </section>
 <section id="provera">

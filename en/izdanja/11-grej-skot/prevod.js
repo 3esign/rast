@@ -10,13 +10,13 @@ window.RAST_PREVOD = {
  "jed": {},
  "opc": {
   "prikaz": {
-   "sara": "Spot v",
+   "sara": "Pattern v",
    "mapa": "F–k map"
   }
  },
  "pre": [],
  "tekst": {
-  "Šara v na mreži {1} × {2} posle {3} koraka: F = {4}, k = {5}": "Spot v on grid {1} × {2} after {3} steps: F = {4}, k = {5}",
+  "Šara v na mreži {1} × {2} posle {3} koraka: F = {4}, k = {5}": "Pattern v on grid {1} × {2} after {3} steps: F = {4}, k = {5}",
   "Granica k": "Removal boundary",
   "Ispod granice": "Below boundary",
   "ne": "no",

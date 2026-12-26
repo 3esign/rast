@@ -194,5 +194,66 @@ window.RAST_IZDANJA = {
    "putanja": "izdanja/23-sluzava-plesan/index.html"
   }
  ],
- "uPripremi": []
+ "uPripremi": [
+  {
+   "rb": 24,
+   "naslov": "Svici: kad se treptanje uskladi",
+   "grana": "kolektivi"
+  },
+  {
+   "rb": 25,
+   "naslov": "Talas dobrog gena: kako se korisna promena širi prostorom",
+   "grana": "kod"
+  },
+  {
+   "rb": 26,
+   "naslov": "Ostrvo i njegove vrste: ravnoteža dolazaka i nestanaka",
+   "grana": "populacije"
+  },
+  {
+   "rb": 27,
+   "naslov": "Jastreb i golub: kad se borba ne isplati",
+   "grana": "kolektivi"
+  },
+  {
+   "rb": 28,
+   "naslov": "Retke i česte vrste: Fišerov log-niz",
+   "grana": "populacije"
+  },
+  {
+   "rb": 29,
+   "naslov": "Mravi i dva mosta: kako trag bira put",
+   "grana": "kolektivi"
+  },
+  {
+   "rb": 30,
+   "naslov": "Šumski požar: rast i munja u ravnoteži",
+   "grana": "sare"
+  },
+  {
+   "rb": 31,
+   "naslov": "Nervni impuls: prag i paljenje",
+   "grana": "kod"
+  },
+  {
+   "rb": 32,
+   "naslov": "Mišić pod teretom: Hilova kriva sile i brzine",
+   "grana": "kod"
+  },
+  {
+   "rb": 33,
+   "naslov": "Razvrstavanje ćelija: kako lepljivost pravi red",
+   "grana": "sare"
+  },
+  {
+   "rb": 34,
+   "naslov": "Uzrasti i rast: Leslijeva matrica",
+   "grana": "populacije"
+  },
+  {
+   "rb": 35,
+   "naslov": "Domaćin i parazitoid: ljuljanje koje raste",
+   "grana": "populacije"
+  }
+ ]
 };

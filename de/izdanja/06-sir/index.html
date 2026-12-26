@@ -12,6 +12,7 @@
 <link rel="alternate" hreflang="es" href="../../../es/izdanja/06-sir/index.html">
 <link rel="alternate" hreflang="ru" href="../../../ru/izdanja/06-sir/index.html">
 <link rel="stylesheet" href="../../../sajt/sajt.css">
+<link rel="icon" type="image/svg+xml" href="../../../sajt/ikonica.svg">
 </head>
 <body>
 <header class="glava"><a href="../../index.html">Rast · atlas lebendiger Formen</a><span>Ausgabe 06 · Wachstum und Populationen</span></header>
@@ -29,7 +30,7 @@
 <p>β ist die Ansteckungsrate: Sie bestimmt, wie leicht sich die Infektion bei einem Treffen zwischen Infiziertem und Anfälligem überträgt. γ ist die Genesungsrate: der Anteil der Infizierten, der pro Zeiteinheit gesund wird und zu den Genesenen übergeht, daher ist 1/γ die durchschnittliche Krankheitsdauer. Anfällige verschwinden mit der Rate β·<i>s</i>·<i>i</i>, Infizierte bekommen ebenso viele hinzugefügt und verlieren γ·<i>i</i>; Genesene wachsen genau so stark, wie Infizierte verschwinden.</p>
 <p>Es gibt immer mehr Infizierte, solange β·<i>s</i> größer als γ ist, denn dann kommt jedem Infizierten mehr neue hinzu, als genesen. Da die Basisreproduktionszahl R<sub>0</sub> = β/γ ist, ist diese Bedingung dasselbe wie <i>s</i> größer als 1/R<sub>0</sub>. Am Anfang ist <i>s</i> = <i>s</i><sub>0</sub>, daher ist die Schwelle R<sub>0</sub>·<i>s</i><sub>0</sub> = 1: darüber wächst die Epidemie, darunter gibt es immer weniger Infizierte. Im Verlauf der Krankheit werden weniger Anfällige, daher sinkt β·<i>s</i> auf γ ab.</p>
 <p>Der Höhepunkt kommt genau dann, wenn <i>s</i> auf 1/R<sub>0</sub> fällt. Dann ist β·<i>s</i> = γ, also d<i>i</i>/d<i>t</i> = 0 und die Kurve der Infizierten hört auf zu wachsen: Vor diesem Punkt steckt jeder Infizierte im Durchschnitt mehr als einen neuen an, danach weniger als einen. Deshalb ist die Linie bei 1/R<sub>0</sub> eine horizontale Linie über der Kurve der Anfälligen: Sobald die Kurve sie schneidet, sind die Infizierten am Höhepunkt.</p>
-<p>Die Epidemie klingt ab, obwohl noch Anfällige da sind, weil sich die Infizierten dann schneller erholen, als neue Anfällige finden. Jeder Infizierte steckt im Durchschnitt weniger als einen an, daher werden es immer weniger, und die Infektion erlischt von selbst. <a data-vidi="kermack1927" href="#izvori">Kermack und McKendrick (1927)</a> stellten die mathematische Theorie der Verbreitung von Infektionen in einer geschlossenen Population auf und zeigten, dass eine Epidemie enden kann, bevor alle Anfälligen angesteckt sind.</p>
+<p>Die Epidemie klingt ab, obwohl noch Anfällige da sind, weil sich die Infizierten dann schneller erholen, als sie neue Anfällige finden. Jeder Infizierte steckt im Durchschnitt weniger als einen an, daher werden es immer weniger, und die Infektion erlischt von selbst. <a data-vidi="kermack1927" href="#izvori">Kermack und McKendrick (1927)</a> stellten die mathematische Theorie der Verbreitung von Infektionen in einer geschlossenen Population auf und zeigten, dass eine Epidemie enden kann, bevor alle Anfälligen angesteckt sind.</p>
 <p class="formula">d<i>s</i>/d<i>t</i> = −β·<i>s</i>·<i>i</i>, d<i>i</i>/d<i>t</i> = β·<i>s</i>·<i>i</i> − γ·<i>i</i>, d<i>r</i>/d<i>t</i> = γ·<i>i</i>; <i>s</i> + <i>i</i> + <i>r</i> = 1, R<sub>0</sub> = β/γ, und <i>s</i><sup>∞</sup> ist der Anteil der Anfälligen am Ende.</p>
 </section>
 <section id="provera">
@@ -39,7 +40,7 @@
 <li>Die Basisreproduktionszahl ist 2,5, und die Ableitung im Punkt (0,9; 0,1) ist (−0,045; 0,025; 0,02).</li>
 <li>Die Lösung stimmt mit einer unabhängigen Berechnung nach Runge–Kutta vierter Ordnung auf 10⁻⁹ überein; s + i + r = 1 auf 10⁻¹²; s nimmt nur ab, r nimmt nur zu.</li>
 <li>Die Größe s + i − ln(s)/R₀ ändert sich entlang der Lösung nicht (10⁻⁸).</li>
-<li>Der Höhepunkt nach Formel stimmt mit dem Maximum in der Lösung überein (10⁻⁶).</li>
+<li>Der Höhepunkt nach Formel stimmt mit dem Maximum von i in der Lösung überein (10⁻⁶).</li>
 <li>Der endgültige Anteil der Anfälligen löst seine Gleichung und stimmt mit dem Ende der langen Lösung überein (10⁻⁵); für R₀ = 2 stecken sich etwa 79,7 % der Bevölkerung an.</li>
 <li>Unter der Schwelle (R₀·s₀ &lt; 1) gibt es nur immer weniger Infizierte.</li>
 </ul>

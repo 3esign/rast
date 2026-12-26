@@ -12,12 +12,13 @@
 <link rel="alternate" hreflang="es" href="../../../es/izdanja/21-preobrazaji-oblika/index.html">
 <link rel="alternate" hreflang="ru" href="../../../ru/izdanja/21-preobrazaji-oblika/index.html">
 <link rel="stylesheet" href="../../../sajt/sajt.css">
+<link rel="icon" type="image/svg+xml" href="../../../sajt/ikonica.svg">
 </head>
 <body>
 <header class="glava"><a href="../../index.html">Rast · atlas lebendiger Formen</a><span>Ausgabe 21 · Formen</span></header>
 <main class="izdanje">
 <h1>Formtransformationen: wenn sich ein Netz krümmt, krümmt sich auch die Form</h1>
-<p class="uvod">Du siehst ein rechteckiges Netz und einen Umriss, dünn gezeichnet, und darüber dasselbe Netz und denselben Umriss nach einer quadratischen Verwandlung der Stärke 0,6: die waagerechten Linien haben sich gebogen, und der Umriss ist gekrümmt. Wähle die Verwandlungsart, verschiebe die Stärke und die Netzmasche oder zeige nur die verwandelte Form an.</p>
+<p class="uvod">Du siehst ein rechteckiges Netz und einen Umriss, dünn gezeichnet, und darüber dasselbe Netz und denselben Umriss nach einer quadratischen Transformation der Stärke 0,6: die waagerechten Linien haben sich gebogen, und der Umriss ist gekrümmt. Wähle die Transformationsart, verschiebe die Stärke und die Netzdichte oder zeige nur die transformierte Form an.</p>
 <div class="radni">
 <div class="pano">
 <section id="prikaz" aria-label="Modellanzeige"></section>
@@ -26,11 +27,11 @@
 <div class="tekst">
 <section id="objasnjenje">
 <h2>Wie das Modell funktioniert</h2>
-<p>Der Umriss einer Art und der Umriss einer verwandten Art werden durch eine Verwandlung der gesamten Ebene verknüpft. <a data-vidi="thompson1917" href="#izvori">Thompson (1917)</a> führte den Vergleich der Formen verwandter Arten durch eine Verwandlung des Koordinatnetzes ein. In diesem Modell durchlaufen Netz und Umriss dieselbe Funktion: jeder Punkt (<i>x</i>, <i>y</i>) geht in <i>T</i>(<i>x</i>, <i>y</i>), sodass sich Netz und Umriss gemeinsam bewegen. Wenn sich das Netz krümmt, krümmt sich auch die Form.</p>
-<p>Schieben und Strecken sind affine Verwandlungen. Das Schieben addiert 2·<i>t</i>·<i>y</i> zu <i>x</i>, und das Strecken multipliziert <i>x</i> mit 1 + <i>t</i> und teilt <i>y</i> durch 1 + <i>t</i>. Eine affine Verwandlung bildet eine gerade Linie auf eine gerade Linie ab, sodass die Netzlinien gerade bleiben: Schieben verzerrt sie, und Strecken verlängert die Felder. Quadratische und polare Verwandlungen sind nichtlinear. Die quadratische Verwandlung lässt <i>x</i> unverändert und addiert 0,25·<i>t</i>·<i>x</i><sup>2</sup> zu <i>y</i>, sodass senkrechte Linien senkrecht bleiben und waagerechte sich zu Parabeln krümmen. Die polare Verwandlung dreht jeden Punkt um den Koordinatenursprung um den Winkel 0,5·<i>t</i>·<i>r</i>, wobei <i>r</i> sein Abstand vom Ursprung ist: Punkte weiter vom Ursprung drehen sich stärker, sodass sich das Netz windet.</p>
-<p>Die Stärke <i>t</i> = 0 ist die Identität: Netz und Umriss bewegen sich nicht. Mit wachsendem <i>t</i> wächst die Abweichung von der Ausgangsform. Die Verwandlungsart bestimmt, ob das Netz gerade bleibt oder sich krümmt. Die Masche ändert nur die Anzahl der Netzfelder, nicht die Form.</p>
-<p>Alle vier Verwandlungen erhalten die Fläche. Schieben und Strecken haben die Determinante 1: 1·1 und (1 + <i>t</i>)/(1 + <i>t</i>). Bei der quadratischen Verwandlung hängt der Versatz nur von <i>x</i> ab, sodass sich jede senkrechte Linie nur in der Höhe verschiebt. Ein Streifen zwischen zwei solchen Linien behält seine Breite und damit die Fläche. Die polare Verwandlung ist eine Drehung, und eine Drehung erhält den Abstand vom Ursprung und damit die Fläche. Daher zeigt die Anzeige dieselbe Fläche vor und nach der Verwandlung, während sich das Verhältnis von Breite und Höhe ändert.</p>
-<p>Die umgekehrte Verwandlung, die Inverse, gibt die Ausgangsform zurück. Das Schieben subtrahiert 2·<i>t</i>·<i>y</i>, das Strecken teilt <i>x</i> durch 1 + <i>t</i> und multipliziert <i>y</i> mit 1 + <i>t</i>, und die quadratische Verwandlung subtrahiert 0,25·<i>t</i>·<i>x</i><sup>2</sup>. Die polare Verwandlung dreht um −0,5·<i>t</i>·<i>r</i>: der Abstand <i>r</i> ist vor und nach der Verwandlung gleich, sodass der Winkel genau entgegengesetzt ist. Wenn die Inverse auf den verwandelten Umriss angewendet wird, erhält man den Ausgangsumriss zurück.</p>
+<p>Der Umriss einer Art und der Umriss einer verwandten Art werden durch eine Transformation der gesamten Ebene verknüpft. <a data-vidi="thompson1917" href="#izvori">Thompson (1917)</a> führte den Vergleich der Formen verwandter Arten durch eine Transformation des Koordinatennetzes ein. In diesem Modell durchlaufen Netz und Umriss dieselbe Funktion: jeder Punkt (<i>x</i>, <i>y</i>) geht in <i>T</i>(<i>x</i>, <i>y</i>) über, sodass sich Netz und Umriss gemeinsam bewegen. Wenn sich das Netz krümmt, krümmt sich auch die Form.</p>
+<p>Scherung und Strecken sind affine Transformationen. Die Scherung addiert 2·<i>t</i>·<i>y</i> zu <i>x</i>, und das Strecken multipliziert <i>x</i> mit 1 + <i>t</i> und teilt <i>y</i> durch 1 + <i>t</i>. Eine affine Transformation bildet eine gerade Linie auf eine gerade Linie ab, sodass die Netzlinien gerade bleiben: Scherung stellt sie schräg, und Strecken verlängert die Felder. Quadratische und polare Transformationen sind nichtlinear. Die quadratische Transformation lässt <i>x</i> unverändert und addiert 0,25·<i>t</i>·<i>x</i><sup>2</sup> zu <i>y</i>, sodass senkrechte Linien senkrecht bleiben und waagerechte sich zu Parabeln krümmen. Die polare Transformation dreht jeden Punkt um den Koordinatenursprung um den Winkel 0,5·<i>t</i>·<i>r</i>, wobei <i>r</i> sein Abstand vom Ursprung ist: Punkte weiter vom Ursprung drehen sich stärker, sodass sich das Netz windet.</p>
+<p>Die Stärke <i>t</i> = 0 ist die Identität: Netz und Umriss bewegen sich nicht. Mit wachsendem <i>t</i> wächst die Abweichung von der Ausgangsform. Die Transformationsart bestimmt, ob das Netz gerade bleibt oder sich krümmt. Die Dichte ändert nur die Anzahl der Netzfelder, nicht die Form.</p>
+<p>Alle vier Transformationen erhalten die Fläche. Scherung und Strecken haben die Determinante 1: 1·1 und (1 + <i>t</i>)/(1 + <i>t</i>). Bei der quadratischen Transformation hängt der Versatz nur von <i>x</i> ab, sodass sich jede senkrechte Linie nur in der Höhe verschiebt. Ein Streifen zwischen zwei solchen Linien behält seine Breite und damit die Fläche. Die polare Transformation ist eine Drehung, und eine Drehung erhält den Abstand vom Ursprung und damit die Fläche. Daher zeigt die Anzeige dieselbe Fläche vor und nach der Transformation, während sich das Verhältnis von Breite und Höhe ändert.</p>
+<p>Die umgekehrte Transformation, die Inverse, gibt die Ausgangsform zurück. Die Scherung subtrahiert 2·<i>t</i>·<i>y</i>, das Strecken teilt <i>x</i> durch 1 + <i>t</i> und multipliziert <i>y</i> mit 1 + <i>t</i>, und die quadratische Transformation subtrahiert 0,25·<i>t</i>·<i>x</i><sup>2</sup>. Die polare Transformation dreht um −0,5·<i>t</i>·<i>r</i>: der Abstand <i>r</i> ist vor und nach der Transformation gleich, sodass der Winkel genau entgegengesetzt ist. Wenn die Inverse auf den transformierten Umriss angewendet wird, erhält man den Ausgangsumriss zurück.</p>
 <p class="formula">Umriss: θ = 2π·<i>k</i>/<i>n</i>, <i>x</i> = 1,5·(cos θ − sin<sup>2</sup>θ/√2), <i>y</i> = 1,5·cos θ·sin θ, <i>k</i> = 0 … <i>n</i> − 1.</p>
 </section>
 <section id="provera">
@@ -39,16 +40,16 @@
 <ul>
 <li>Umriss mit 8 Punkten: die Punkte <i>k</i> = 0, 1, 2 und 4 sind (1,5; 0), (0,5303; 0,75), (−1,0607; 0) und (−1,5; 0).</li>
 <li>Die Fläche des Umrisses mit 720 Punkten beträgt 2,25·π·√2/4 = 2,4991, relativ 2e-4.</li>
-<li>Schieben mit <i>t</i> = 0,5 überträgt (1, 1) auf (2, 1), und mit <i>t</i> = 0,25 überträgt es (2, −3) auf (0,5; −3). Strecken mit <i>t</i> = 1 überträgt (2, 3) auf (4; 1,5).</li>
-<li>Inverse und Verwandlung heben sich für alle vier Arten gegenseitig auf, bei <i>t</i> = 0,3 und <i>t</i> = 1, mit einer Genauigkeit von 1e-12.</li>
-<li>Alle vier Verwandlungen erhalten die Fläche: die Fläche des verwandelten Umrisses mit <i>n</i> = 720 und <i>t</i> = 1 ist gleich der Fläche des Ausgangsumrisses, relativ 1e-9, und für die polare Verwandlung 5e-4.</li>
-<li>Ein Netz mit <i>t</i> = 0 hat <i>nx</i> + 1 = 6 senkrechte und <i>ny</i> + 1 = 4 waagerechte Linien mit je 8 Punkten. Die quadratische Verwandlung lässt senkrechte Linien senkrecht und krümmt waagerechte um mehr als 0,05. Die polare Verwandlung krümmt mindestens eine Linie um mehr als 0,2.</li>
+<li>Scherung mit <i>t</i> = 0,5 überträgt (1, 1) auf (2, 1), und mit <i>t</i> = 0,25 überträgt sie (2, −3) auf (0,5; −3). Strecken mit <i>t</i> = 1 überträgt (2, 3) auf (4; 1,5).</li>
+<li>Inverse und Transformation heben sich für alle vier Arten gegenseitig auf, bei <i>t</i> = 0,3 und <i>t</i> = 1, mit einer Genauigkeit von 1e-12.</li>
+<li>Alle vier Transformationen erhalten die Fläche: die Fläche des transformierten Umrisses mit <i>n</i> = 720 und <i>t</i> = 1 ist gleich der Fläche des Ausgangsumrisses, relativ 1e-9, und für die polare Transformation 5e-4.</li>
+<li>Ein Netz mit <i>t</i> = 0 hat <i>nx</i> + 1 = 6 senkrechte und <i>ny</i> + 1 = 4 waagerechte Linien mit je 8 Punkten. Die quadratische Transformation lässt senkrechte Linien senkrecht und krümmt waagerechte um mehr als 0,05. Die polare Transformation krümmt mindestens eine Linie um mehr als 0,2.</li>
 </ul>
 </section>
 <section id="granice">
 <h2>Grenzen des Modells</h2>
 <p class="oznaka">Ein Modell, kein Organismus.</p>
-<p>Der Umriss ist eine erfundene Kurve, die durch eine Formel gegeben ist, und keine Zeichnung einer echten Art. Die Verwandlungen sind vier einfache Formeln mit festen Koeffizienten und nicht an Messungen angepasst. Das Modell schätzt keine Verwandlung aus zwei echten Formen ab. Das Netz ist klein und regelmäßig, und echte Arten unterscheiden sich auch in Teilen, die eine glatte Verwandlung nicht erklärt.</p>
+<p>Der Umriss ist eine erfundene Kurve, die durch eine Formel gegeben ist, und keine Zeichnung einer echten Art. Die Transformationen sind vier einfache Formeln mit festen Koeffizienten und nicht an Messungen angepasst. Das Modell schätzt keine Transformation aus zwei echten Formen ab. Das Netz ist klein und regelmäßig, und echte Arten unterscheiden sich auch in Teilen, die eine glatte Transformation nicht erklärt.</p>
 </section>
 <section id="izvori">
 <h2>Quellen</h2>

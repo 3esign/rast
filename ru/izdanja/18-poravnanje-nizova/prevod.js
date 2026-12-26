@@ -4,7 +4,7 @@ window.RAST_PREVOD = {
   "par": "Пара последовательностей",
   "m": "m · награда за совпадение",
   "x": "x · штраф за несовпадение",
-  "g": "g · штраф за пустоту",
+  "g": "g · штраф за пропуск",
   "prikaz": "Отображение"
  },
  "jed": {},
@@ -24,9 +24,9 @@ window.RAST_PREVOD = {
  "tekst": {
   "Matrica poravnanja nizova GCATGCG i GATTACA, m = {1}, x = -{2}, g = -{3}: put povratka od donjeg desnog do gornjeg levog polja": "Матрица выравнивания последовательностей GCATGCG и GATTACA, m = {1}, x = -{2}, g = -{3}: путь возврата от правого нижнего поля к левому верхнему",
   "Ocena": "Оценка",
-  "Istovetnost (%)": "Тождественность (%)",
+  "Istovetnost (%)": "Идентичность (%)",
   "Broj kolona": "Число колонок",
-  "Kolone sa prazninom": "Колонок с пустотой",
+  "Kolone sa prazninom": "Колонок с пропуском",
   "Kolone sa neslaganjem": "Колонок с несовпадением",
   "Jednako dobrih poravnanja": "Равнозначных выравниваний",
   "Matrica poravnanja nizova ACGTACGTAC i ACGTCCGTAC, m = {1}, x = -{2}, g = -{3}: put povratka od donjeg desnog do gornjeg levog polja": "Матрица выравнивания последовательностей ACGTACGTAC и ACGTCCGTAC, m = {1}, x = -{2}, g = -{3}: путь возврата от правого нижнего поля к левому верхнему",

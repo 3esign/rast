@@ -12,12 +12,13 @@
 <link rel="alternate" hreflang="es" href="../../../es/izdanja/03-lotka-volterra/index.html">
 <link rel="alternate" hreflang="ru" href="../../../ru/izdanja/03-lotka-volterra/index.html">
 <link rel="stylesheet" href="../../../sajt/sajt.css">
+<link rel="icon" type="image/svg+xml" href="../../../sajt/ikonica.svg">
 </head>
 <body>
 <header class="glava"><a href="../../index.html">Rast · atlas lebendiger Formen</a><span>Ausgabe 03 · Wachstum und Populationen</span></header>
 <main class="izdanje">
 <h1>Jäger und Beute: die Gleichungen von Lotka und Volterra</h1>
-<p class="uvod">Auf dem Bild ist ein Kreis, den Beute und Löwe gemeinsam beschreiben: Die Beute wird waagerecht gelesen, der Löwe senkrecht. Verschiebe die Wachstums- und Begegnungsraten und sieh zu, wie sich der Kreis ausdehnt oder zusammenzieht. Die Darstellung „Zeitverlauf“ zeigt dieselben Bestände als zwei Kurven.</p>
+<p class="uvod">Auf dem Bild ist ein Kreis, den Beute und Jäger gemeinsam beschreiben: Die Beute wird waagerecht gelesen, der Jäger senkrecht. Verschiebe die Wachstums- und Begegnungsraten und sieh zu, wie sich der Kreis ausdehnt oder zusammenzieht. Die Darstellung „Zeitverlauf“ zeigt dieselben Bestände als zwei Kurven.</p>
 <div class="radni">
 <div class="pano">
 <section id="prikaz" aria-label="Modelldarstellung"></section>
@@ -26,11 +27,11 @@
 <div class="tekst">
 <section id="objasnjenje">
 <h2>Wie das Modell funktioniert</h2>
-<p>Wenn sich eine Art von der anderen ernährt, können die Bestände beider im Rhythmus wachsen und sinken, wobei der Löwe hinter der Beute zurückbleibt. <a data-vidi="lotka1920" href="#izvori">Lotka (1920)</a> hat solche rhythmischen, oszillierenden Beziehungen in einem System analysiert, in dem sich eine Art von der anderen ernährt, und <a data-vidi="volterra1926" href="#izvori">Volterra (1926)</a> hat die Schwankungen der Bestände von Arten, die zusammenleben, mathematisch beschrieben. Die Gleichungen tragen beide Namen.</p>
-<p>Das Modell hat vier Glieder. Die Beute <i>x</i> wächst ohne Löwe mit der Rate α. Das Glied β·<i>x</i>·<i>y</i> ist der Verlust der Beute bei Begegnungen: Begegnungen sind proportional sowohl zur Anzahl der Beute als auch zur Anzahl der Löwen. Der Löwe <i>y</i> erhält aus denselben Begegnungen δ·<i>x</i>·<i>y</i> und sinkt ohne Beute mit der Rate γ.</p>
-<p>Der Löwe hinkt hinterher, weil er erst wächst, wenn es viele Beute gibt. Wenn die Beute zunimmt, bekommt der Löwe Nahrung und vermehrt sich; verstärkte Bejagung dezimiert die Beute; der Löwe hungert dann und sinkt, und die Beute wächst wieder. Das Gleichgewicht ist der Punkt (γ/δ, α/β), an dem beide Ableitungen null sind: Wer von dort startet, bleibt dort.</p>
+<p>Wenn sich eine Art von der anderen ernährt, können die Bestände beider im Rhythmus wachsen und sinken, wobei der Jäger hinter der Beute zurückbleibt. <a data-vidi="lotka1920" href="#izvori">Lotka (1920)</a> hat solche rhythmischen, oszillierenden Beziehungen in einem System analysiert, in dem sich eine Art von der anderen ernährt, und <a data-vidi="volterra1926" href="#izvori">Volterra (1926)</a> hat die Schwankungen der Bestände von Arten, die zusammenleben, mathematisch beschrieben. Die Gleichungen tragen beide Namen.</p>
+<p>Das Modell hat vier Glieder. Die Beute <i>x</i> wächst ohne Jäger mit der Rate α. Das Glied β·<i>x</i>·<i>y</i> ist der Verlust der Beute bei Begegnungen: Begegnungen sind proportional sowohl zur Anzahl der Beute als auch zur Anzahl der Jäger. Der Jäger <i>y</i> erhält aus denselben Begegnungen δ·<i>x</i>·<i>y</i> und sinkt ohne Beute mit der Rate γ.</p>
+<p>Der Jäger hinkt hinterher, weil er erst wächst, wenn es viel Beute gibt. Wenn die Beute zunimmt, bekommt der Jäger Nahrung und vermehrt sich; verstärkte Bejagung dezimiert die Beute; der Jäger hungert dann und sinkt, und die Beute wächst wieder. Das Gleichgewicht ist der Punkt (γ/δ, α/β), an dem beide Ableitungen null sind: Wer von dort startet, bleibt dort.</p>
 <p>Jeder andere Weg ist eine geschlossene Kurve um das Gleichgewicht. Der Grund ist die Größe V = δ·<i>x</i> − γ·ln <i>x</i> + β·<i>y</i> − α·ln <i>y</i>, die sich entlang der Lösung nicht ändert: Der Weg bleibt auf einer „Isohypse“ dieser Größe und kehrt zum Ausgangspunkt zurück. Daher hängt die Größe des Kreises für immer vom Anfangszustand ab. Nahe dem Gleichgewicht dauert ein Kreis 2π/√(αγ).</p>
-<p>Wenn du die Parameter änderst: Ein größeres α hebt den Gleichgewichtsbestand der Löwen α/β an, und ein größeres δ senkt den Gleichgewichtsbestand der Beute γ/δ. Ein Anfang näher am Gleichgewicht ergibt einen kleineren Kreis, dessen Rhythmus näher an 2π/√(αγ) liegt. Ein Anfang weit davon entfernt ergibt einen verlängerten Kreis, mit einem steilen Sprung der Beute und einem langen Abfall. Die Rechnung auf dem Bild ist der klassische Runge–Kutta-Vierter-Orden.</p>
+<p>Wenn du die Parameter änderst: Ein größeres α hebt den Gleichgewichtsbestand der Jäger α/β an, und ein größeres δ senkt den Gleichgewichtsbestand der Beute γ/δ. Ein Anfang näher am Gleichgewicht ergibt einen kleineren Kreis, dessen Rhythmus näher an 2π/√(αγ) liegt. Ein Anfang weit davon entfernt ergibt einen verlängerten Kreis, mit einem steilen Sprung der Beute und einem langen Abfall. Die Rechnung auf dem Bild ist das klassische Runge–Kutta-Verfahren vierter Ordnung.</p>
 <p class="formula">d<i>x</i>/d<i>t</i> = α<i>x</i> − β<i>x</i><i>y</i> &nbsp;·&nbsp; d<i>y</i>/d<i>t</i> = δ<i>x</i><i>y</i> − γ<i>y</i></p>
 </section>
 <section id="provera">
@@ -41,7 +42,7 @@
 <li>Die Lösung aus (1,2; 1,1) stimmt mit einer unabhängigen Berechnung nach Runge–Kutta vierter Ordnung auf 10⁻⁹ überein, und der Fehler bei halbierter Schrittweite sinkt um das 12- bis 20-fache.</li>
 <li>Die Größe V ändert sich entlang dieser Lösung, über 20 Zeiteinheiten, um weniger als 10⁻⁹.</li>
 <li>Die Periode kleiner Schwingungen um das Gleichgewicht ist 2π/√(αγ), auf 0,5 %.</li>
-<li>Ohne Begegnung (β = δ = 0) wächst die Beute wie e^(αt), und der Löwe sinkt wie e^(−γt).</li>
+<li>Ohne Begegnung (β = δ = 0) wächst die Beute wie e^(αt), und der Jäger sinkt wie e^(−γt).</li>
 </ul>
 </section>
 <section id="granice">
